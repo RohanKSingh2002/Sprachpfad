@@ -43,6 +43,16 @@ const topics = {
 };
 
 export function grammarReviewSets(level) {
+  if (level.course?.format === 'coursebook') {
+    return level.lessons.map(lesson => ({
+      id: `grammar-book-${lesson.id}`, skill: 'grammar', focus: lesson.title,
+      title: lesson.germanTitle, description: lesson.intro, grammarLessons: [lesson],
+      items: lesson.tasks.filter(task => task.type !== 'write' && task.interaction !== 'cases').map(({words,...task}) => ({
+        ...task, prompt: task.question, explanation: `Review lesson ${lesson.position}: ${lesson.germanTitle}.`,
+        ...(words ? {tokens:words} : {}),
+      })),
+    }));
+  }
   const lessons = new Map(level.lessons.map(lesson => [lesson.id, lesson]));
   return (topics[level.id] || []).map(([id, title, description, sources]) => {
     const items = sources.flatMap(([lessonId, ...indices]) => indices.map(index => {

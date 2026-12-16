@@ -85,11 +85,13 @@ const lastSpot = new Map(); // key → { x, y, w, h } so a pill can slide on fro
 
 /**
  * Put a pill behind the item marked aria-current in `container` and slide it there.
- * Containers are re-rendered on navigation, so the last position is remembered per `key`.
+ * Persistent containers continue from the current position. Re-rendered switches restore
+ * the last position remembered per `key`.
  */
 export function slidePill(container, key, { animate = true } = {}) {
   if (!container || !gsap) return;
   let pill = container.querySelector(":scope > .pill");
+  const reusedPill = Boolean(pill);
   if (!pill) {
     pill = document.createElement("span");
     pill.className = "pill";
@@ -99,7 +101,9 @@ export function slidePill(container, key, { animate = true } = {}) {
   }
   const active = container.querySelector('[aria-current="page"], [aria-current="true"]');
   if (!active || !active.offsetWidth) {
-    gsap.to(pill, { autoAlpha: 0, duration: 0.2 });
+    gsap.killTweensOf(pill);
+    if (!animate || !motionOK() || !container.offsetWidth) gsap.set(pill, { autoAlpha: 0 });
+    else gsap.to(pill, { autoAlpha: 0, duration: 0.2 });
     return;
   }
   const to = {
@@ -108,7 +112,16 @@ export function slidePill(container, key, { animate = true } = {}) {
     width: active.offsetWidth,
     height: active.offsetHeight,
   };
-  const from = lastSpot.get(key);
+  let from = lastSpot.get(key);
+  if (reusedPill) {
+    const bounds = pill.getBoundingClientRect();
+    from = Number(gsap.getProperty(pill, "opacity")) > 0 ? {
+      x: Number(gsap.getProperty(pill, "x")),
+      y: Number(gsap.getProperty(pill, "y")),
+      width: bounds.width,
+      height: bounds.height,
+    } : null;
+  }
   lastSpot.set(key, to);
   gsap.killTweensOf(pill);
   if (!animate || !motionOK() || !from) {

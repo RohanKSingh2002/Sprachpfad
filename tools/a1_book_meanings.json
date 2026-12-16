@@ -1,0 +1,146 @@
+{
+  "1": [
+    "Good morning!", "Good morning! What is your name?", "Arjun Mehta.", "Pardon? Once again, please.",
+    "Arjun Mehta. I will spell it: A – R – J – U – N.", "Thank you!", "You're welcome!", "Are you finished?",
+    "No, not yet.", "Have a nice weekend!", "Thank you, you too! Bye!"
+  ],
+  "2": ["Today is Monday.", "I have Saturday off.", "It is warm in summer.", "My birthday is in March.", "In winter: December, January, February."],
+  "3": [
+    "Where do you come from?", "I come from India. And you?", "I come from Austria. Where do you live?",
+    "I live in Jaipur, in Malviya Nagar.", "What do you do?", "I am learning German.", "Where do you come from, Ms Sauer?",
+    "I come from Germany, from Berlin.", "And where do you live?", "I live in Mumbai now."
+  ],
+  "4": [
+    "What is your name?", "My name is Arjun Mehta.", "How old are you?", "I am twenty-three years old.",
+    "Are you married?", "No, I am single.", "What is your mobile number?", "My mobile number is 0170-123-456.",
+    "What is your name?", "My name is Erika Sauer.", "How old are you, Ms Sauer?", "I am fifty-four. I am married.",
+    "What is your mobile number?", "0152-987-654."
+  ],
+  "5": [
+    "What do you do for a living?", "I am an engineer. I work at BMW.", "What do you think of German?",
+    "I find German very interesting, but difficult.", "Which languages do you speak?",
+    "I speak English, Hindi, Gujarati and a little German.", "Hello Meera! How are you?", "Great, thank you! And you?",
+    "Not bad. What is ten plus two?", "Ten plus two is twelve."
+  ],
+  "6": [
+    "Is that your house, Meera?", "Yes, that is my house. And those are my parents.", "Do you have any brothers or sisters?",
+    "Yes, I have a brother and a sister.", "What does your brother do?", "He still works at BMW.",
+    "Is that your daughter, Mr Verma?", "Our grandparents are coming from Sweden tomorrow.", "Her daughter speaks Spanish well."
+  ],
+  "7": [
+    "What is your name?", "My name is Arjun Mehta.", "What is your first name?", "My first name is Arjun, and my surname is Mehta.",
+    "What is your address?", "My address is Gartenstraße 8, Jaipur.", "And what is the postcode?", "The postcode is 302017.",
+    "The woman is washing the dishes.", "My camera is broken.", "Our telephone is not working.", "The chair is very comfortable.",
+    "The fridge is empty.", "The microwave costs 200 euros."
+  ],
+  "8": [
+    "What are your hobbies?", "My hobbies are playing basketball and playing chess.", "How often do you play basketball?",
+    "Twice a week. And you? What do you like doing?", "I like reading crime novels, and I like listening to music."
+  ],
+  "9": [
+    "My brother is eating a hamburger and drinking a glass of cola.", "He needs a pencil and an eraser.", "Do you have a dictionary?",
+    "She is eating a cake and drinking a cup of tea.", "My brother is having a plate of fish with salad.",
+    "He is buying a bottle of mineral water.", "Her daughter is reading a novel.", "I need a ballpoint pen and a folder."
+  ],
+  "10": [
+    "My brother does not eat cheese.", "I do not eat chicken.", "She does not drink wine.", "I have no free time.",
+    "She does not live in India.", "Her daughter does not work in Jaipur.", "They do not have a child.", "We have no money.",
+    "Her grandparents are not coming to France.", "Our children do not eat meat."
+  ],
+  "11": [
+    "Good evening! Here is the menu. What would you like to drink?", "A lemonade, please.", "And what would you like to eat?",
+    "First I will have a vegetable soup, then roast pork with potatoes and red cabbage.", "And for dessert?",
+    "Finally, I will have an apple cake.", "The bill, please!", "That comes to 28 euros 50.", "30 euros. Keep the change.",
+    "Thank you very much!", "The lemonade is too sweet.", "The waiter is bringing the menu.", "The food is too spicy.",
+    "The dessert tastes very good.", "The guest is paying the bill.", "In the mornings I usually eat bread with butter and drink a glass of milk."
+  ],
+  "12": [
+    "He is calling his father.", "The train arrives in Jaipur at 8:30.", "The bus departs from Jaipur at 14:30.",
+    "My brother always gets up late.", "Her grandfather goes for a walk every day.", "She is putting on a blouse and a skirt.",
+    "The German lesson is not taking place today because the teacher is ill.", "The German course starts in September.",
+    "He is opening the wine bottle.", "His son spends a lot of money."
+  ],
+  "13": [
+    "My flat is on the fifth floor.", "His room is not furnished.", "My bedroom is big and bright.", "Is your balcony big?",
+    "My flat does not have a guest room.", "Your terraced house is really very beautiful.", "The lift is not working; it is broken.",
+    "We have a microwave, a fridge and a stove in our kitchen.", "The curtains are colourful and bright.", "The fridge is empty.",
+    "There is no heating in the bedroom.", "There is no underfloor heating in our flat."
+  ],
+  "14": [
+    "He cannot come tomorrow because he has his exams.", "Can you swim? No, but I want to learn.",
+    "I cannot do the homework on my own.", "Next year my brother wants to fly to France.", "He wants to watch a film.",
+    "Do you also want to learn a foreign language?", "His son wants to become a pilot.", "You must attend class regularly.",
+    "I want to take a German course.", "I have to work a lot today.", "The child would like to eat an ice cream.",
+    "Would you like a chocolate?", "We would like to watch a film.", "May I come in?", "You are not allowed to park here.",
+    "Smoking is not allowed here.", "My father says I should do more sport.", "My mother says I should eat more fruit."
+  ],
+  "15": [
+    "My head hurts.", "Her back hurts.", "My teeth hurt.", "Do you have a headache?", "His tooth hurts; he must go to the dentist.",
+    "I have back pain. I cannot get up.", "Her daughter has a cold. She cannot come today.",
+    "You must have cough sweets or drink cough syrup.", "Do you still have a cold?", "His son has a fever. He cannot come to school today."
+  ],
+  "16": [
+    "Can you please call me later?", "I need your help, Mr Smith.", "Why are you all always disturbing us?", "She never greets me.",
+    "Do you really love him?", "You are very nice. I would like to get to know you.", "I cannot find my umbrella.",
+    "My mother wakes me up at 6:30 every day.", "She would like to marry him next year.", "Can you meet us at the café this evening?",
+    "She cannot live without him.", "He cannot see without his glasses.", "The bouquet is for you, my dear.",
+    "I can see a mango tree through the window.", "The children are sitting around the dining table and having breakfast.",
+    "The boss comes to the office at around 10:30.", "Crocin is good for fever.", "He is walking along the beach and singing songs."
+  ],
+  "17": [
+    "Children, be quiet!", "Anika, do not forget your exercise book at home!", "Mr Verma, please speak loudly! I cannot understand you.",
+    "Meera, come to class on time tomorrow!", "Children, do not watch too much TV!", "Tara, you look tired. Have an hour's sleep!",
+    "Nisha, be honest; do not lie!", "Mr Schmidt, please be careful!", "Can you please open the door? Open the door, please!"
+  ],
+  "18": [
+    "She is not answering me.", "The blouse does not suit her.", "Can you please help me? No, I cannot help you because I have no time.",
+    "The books belong to my brother.", "He does not believe us.", "Smoking harms your health.", "He is thanking his parents for the gift.",
+    "The boy is writing his parents a message.", "Nothing comes to mind.", "The father is congratulating his son.",
+    "How are you, Mr Weber? I am well, thank you.", "How are your children, Ms Rao? They are well, thank you.",
+    "The trousers do not fit him.", "I like this dress.", "She likes this shirt.", "We like this house."
+  ],
+  "19": [
+    "My father's car is very expensive.", "Are you coming from the station? No, I am coming from the post office.",
+    "The gift is from my brother.", "I always walk to school.", "What would you like to eat for breakfast today?",
+    "First I will go to the post office and then to the bank.", "What are you giving her for her birthday?",
+    "Next week he is travelling to Mumbai with his family by train.", "He is going to the cinema with his friends.",
+    "Do you live with your parents in Jaipur?", "My brother still works at this company.", "Bremen is near Hamburg.",
+    "Tomorrow my uncle is coming back from Switzerland.", "Do you come from France? No, I come from the USA.",
+    "He is taking the wine bottle out of the fridge.", "My shoes are made of leather, and my earrings are made of gold.",
+    "The teacher is coming out of the classroom, and the workers are coming out of the factory.",
+    "He always drinks milk from a glass, and his mother drinks tea from a cup.",
+    "Next month her brother is travelling to Turkey with his friends, and I am travelling to Austria.",
+    "After dinner my parents go for a walk.", "After the exam we are watching a film.", "Are you going home now?",
+    "Her school is opposite the station.", "Our office is opposite the post office.", "My sister has been learning Japanese for a year."
+  ],
+  "20": [
+    "Last year his son was in Germany.", "Yesterday I was very busy.", "They used to have a dog and a cat.",
+    "Last week her daughter had an accident.", "Everything used to be clean and green.", "Back then they had a bungalow in Paris.",
+    "Were you very busy yesterday?", "She had no time.", "Last month her parents were not in Jaipur.", "We had no free time.",
+    "Why were you not in class yesterday?"
+  ],
+  "21": [
+    "I wish you all the best for the exam.", "He is giving his father a wristwatch as a gift.", "She is sending her parents a postcard.",
+    "The teacher is explaining the grammar to them.", "My mother is telling me a story.", "The son is showing his father the institute.",
+    "Can you please lend me a ballpoint pen?", "I want to sell him my car.", "He is buying chocolate for his daughter.",
+    "He never tells me the truth.", "The doctor is not allowing me to make the journey.", "I cannot promise you anything."
+  ],
+  "22": [
+    "She is standing at the window and singing songs.", "The man is sitting on the terrace and reading the newspaper.",
+    "He is sleeping in the bedroom.", "The car is in front of the house.", "The cat is sleeping behind the garage.",
+    "The wastepaper basket is under the table.", "The sofa is next to the armchair.", "The teacher is writing on the board.",
+    "The fan is hanging above the bed.", "The poster is hanging on the wall.", "The chalk is lying between the sponge and the pen.",
+    "The man is going into the living room.", "The children are playing on the terrace, and the mother is cooking in the kitchen.",
+    "The books are on the shelf.", "My father is going into the basement.", "My mother is talking on her mobile, and my father is standing at the window."
+  ],
+  "23": [
+    "She is wearing a red skirt and a white blouse.", "He is wearing blue jeans and a yellow T-shirt.", "She is an intelligent girl.",
+    "In the evenings I go for a walk with my sweet dog.", "He is buying a black tie and a brown belt."
+  ],
+  "24": [
+    "What is today's date?", "Today is the tenth of September.", "When is your birthday?",
+    "My birthday is on the twelfth of September. The day after tomorrow!", "Great! When were you born?",
+    "I was born on 12 September 2001.", "Kolkata is in eastern India.", "Chennai is in southern India.",
+    "Bonn is in western Germany.", "Lille is in northern France."
+  ]
+}

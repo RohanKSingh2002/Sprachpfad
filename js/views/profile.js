@@ -1,6 +1,7 @@
 // Personal progress for the active account, or the separate browser-only save.
 
 import { ALL_LESSONS, ALL_WORDS, LEVELS, wordsOfLevel } from "../content.js";
+import { lessonsEnabled } from "../site-features.js";
 import {
   answersOn,
   currentLevel,
@@ -66,6 +67,41 @@ function overview() {
   </dl>`;
 }
 
+const durationLabel = seconds => [Math.floor(seconds / 60) && `${Math.floor(seconds / 60)} min`,
+  (seconds % 60 || !seconds) && `${seconds % 60} s`].filter(Boolean).join(' ');
+const chartDate = date => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const chartDuration = seconds => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+const compactNumber = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
+
+function activityChart(history) {
+  const maxTime = Math.max(...history.map(day => day.seconds));
+  const maxActions = Math.max(...history.map(day => day.actions));
+  const timeStep = maxTime <= 60 ? 30 : maxTime <= 600 ? 60 : maxTime <= 3600 ? 300 : 1800;
+  const actionStep = 10 ** Math.floor(Math.log10(Math.max(1, maxActions / 2)));
+  const scaleTop = (max, step) => Math.ceil(Math.max(step, max) / (step * 2)) * step * 2;
+  const timeTop = scaleTop(maxTime, timeStep);
+  const actionsTop = scaleTop(maxActions, actionStep);
+  const showValues = history.length === 7;
+  const axis = (top, format, kind) => `<div class="profile-chart-axis profile-chart-axis-${kind}">${[top, top / 2, 0].map(value => `<span>${esc(format(value))}</span>`).join('')}</div>`;
+  const bars = history.map((day, index) => `<div class="profile-chart-day${index === history.length - 1 ? ' is-selected' : ''}" data-chart-day="${index}" title="${esc(dateLabel(day.date))} · ${durationLabel(day.seconds)} studied · ${day.actions.toLocaleString()} practice actions">
+    <span class="profile-chart-bar profile-chart-time" style="--bar:${day.seconds / timeTop * 100}%"></span>
+    <span class="profile-chart-bar profile-chart-actions" style="--bar:${day.actions / actionsTop * 100}%"></span>
+    </div>`).join('');
+  const dates = history.map((day, index) => {
+    if (!showValues && index !== 0 && index !== 14 && index !== history.length - 1) return '';
+    const last = index === history.length - 1;
+    const column = showValues ? index + 1 : last ? 'span 6 / -1' : `${index + 1} / span 6`;
+    return `<span style="grid-column:${column}"${last ? ' class="profile-chart-last-date"' : ''}>${esc(showValues ? day.date.getDate() : chartDate(day.date))}</span>`;
+  }).join('');
+  return `<div class="profile-activity-chart">
+    <div class="profile-chart-legend"><span class="profile-chart-time">Study time (min:sec)</span><span class="profile-chart-actions">Practice actions</span></div>
+    <div class="profile-chart-layout" aria-hidden="true">${axis(timeTop, chartDuration, 'time')}
+      <div class="profile-chart-bars" style="--days:${history.length}">${bars}</div>
+      ${axis(actionsTop, value => compactNumber.format(value), 'actions')}
+      <div class="profile-chart-dates" style="--days:${history.length}">${dates}</div></div>
+  </div>`;
+}
+
 function activityHistory(days) {
   const today = new Date();
   const history = Array.from({ length: days }, (_, index) => {
@@ -74,13 +110,13 @@ function activityHistory(days) {
     return { date, actions: answersOn(date), seconds: studySecondsOn(date) };
   });
   const totals = history.reduce((sum, day) => ({ actions: sum.actions + day.actions, seconds: sum.seconds + day.seconds }), { actions: 0, seconds: 0 });
-  const maxTime = Math.max(1, ...history.map(day => day.seconds));
-  const maxActions = Math.max(1, ...history.map(day => day.actions));
-  const bars = history.map(day => `<div title="${esc(dateLabel(day.date))}: ${Math.floor(day.seconds / 60)} min, ${day.actions} actions"><i style="--bar:${day.seconds / maxTime * 100}%"></i><b style="--bar:${day.actions / maxActions * 100}%"></b></div>`).join("");
-  return `<p>${Math.floor(totals.seconds / 60)} study minutes · ${totals.actions} practice actions</p>
-    <div class="profile-study-bars" aria-hidden="true">${bars}</div>
-    <p class="small muted profile-study-legend"><span>Study time</span><span>Practice actions</span></p>
-    <details><summary>View daily values</summary><div class="profile-study-table"><table><thead><tr><th scope="col">Date</th><th scope="col">Study time</th><th scope="col">Actions</th></tr></thead><tbody>${history.slice().reverse().map(day => `<tr><th scope="row">${esc(dateLabel(day.date))}</th><td>${Math.floor(day.seconds / 60)} min ${day.seconds % 60} s</td><td>${day.actions}</td></tr>`).join("")}</tbody></table></div></details>`;
+  const todayEntry = history.at(-1);
+  return `<p class="profile-study-totals"><strong>${durationLabel(totals.seconds)}</strong> studied <span aria-hidden="true">·</span> <strong>${totals.actions.toLocaleString()}</strong> practice actions</p>
+    ${activityChart(history)}
+    <div class="profile-study-day-detail"><label>Daily breakdown <select id="profile-study-day">${history.map((day, index) =>
+      `<option value="${index}" data-seconds="${day.seconds}" data-actions="${day.actions}"${day === todayEntry ? ' selected' : ''}>${esc(dateLabel(day.date))}${day === todayEntry ? ' (Today)' : ''}</option>`).reverse().join('')}</select></label>
+      <p aria-live="polite" data-study-day-values>${durationLabel(todayEntry.seconds)} studied · ${todayEntry.actions.toLocaleString()} practice actions</p></div>
+    <details><summary>View daily values</summary><div class="profile-study-table"><table><thead><tr><th scope="col">Date</th><th scope="col">Study time</th><th scope="col">Actions</th></tr></thead><tbody>${history.slice().reverse().map(day => `<tr><th scope="row">${esc(dateLabel(day.date))}</th><td>${durationLabel(day.seconds)}</td><td>${day.actions.toLocaleString()}</td></tr>`).join("")}</tbody></table></div></details>`;
 }
 
 function sentenceActivity(days, lesson) {
@@ -108,7 +144,7 @@ function practice(level) {
       <h2 id="profile-practice-h">Your practice</h2>
       <p class="muted">Each square is a day. It darkens with every answer in lessons, extra practice, flashcards and mock tests.</p>
       <p class="profile-activity-summary">${summary}</p>
-      <a class="btn small ghost" href="#/${level.id}/practice">Try extra practice${ARROW_ICON}</a>
+      <a class="btn small ghost" href="#/${level.id}/practice">Open exercises${ARROW_ICON}</a>
     </div>
     <div class="profile-calendar">
       <div class="profile-calendar-chart">
@@ -127,16 +163,16 @@ function levelCard(level) {
   const percent = total ? Math.round((done / total) * 100) : 0;
   const words = wordsOfLevel(level);
   const known = knownIn(words);
-  const next = nextLesson(level);
-  const href = next ? `#/${level.id}/lektion/${next.id}` : `#/${level.id}/test`;
-  const label = next ? `${done ? "Continue" : "Start"} lesson ${next.position}` : `Review the ${level.name} mock test`;
-  const allLessons = level.course ? `#/${level.id}/roadmap` : `#/${level.id}`;
+  const next = lessonsEnabled ? nextLesson(level) : null;
+  const href = !lessonsEnabled ? `#/${level.id}/practice` : next ? `#/${level.id}/lektion/${next.id}` : `#/${level.id}/test`;
+  const label = !lessonsEnabled ? "Exercises" : next ? `${done ? "Continue" : "Start"} lesson ${next.position}` : `Review the ${level.name} mock test`;
+  const secondary = !lessonsEnabled ? `#/karten?l=${level.id}` : level.course ? `#/${level.id}/roadmap` : `#/${level.id}`;
   return `<article class="profile-level-card" aria-labelledby="profile-level-${level.id}">
     <div class="profile-card-head"><h3 id="profile-level-${level.id}">${level.name}</h3><span class="profile-status${done === total ? " profile-status-complete" : ""}">${done === total ? "Lessons complete" : done ? "In progress" : "Ready to start"}</span></div>
     <div class="profile-level-count"><b>${done}<span> / ${total}</span></b><span>lessons completed</span></div>
     <div class="profile-progress" role="progressbar" aria-label="${esc(level.name)} lessons completed" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-valuetext="${done} of ${total} lessons completed"><span class="profile-progress-fill" style="width:${percent}%"></span></div>
     <p class="profile-level-words muted small">${known} of ${words.length} ${level.name} words known</p>
-    <div class="profile-card-actions"><a class="tlink" href="${href}">${label}</a><a class="profile-secondary-link" href="${allLessons}">All lessons</a></div>
+    <div class="profile-card-actions"><a class="tlink" href="${href}">${label}</a><a class="profile-secondary-link" href="${secondary}">${lessonsEnabled ? "All lessons" : "Flashcards"}</a></div>
   </article>`;
 }
 
@@ -204,7 +240,14 @@ function paintProfilePhoto(strip, message) {
   document.dispatchEvent(new Event('profilephotochange'));
 }
 
-export function onClick(_event, button) {
+export function onClick(event, button) {
+  const day = event.target.closest('[data-chart-day]');
+  if (day) {
+    const select = document.getElementById('profile-study-day');
+    select.value = day.dataset.chartDay;
+    onChange({ target: select });
+    return;
+  }
   if (button?.hasAttribute('data-profile-picture-choose')) {
     const input = document.getElementById('profile-picture-file');
     input.value = '';
@@ -244,6 +287,12 @@ async function changeProfilePicture(input) {
 
 export function onChange(event) {
   if (event.target.id === 'profile-picture-file') { void changeProfilePicture(event.target); return; }
+  if (event.target.id === 'profile-study-day') {
+    const option = event.target.selectedOptions[0];
+    document.querySelector('[data-study-day-values]').textContent = `${durationLabel(Number(option.dataset.seconds))} studied · ${Number(option.dataset.actions).toLocaleString()} practice actions`;
+    document.querySelectorAll('[data-chart-day]').forEach(day => day.classList.toggle('is-selected', day.dataset.chartDay === option.value));
+    return;
+  }
   const periodChanged = event.target.id === "profile-activity-period";
   if (!periodChanged && event.target.id !== "profile-sentence-lesson") return;
   const days = Number(document.getElementById("profile-activity-period").value);

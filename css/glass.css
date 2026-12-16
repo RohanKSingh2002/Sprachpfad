@@ -1,0 +1,396 @@
+/* Shared frosted surfaces. Blur is limited to panels and floating controls. */
+:root {
+  --radius-md: 12px;
+  --radius-lg: 22px;
+  --glass-panel: rgb(32 35 42 / 78%);
+  --glass-raised: rgb(36 39 46 / 64%);
+  --glass-header: rgb(18 20 25 / 68%);
+  --glass-edge: rgb(255 255 255 / 12%);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 9%);
+  --glass-shadow: 0 8px 28px -16px rgb(0 0 0 / 44%);
+  --glass-overlay-shadow: 0 12px 32px -14px rgb(0 0 0 / 42%), 0 3px 10px -5px rgb(0 0 0 / 22%);
+  --glass-overlay-edge: rgb(255 255 255 / 14%);
+  --glass-overlay-highlight: inset 0 1px 0 rgb(255 255 255 / 6%);
+  --glass-luminance: .78;
+  --glass-blur: blur(18px) saturate(125%);
+  --glass-overlay-blur: blur(22px) saturate(120%) brightness(var(--glass-luminance)) contrast(.98);
+  --glass-dock-blur: blur(24px) saturate(125%) brightness(var(--glass-luminance)) contrast(.98);
+  --glass-field: rgb(13 15 20 / 38%);
+  --glass-warm: rgb(242 192 42 / 9%);
+  --glass-cool: rgb(100 128 194 / 13%);
+  --glass-pill: rgb(242 192 42 / 17%);
+  --glass-pill-ink: #ffda70;
+  --border: var(--glass-edge);
+  --secondary: rgb(255 255 255 / 6%);
+  --muted-foreground: #b6bac5;
+  --highlight: var(--glass-highlight);
+  --shadow-1: var(--glass-shadow);
+}
+
+:root[data-theme="light"] {
+  --radius-lg: 22px;
+  --glass-panel: rgb(255 255 255 / 73%);
+  --glass-raised: rgb(255 255 255 / 68%);
+  --glass-header: rgb(249 250 252 / 68%);
+  --glass-edge: rgb(255 255 255 / 86%);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 95%);
+  --glass-shadow: 0 8px 28px -16px rgb(33 45 70 / 19%), 0 1px 3px rgb(33 45 70 / 4%);
+  --glass-overlay-shadow: 0 12px 32px -14px rgb(33 45 70 / 18%), 0 3px 10px -5px rgb(33 45 70 / 10%);
+  --glass-overlay-edge: rgb(255 255 255 / 68%);
+  --glass-overlay-highlight: inset 0 1px 0 rgb(255 255 255 / 45%);
+  --glass-luminance: 1.03;
+  --glass-field: rgb(255 255 255 / 56%);
+  --glass-warm: rgb(242 192 42 / 14%);
+  --glass-cool: rgb(134 162 206 / 17%);
+  --glass-pill: rgb(242 192 42 / 23%);
+  --glass-pill-ink: #5e4800;
+  --border: rgb(22 35 63 / 11%);
+  --secondary: rgb(22 35 63 / 5%);
+  --highlight: var(--glass-highlight);
+  --shadow-1: var(--glass-shadow);
+}
+
+:root:where([data-glass="subtle"]) {
+  --glass-panel: rgb(32 35 42 / 94%);
+  --glass-raised: rgb(36 39 46 / 84%);
+  --glass-header: rgb(18 20 25 / 86%);
+  --glass-blur: blur(8px) saturate(110%);
+  --glass-luminance: .88;
+  --glass-overlay-blur: blur(14px) saturate(110%) brightness(var(--glass-luminance)) contrast(.98);
+  --glass-dock-blur: blur(16px) saturate(115%) brightness(var(--glass-luminance)) contrast(.98);
+}
+:root[data-theme="light"]:where([data-glass="subtle"]) {
+  --glass-panel: rgb(255 255 255 / 94%);
+  --glass-raised: rgb(255 255 255 / 84%);
+  --glass-header: rgb(249 250 252 / 86%);
+}
+
+:root:where([data-glass="strong"]) {
+  --glass-panel: rgb(32 35 42 / 60%);
+  --glass-raised: rgb(36 39 46 / 46%);
+  --glass-header: rgb(12 15 22 / 58%);
+  --glass-blur: blur(30px) saturate(145%);
+  --glass-luminance: .66;
+  --glass-overlay-blur: blur(28px) saturate(130%) brightness(var(--glass-luminance)) contrast(.98);
+  --glass-dock-blur: blur(30px) saturate(135%) brightness(var(--glass-luminance)) contrast(.98);
+}
+:root[data-theme="light"]:where([data-glass="strong"]) {
+  --glass-panel: rgb(255 255 255 / 55%);
+  --glass-raised: rgb(255 255 255 / 54%);
+  --glass-header: rgb(249 250 252 / 58%);
+}
+
+body {
+  isolation: isolate;
+  padding-bottom: 0;
+}
+
+/* A static wash gives the glass depth as the content scrolls. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 5% 12%, var(--glass-warm), transparent 58%),
+    radial-gradient(ellipse at 96% 50%, var(--glass-cool), transparent 62%);
+}
+
+.info-page header.nav { position: relative; }
+
+.book-content, .book-start, .book-part, .book-exercise-group {
+  background: var(--glass-panel);
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .book-content, .book-start, .book-part, .book-exercise-group {
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+}
+
+:is(.panel, .study-next, .study-goal, .study-due, .settings-panel,
+    .profile-overview, .profile-level-card, .profile-test-card,
+    .practice-set, .practice-card, .practice-source, .practice-resume, .practice-finish,
+    .practice-missed, .sentence-focus, .sentence-session-done,
+    .sentence-review-banner, .sentence-collection, .course-week,
+    .login-card, .account-strip, .account-import, .info-grid > section) {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+:root[data-theme="light"] .study-plan-card {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+/* Solid fallbacks use each component's existing theme when blur is unavailable. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-theme="light"] .study-plan-card,
+  :is(.panel, .study-next, .study-goal:not(.study-goal-complete), .study-due,
+      .settings-panel, .profile-overview, .profile-level-card, .profile-test-card,
+      .practice-set, .practice-card, .practice-source, .practice-resume, .practice-finish,
+      .practice-missed, .sentence-focus, .sentence-session-done,
+      .sentence-review-banner, .sentence-collection, .course-week,
+      .login-card, .account-strip, .account-import, .info-grid > section, .info-summary) {
+    background: var(--glass-panel);
+    border-color: var(--glass-edge);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+
+  .info-page .info-summary { border-inline-start-color: var(--signal); }
+
+  header.nav {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  header.nav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--glass-header);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+
+  :is(.profile-menu, .panel.cards-level-panel, .teacher-panel, .signout-dialog) {
+    background: var(--glass-raised);
+    -webkit-backdrop-filter: var(--glass-overlay-blur);
+    backdrop-filter: var(--glass-overlay-blur);
+  }
+
+  :is(.lesson-sections, .lprog, .lesson-exercise-navigation, .sentence-batch-bar, .sentence-round-actions) {
+    background: var(--glass-header);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+
+  .lvswitch {
+    background: var(--glass-raised);
+    -webkit-backdrop-filter: var(--glass-dock-blur);
+    backdrop-filter: var(--glass-dock-blur);
+  }
+}
+
+/* Nested content shares the panel's surface and avoids another blur layer. */
+:is(.panel, .settings-panel, .course-week, .sentence-collection)
+  :is(.panel, .practice-card, .practice-source, .practice-resume, .practice-missed) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+:root[data-theme="light"] .study-plan-card,
+.study-plan-card {
+  --plan-muted: var(--muted);
+  --plan-rule: var(--line);
+  --shortcut-surface: var(--surface);
+  --shortcut-text: var(--text);
+  color: var(--text);
+}
+
+:root[data-theme="light"] .study-plan-card .study-step-number {
+  background: var(--sunken);
+  color: var(--text);
+}
+
+:root[data-theme="light"] .study-plan-steps li:first-child .study-step-number {
+  background: color-mix(in srgb, var(--signal) 78%, var(--on-signal));
+  color: var(--on-signal);
+}
+
+.study-page-links .btn {
+  background: color-mix(in srgb, var(--signal) 15%, var(--glass-field));
+  border-color: color-mix(in srgb, var(--signal) 34%, var(--line));
+  border-radius: 15px;
+  box-shadow: var(--glass-highlight);
+}
+
+.study-goal progress {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--sunken);
+  color: var(--signal);
+}
+.study-goal progress::-webkit-progress-bar { background: var(--sunken); }
+.study-goal progress::-webkit-progress-value { background: var(--signal); }
+.study-goal progress::-moz-progress-bar { background: var(--signal); }
+
+:is(.profile-menu, .panel.cards-level-panel, .teacher-panel, .signout-dialog) {
+  --muted: var(--text);
+  border-color: var(--glass-overlay-edge);
+  border-radius: 24px;
+  box-shadow: var(--glass-overlay-highlight), var(--glass-overlay-shadow);
+}
+
+.signout-dialog::backdrop { background: rgb(0 0 0 / 24%); }
+
+.profile-menu :is(a, button.profile-menu-signout) { border-radius: 14px; }
+.profile-menu a[aria-current="page"] {
+  background: var(--glass-pill);
+  color: var(--glass-pill-ink);
+  box-shadow: none;
+}
+.profile-menu a[aria-current="page"] svg { color: currentColor; }
+
+.cards-level-panel .cards-deck-option { border-radius: 11px; }
+.cards-level-panel [data-apply-deck] { border-radius: 12px; }
+
+:is(.study-level, .lvswitch, .lesson-sections, .practice-filters button) {
+  box-shadow: var(--glass-highlight);
+}
+
+.lvswitch {
+  border-color: var(--glass-overlay-edge);
+  box-shadow: var(--glass-overlay-highlight), var(--glass-overlay-shadow);
+}
+
+:is(.spk, .btn.ghost, .practice-shortcuts > a, .practice-shortcuts > button) {
+  box-shadow: var(--glass-highlight);
+}
+
+.btn.ghost { background: var(--glass-field); }
+.practice-shortcuts > :is(a, button) { border-radius: 17px; }
+.profile-menu-button { background: var(--glass-field); }
+
+/* Cards retain their flip and drag transforms on an opaque, tinted surface. */
+.face.front {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--surface) 92%, white), var(--surface));
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-highlight), var(--glass-overlay-shadow);
+}
+
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="hidden"]),
+textarea,
+select {
+  background-color: var(--glass-field);
+}
+
+select option { background: var(--bg); color: var(--text); }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offset: 3px; }
+.foot { background: var(--glass-field); }
+
+/* The dock is a body-level sibling so the header's blur cannot contain it. */
+@media (max-width: 700px) {
+  body:not(.entry-screen, .info-page) {
+    --mobile-nav-offset: calc(104px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: var(--mobile-nav-offset);
+  }
+
+  :root:is([data-app-text="large"], [data-app-text="extra"]) body:not(.entry-screen, .info-page) {
+    --mobile-nav-offset: calc(136px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .primary-nav {
+    --muted: var(--text);
+    z-index: 24;
+    inset: auto max(14px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+    width: auto;
+    max-width: 460px;
+    height: auto;
+    min-height: 76px;
+    margin-inline: auto;
+    padding: 6px;
+    gap: 3px;
+    border: 1px solid var(--glass-overlay-edge);
+    border-radius: 40px;
+    background: var(--surface);
+    box-shadow: var(--glass-overlay-highlight), var(--glass-overlay-shadow);
+  }
+
+  .primary-nav a {
+    position: relative;
+    z-index: 1;
+    gap: 4px;
+    min-width: 0;
+    min-height: 62px;
+    padding: 8px 2px;
+    border-radius: 32px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.25;
+    font-weight: 600;
+    transition:
+      background-color var(--motion-ui) var(--ease-standard),
+      color var(--motion-ui) var(--ease-standard),
+      scale var(--motion-fast) var(--ease-standard);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .primary-nav a[aria-current="page"] {
+    background: var(--glass-pill);
+    color: var(--glass-pill-ink);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%);
+  }
+
+  .primary-nav.has-pill a[aria-current="page"] {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .primary-nav > .pill {
+    position: absolute;
+    inset: 0 auto auto 0;
+    z-index: 0;
+    border-radius: 32px;
+    background: var(--glass-pill);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%);
+    pointer-events: none;
+    transition: none;
+  }
+
+  .primary-nav svg {
+    width: 23px;
+    height: 23px;
+    stroke-width: 1.9;
+    transition: transform var(--motion-ui) var(--ease-standard);
+  }
+
+  .primary-nav a[aria-current="page"] svg { transform: translateY(-1px); }
+  .primary-nav a:active { scale: .94; }
+  .primary-nav a:focus-visible { outline-offset: -3px; }
+  .primary-nav .due-badge { top: 3px; right: calc(50% - 28px); box-shadow: none; }
+  .entry-screen > .primary-nav { display: none; }
+
+  body:not(.entry-screen) #teacher { bottom: calc(var(--mobile-nav-offset) + 8px); }
+  .teacher-panel { max-height: calc(100dvh - var(--mobile-nav-offset, 104px) - 90px); }
+  .lesson-exercise-navigation:not([hidden]) { bottom: var(--mobile-nav-offset); }
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .primary-nav {
+      background: var(--glass-raised);
+      -webkit-backdrop-filter: var(--glass-dock-blur);
+      backdrop-filter: var(--glass-dock-blur);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary-nav a, .primary-nav svg { transition: none; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root, :root[data-theme="light"] {
+    --glass-panel: var(--surface);
+    --glass-raised: var(--surface);
+    --glass-header: var(--bg);
+    --glass-field: var(--bg);
+  }
+  body::before { display: none; }
+}
+
+@media (forced-colors: active) {
+  body::before { display: none; }
+  .primary-nav a[aria-current="page"] { outline: 2px solid Highlight; }
+}
+
+@media print {
+  body::before, .primary-nav { display: none; }
+}

@@ -10,7 +10,11 @@ import { correctLessons } from './a1_review_corrections.mjs';
 import { enrichVocabulary, addEssentialVocabulary } from './a1_vocabulary_support.mjs';
 import { strengthenA1 } from './reference_learning_support.mjs';
 import { alignA1Notebook } from './a1_notebook_alignment.mjs';
+import { applyNotebookSequence } from './a1_notebook_sequence.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+if (JSON.parse(fs.readFileSync(path.join(root, 'data/a1-course.json'), 'utf8')).format === 'coursebook') {
+  throw new Error('A1 now uses Mein Kursbuch. Run python tools/build_a1_book.py to rebuild it from the coursebook.');
+}
 const pair = (de, en) => ({ de, en });
 const vocab = (rows) => rows.map(([de, en, pl]) => ({ de, en, ...(pl ? { pl } : {}) }));
 const choice = (question, options, answer, hint, extra = {}) => ({ type: 'choice', question, options, answer, hint, ...extra });
@@ -23,14 +27,30 @@ function lesson(id, title, germanTitle, intro, head, rows, rules, examples, word
   lessons.push({ id, title, germanTitle, intro, table: { head, rows }, rules, examples: examples.map(([de, en]) => pair(de, en)), vocab: vocab(words), tasks: [...tasks, ...(reading ? [choice(reading[1], reading[2], reading[3], reading[4], { readingText: reading[0], englishOptions: true })] : [])] });
 }
 
+const alphabetRows = [
+  ['A B C D E F G', 'a, be, ce, de, e, ef, ge', 'Ah, Beh, Zeh, Deh, Eh, Eff, Geh.'],
+  ['H I J K L M N', 'ha, i, jot, ka, el, em, en', 'Hah, Ih, Jott, Kah, Ell, Emm, Enn.'],
+  ['O P Q R S T U', 'o, pe, ku, er, es, te, u', 'Oh, Peh, Kuh, Err, Ess, Teh, Uh.'],
+  ['V W X Y Z', 'vau, we, ix, ypsilon, zett', 'Fau, Weh, Iks, Ypsilon, Zett.'],
+  ['Ä Ö Ü ß', 'ä, ö, ü, Eszett', 'Äh, Öh, Üh, Eszett.'],
+];
 lesson(9, 'German sounds, the alphabet and spelling', 'Laute und Alphabet',
   'Learn how written German becomes speech. Begin with clear, understandable sounds, then spell your name and ask for repetition. You do not need to sound like a native speaker.',
-  ['Spelling', 'Sound or example'], [['ei', 'mein, drei'], ['ie', 'sieben, wie'], ['eu / äu', 'neun, Häuser'], ['sch / sp / st', 'Schule, sprechen, Straße'], ['ch', 'ich / Buch: two different sounds'], ['ä / ö / ü', 'März, schön, fünf']],
-  ['Listen, pause, repeat, then say the example without reading. Use short groups of words.', 'German letter names differ from English ones. Practise a complete alphabet recording; pay special attention to E, G, J, V, W and Z.', 'A long vowel and a short vowel can change a word: practise bieten / bitten and Stadt / Staat with a speaker.', 'Pronounce the end of a word clearly. Final b, d and g often sound like p, t and k.', 'Ask for help: Bitte langsam. Noch einmal, bitte. Können Sie das bitte buchstabieren?'],
+  ['Letters', 'Letter names'], alphabetRows.map(([letters, names]) => [letters, names]),
+  ['Listen, pause, repeat, then say the example without reading. Use short groups of words.', 'Play the German name of each letter and repeat it. Pay special attention to E, G, J, V, W and Z.', 'A long vowel and a short vowel can change a word: practise bieten / bitten and Stadt / Staat with a speaker.', 'Pronounce the end of a word clearly. Final b, d and g often sound like p, t and k.', 'Ask for help: Bitte langsam. Noch einmal, bitte. Können Sie das bitte buchstabieren?'],
   [['Wie schreibt man Ihren Namen?', 'How do you spell your name?'], ['Mein Name ist Weber: W, E, B, E, R.', 'My name is Weber: W, E, B, E, R.'], ['Können Sie das bitte wiederholen?', 'Can you repeat that, please?'], ['Bitte sprechen Sie langsam.', 'Please speak slowly.']],
   [['buchstabieren', 'to spell'], ['wiederholen', 'to repeat'], ['langsam', 'slowly'], ['der Buchstabe', 'letter', 'Buchstaben'], ['der Name', 'name', 'Namen'], ['die Sprache', 'language', 'Sprachen'], ['verstehen', 'to understand'], ['sprechen', 'to speak']],
   [choice('Which spelling usually has a long ee sound?', ['ei', 'ie', 'eu'], 1, 'ie usually represents a long vowel, as in sieben.'), fill('Bitte sprechen Sie ___. (slowly)', 'langsam', 'Ask for a slower pace.'), order('Build a polite request to repeat.', 'Können Sie das bitte wiederholen', 'Können is first in this yes/no question; wiederholen finishes it.'), listen('Guten Tag. Mein Name ist Lena Berg. Berg schreibt man B, E, R, G.', 'What is the surname?', ['Berg', 'Berger', 'Beck'], 0), write('Write two polite sentences asking for repetition and spelling.', 'Können Sie das bitte wiederholen? Können Sie das bitte buchstabieren?')],
   ['Anmeldung: Bitte schreiben Sie Ihren Namen deutlich. Schreiben Sie auch Ihre Telefonnummer. Bei Fragen sprechen Sie mit Frau Weber.', 'What information is requested?', ['Name and phone number', 'Nationality only', 'Exam result'], 0, 'Look for the two fields: Namen and Telefonnummer.']);
+const letterAudio = Object.fromEntries(alphabetRows.flatMap(([letters, , sounds]) => {
+  const clips = sounds.slice(0, -1).split(', ');
+  return letters.split(' ').map((letter, index) => [letter, clips[index]]);
+}));
+Object.assign(lessons.at(-1).table, {
+  title: 'The German alphabet',
+  letterAudio,
+  videoUrl: 'https://www.youtube.com/watch?v=hAkxKMlYUI4',
+});
 
 lesson(10, 'Numbers, prices and contact details', 'Zahlen und Kontakt',
   'Say numbers accurately and recognise them in speech. Use them for age, prices, telephone numbers, house numbers and postcodes.',
@@ -373,6 +393,7 @@ const original = JSON.parse(fs.readFileSync(path.join(root, 'data', 'a1.json'), 
 strengthenA1(course);
 alignA1Notebook(course, original);
 correctLessons([...original.lessons, ...lessons]);
+applyNotebookSequence(course, original);
 addEssentialVocabulary(original.topics);
 for (const l of [...original.lessons, ...lessons]) enrichVocabulary(l.vocab);
 for (const t of [...original.topics, ...course.topics]) enrichVocabulary(t.vocab);
@@ -390,4 +411,4 @@ fs.writeFileSync(path.join(root, 'data', 'a1.json'), originalText + '\n');
 fs.writeFileSync(path.join(root, 'data', 'a1-course.json'), JSON.stringify(course, null, 2) + '\n');
 fs.mkdirSync(path.join(root, 'docs'), { recursive: true });
 fs.writeFileSync(path.join(root, 'docs', 'A1-CURRICULUM.md'), curriculumDocument(course, original));
-console.log(`Wrote ${lessons.length} new lessons and ${modules.length} course modules.`);
+console.log(`Wrote ${course.lessonOrder.length} A1 lessons and ${course.modules.length} course modules.`);

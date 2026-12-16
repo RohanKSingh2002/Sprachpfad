@@ -52,6 +52,9 @@ def spoken_texts():
             content.setdefault("topics", []).extend(course.get("topics", []))
             content["test"] = course.get("test", content["test"])
         for lesson in content["lessons"]:
+            for table in [lesson.get("table", {}), *lesson.get("tables", [])]:
+                for audio in table.get("letterAudio", {}).values():
+                    texts.setdefault(audio)
             for example in lesson.get("examples", []):
                 texts.setdefault(example["de"])
             for word in lesson.get("vocab", []):
@@ -63,7 +66,8 @@ def spoken_texts():
                     texts.setdefault(task["modelAnswer"])
         for support in course.get("support", {}).values():
             for drill in support.get("pronunciationDrills", []):
-                texts.setdefault(drill["text"])
+                for sample in drill.get("samples", [drill]):
+                    texts.setdefault(sample.get("audioText", sample["text"]))
             for item in support.get("speaking", []):
                 texts.setdefault(item["modelAnswer"])
         for module in course.get("modules", []):
@@ -115,28 +119,28 @@ SAY_AS = {
     "kennenlernen": "kennen lernen",
     "Hallo": "Hallo!",
     "schmecken": "schmecken!",
-    "Straße schreibt man mit ß.": "Straße schreibt man mit Eszett.",
+    "StraÃŸe schreibt man mit ÃŸ.": "StraÃŸe schreibt man mit Eszett.",
 }
 
 # Loanwords and compounds the voice's German spelling rules get wrong, respelled wherever they appear
 RESPELL = [
-    (r"\bApp\b", "Äpp"),
+    (r"\bApp\b", "Ã„pp"),
     (r"\bjogge(n?)\b", r"dschogge\1"),
-    (r"\bchatten\b", "tschätten"),
+    (r"\bchatten\b", "tschÃ¤tten"),
     (r"\bSmartphone\b", "Smartfohn"),
     (r"\bHomeoffice\b", "Hohm-Offis"),
     (r"\bEsstisch\b", "Ess-Tisch"),
     (r"\bGarage\b", "Ga-rahsche"),
-    (r"\bCousin\b", "Ku-säng"),
+    (r"\bCousin\b", "Ku-sÃ¤ng"),
     (r"\bFitnessstudio\b", "Fitness-Studio"),
     (r"\bFebruar\b", "Fehbruar"),
     (r"\bSonnencreme\b", "Sonnenkreem"),
-    (r"\brecycel(n|t)\b", r"ri-ßaikel\1"),
+    (r"\brecycel(n|t)\b", r"ri-ÃŸaikel\1"),
     (r"\beinchecken\b", "eintschecken"),
     (r"\bToilette\b", "Toa-lette"),
     (r"\bRathaus\b", "Raht-Haus"),
     (r"\bHotel\b", "Hotell"),
-    (r"\bGoethestraße\b", "Göhte-Straße"),
+    (r"\bGoethestraÃŸe\b", "GÃ¶hte-StraÃŸe"),
     (r"\bNotarzt\b", "Not-Arzt"),
     (r"\bfit\b", "fitt"),
 ]
@@ -145,8 +149,8 @@ RESPELL = [
 LETTER_NAMES = {
     "A": "Ah", "B": "Beh", "C": "Zeh", "D": "Deh", "E": "Eh", "F": "Eff", "G": "Geh", "H": "Hah", "I": "Ih",
     "J": "Jott", "K": "Kah", "L": "Ell", "M": "Emm", "N": "Enn", "O": "Oh", "P": "Peh", "Q": "Kuh", "R": "Err",
-    "S": "Ess", "T": "Teh", "U": "Uh", "V": "Fau", "W": "Weh", "X": "Iks", "Y": "Üpsilon", "Z": "Zett",
-    "Ä": "Äh", "Ö": "Öh", "Ü": "Üh", "ß": "Eszett",
+    "S": "Ess", "T": "Teh", "U": "Uh", "V": "Fau", "W": "Weh", "X": "Iks", "Y": "Ãœpsilon", "Z": "Zett",
+    "Ã„": "Ã„h", "Ã–": "Ã–h", "Ãœ": "Ãœh", "ÃŸ": "Eszett",
 }
 
 
@@ -159,14 +163,14 @@ def for_speech(text):
         text = f"{LETTER_NAMES[text[0]]}, {text[2:]}"
     text = SAY_AS.get(text, text)
     # Read contact digits individually and spell surnames using German letter names.
-    digit_names = ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun"]
+    digit_names = ["null", "eins", "zwei", "drei", "vier", "fÃ¼nf", "sechs", "sieben", "acht", "neun"]
     text = re.sub(r"(?<!\w)0\d{3,}(?: \d{2,})*(?!\w)", lambda m: ", ".join(digit_names[int(c)] for c in m[0] if c.isdigit()), text)
     text = re.sub(r"(?<!\d)\d{5}(?!\d)", lambda m: ", ".join(digit_names[int(c)] for c in m[0]), text)
-    text = re.sub(r"(?<!\w)[A-ZÄÖÜ](?=\s*[,\.]|\s*$)", lambda m: LETTER_NAMES[m[0]], text)
+    text = re.sub(r"(?<!\w)[A-ZÃ„Ã–Ãœ](?=\s*[,\.]|\s*$)", lambda m: LETTER_NAMES[m[0]], text)
     for pattern, spoken in RESPELL:
         text = re.sub(pattern, spoken, text)
-    text = text.replace(" — ", " ").replace("—", ", ")
-    text = text.replace(" … ", ", ").replace("…", ", ").replace("...", ", ")
+    text = text.replace(" â€” ", " ").replace("â€”", ", ")
+    text = text.replace(" â€¦ ", ", ").replace("â€¦", ", ").replace("...", ", ")
     text = " ".join(text.split())
     return text if text[-1:] in ".!?" else text + "."
 
@@ -295,9 +299,10 @@ def main():
     parser.add_argument("--prune", action="store_true", help="delete recordings nothing uses any more")
     args = parser.parse_args()
 
+    manifest_file = AUDIO / "index.json"
     texts = spoken_texts()
     dialogues = dialogue_segments()
-    lesson_voices = lesson_dialogue_voices()
+    voices = lesson_dialogue_voices()
     ids = {text: clip_id(text) for text in texts}
     if len(set(ids.values())) != len(ids):
         sys.exit("Two texts got the same file name; change one of them slightly.")
@@ -307,13 +312,13 @@ def main():
 
     if todo:
         tts = load_voice(ensure_model())
-        second = load_voice(ensure_model(SECOND_VOICE)) if any(t in dialogues or lesson_voices.get(t) == 1 for t in todo) else None
+        second = load_voice(ensure_model(SECOND_VOICE)) if any(t in dialogues or voices.get(t) == 1 for t in todo) else None
         start = time.time()
         for n, text in enumerate(todo, 1):
             if text in dialogues:
                 pcm, rate = record_dialogue([tts, second], dialogues[text], args.speed)
             else:
-                voice = second if lesson_voices.get(text) == 1 else tts
+                voice = second if voices.get(text) == 1 else tts
                 pcm, rate = record(voice, text, args.speed)
             (AUDIO / f"{ids[text]}.mp3").write_bytes(to_mp3(pcm, rate))
             if n % 25 == 0 or n == len(todo):
@@ -327,8 +332,8 @@ def main():
         print(f"{len(stale)} unused recordings deleted")
 
     manifest = {"voice": VOICE_LABEL, "dialogueVoices": [VOICE_LABEL, "Kerstin (Piper de_DE-kerstin-low)"], "dialogues": [ids[t] for t in dialogues], "speed": args.speed, "clips": sorted(ids.values())}
-    (AUDIO / "index.json").write_text(json.dumps(manifest, indent=0) + "\n", encoding="utf-8")
-    print(f"audio/index.json lists {len(ids)} recordings")
+    manifest_file.write_text(json.dumps(manifest, indent=0) + "\n", encoding="utf-8")
+    print(f"audio/index.json lists {len(manifest['clips'])} recordings")
 
 
 if __name__ == "__main__":

@@ -44,6 +44,7 @@ export async function loadContent() {
   levels.forEach((meta, index) => {
     const { lessons: baseLessons, topics = [], test: baseTest } = files[index];
     const course = courses[index];
+    course?.retiredWords?.forEach(word => archivedFlashcardWords.add(word));
     topics.push(...(course?.topics || []));
     const byId = new Map([...baseLessons, ...(course?.lessons || [])].map((l) => [l.id, l]));
     const lessons = course ? course.lessonOrder.map((id) => byId.get(id)) : baseLessons;
@@ -56,7 +57,7 @@ export async function loadContent() {
       lesson.position = position + 1;
       lesson.kind = "lesson";
       lesson.key = `${level.id}-${lesson.id}`; // used in saved progress and flashcard links
-      lesson.dialogue = dialogues[level.id]?.[lesson.id];
+      lesson.dialogue = course?.format === 'coursebook' ? undefined : dialogues[level.id]?.[lesson.id];
       if (course?.support[lesson.id]) {
         const { readingTask, ...support } = course.support[lesson.id];
         Object.assign(lesson, support);

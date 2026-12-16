@@ -24,8 +24,12 @@ export const reducedMotion = () => {
 /** True when animations should run: GSAP loaded and the visitor hasn't asked for reduced motion. */
 export const motionOK = () => !!gsap && !reducedMotion();
 export function applyDisplayPreferences() {
-  document.documentElement.dataset.appText = sitePreferences().text;
+  const { text, glass } = sitePreferences();
+  document.documentElement.dataset.appText = text;
+  document.documentElement.dataset.glass = glass;
   document.documentElement.dataset.motion = reducedMotion() ? "reduced" : "full";
+  // Public information pages can restore this appearance before the app loads.
+  try { localStorage.setItem("sprachpfad.glass", glass); } catch { /* This visit still uses the selected style. */ }
 }
 /** A mouse or trackpad (hover effects make sense). */
 export const finePointer = () => fineQuery.matches;

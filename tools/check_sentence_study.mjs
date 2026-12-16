@@ -1,4 +1,4 @@
-// Exercises save migrations and offline audio responses without touching real study progress.
+// Exercises save migrations and reminder behavior without touching real study progress.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
@@ -18,13 +18,18 @@ globalThis.Date = class extends NativeDate {
 };
 let snapshot;
 const init = value => state.initState({ value, onSave: saved => { snapshot = saved; } });
-const lesson = content.LEVELS[0].lessons.find(item => item.examples.length >= 4);
+// Pick independent search phrases: a dialogue can repeat its opening greeting.
+const lesson = content.LEVELS[0].lessons.find(item => item.examples.length >= 4 &&
+  item.examples[2].en && item.examples.every((example,i) =>
+    (i === 0 || !example.de.includes(item.examples[0].de)) &&
+    (i === 2 || !example.en.includes(item.examples[2].en))));
 const cards = lesson.examples.map((_, index) => state.lessonSentence(lesson, index)).filter(Boolean);
 const [first, second, third] = cards;
 const today = todayKey();
 
 init({
   sentencePreferences: { speed: 1.25, pause: 3, autoplay: false, loop: true, largeText: true, language: "fr" },
+  sitePreferences: { cardDirection: "en", cardSize: 10, cardMissed: true },
   sentenceReview: { [first.id]: { due: today, seen: today, missed: false, rating: 3 } },
   studyGoal: { unit: "actions", target: 12 },
   recentLessons: [lesson.key],
@@ -36,7 +41,9 @@ assert.equal(state.sentencePreferences().pause, 3);
 assert.deepEqual(state.studyGoal(), { unit: "actions", target: 12 });
 assert.equal(state.sentenceReviewInfo(first.id).rating, 3);
 assert.equal(state.sitePreferences().appLanguage, "fr", "The previous shared language should migrate");
-state.setSitePreferences({ appLanguage: "es", reviewMode: "listen", cardDirection: "en", cardSize: 10 });
+assert.equal(state.sitePreferences().glass, "standard", "Older saves use the standard glass effect");
+assert.ok(!("cardDirection" in state.sitePreferences()) && !("cardSize" in state.sitePreferences()) && !("cardMissed" in state.sitePreferences()));
+state.setSitePreferences({ appLanguage: "es", reviewMode: "listen", glass: "strong" });
 assert.equal(state.sentencePreferences().language, "fr", "Changing the app language should leave the prompt language alone");
 
 state.setSentencePreferences({ speed: 1.05, loop: "batch", languagePause: 0.5, pairEveryRepeat: true });
@@ -97,8 +104,7 @@ assert.equal(state.sentencePreferences().speed, 1.05);
 assert.equal(state.sentencePreferences().loop, "batch");
 assert.equal(state.sitePreferences().appLanguage, "es");
 assert.equal(state.sitePreferences().reviewMode, "listen");
-assert.equal(state.sitePreferences().cardDirection, "en");
-assert.equal(state.sitePreferences().cardSize, 10);
+assert.equal(state.sitePreferences().glass, "strong", "The glass preference survives reloading saved progress");
 assert.equal(state.hasShadowedSentence(second.id), true);
 state.setSentencePreferences({ smartSource: "all", smartSize: 30 });
 assert.equal(state.smartReviewPlan(true).size, 30);
@@ -109,39 +115,28 @@ assert.equal(state.smartReviewPlan().size, 20);
 
 const handlers = new Map();
 const origin = "https://example.test/learn/";
-const clip = new URL("audio/abcd.mp3", origin);
-const calls = [];
-const cachedBytes = new Uint8Array([1, 2, 3, 4, 5, 6]);
+const retiredCaches = ["sprachpfad:/learn/:shell", "sprachpfad:/learn/:lesson:a1-9"];
+const deleted = [];
+let claimed = false;
 const worker = vm.createContext({
-  self: { registration: { scope: origin }, addEventListener: (type, handler) => handlers.set(type, handler) },
-  URL, Response,
-  fetch: async () => { throw new Error("Offline"); },
+  self: {
+    registration: { scope: origin }, addEventListener: (type, handler) => handlers.set(type, handler),
+    clients: { claim: async () => { claimed = true; } },
+  },
+  URL,
   caches: {
-    keys: async () => ["sprachpfad:/learn/:lesson:a1-9"],
-    match: async (url, { cacheName }) => {
-      calls.push([url, cacheName]);
-      if (url === clip.href) return new Response(cachedBytes);
-      if (url === origin) return new Response("offline shell");
-    },
+    keys: async () => [...retiredCaches, "sprachpfad:/preview/:lesson:a1-9", "another-app"],
+    delete: async name => deleted.push(name),
   },
 });
 vm.runInContext(await readFile(new URL("../study-worker.js", import.meta.url), "utf8"), worker);
-function fetchThroughWorker(request) {
-  let result;
-  handlers.get("fetch")({ request, respondWith: response => { result = response; } });
-  return result;
-}
-const partial = await fetchThroughWorker(new Request(clip, { headers: { Range: "bytes=1-3" } }));
-assert.equal(partial.status, 206);
-assert.equal(partial.headers.get("content-range"), "bytes 1-3/6");
-assert.deepEqual([...new Uint8Array(await partial.arrayBuffer())], [2, 3, 4]);
-const invalid = await fetchThroughWorker(new Request(clip, { headers: { Range: "bytes=10-" } }));
-assert.equal(invalid.status, 416);
-const navigation = { method: "GET", cache: "default", mode: "navigate", headers: new Headers() };
-assert.equal(await (await fetchThroughWorker({ ...navigation, url: origin })).text(), "offline shell");
-assert.equal(fetchThroughWorker({ ...navigation, url: `${origin}?code=example` }), undefined);
-assert.equal(fetchThroughWorker(new Request("https://other.test/audio/abcd.mp3")), undefined);
-assert(calls.every(([, name]) => name.startsWith("sprachpfad:/learn/:")));
+let activation;
+handlers.get("activate")({ waitUntil: promise => { activation = promise; } });
+await activation;
+assert.deepEqual(deleted, retiredCaches);
+assert.ok(claimed);
+assert.ok(!handlers.has("fetch"), "The worker no longer serves offline lessons or audio.");
+assert.ok(handlers.has("notificationclick"));
 
 const storage = new Map();
 globalThis.localStorage = { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) };
@@ -158,9 +153,6 @@ const events = new Map();
 globalThis.window = { addEventListener: (type, callback) => events.set(type, callback) };
 globalThis.Notification = { permission: "default", requestPermission: async () => "denied" };
 const reminders = await import("../js/study-reminder.js");
-const weekdayCalendar = reminders.studyReminderCalendar("18:00", new Date(2026, 10, 6, 19), ["MO", "WE"]);
-assert.match(weekdayCalendar, /DTSTART:20261109T180000/);
-assert.match(weekdayCalendar, /RRULE:FREQ=WEEKLY;BYDAY=MO,WE/);
 await assert.rejects(reminders.setStudyNotification("18:00", true), /Allow notifications/);
 assert.equal(reminders.studyNotification().enabled, false);
 globalThis.Notification.permission = "granted";
@@ -191,4 +183,4 @@ try {
   globalThis.setTimeout = nativeTimer;
   globalThis.clearTimeout = nativeClear;
 }
-console.log("Sentence preferences, old saves, split ratings, ranges, imports, Smart Review, goals, resume, offline audio, and reminders passed.");
+console.log("Sentence preferences, old saves, split ratings, imports, Smart Review, goals, resume, cache cleanup and reminders passed.");

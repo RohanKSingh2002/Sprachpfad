@@ -3,9 +3,9 @@ export function curriculumDocument(course, original) {
   const positions = new Map(course.lessonOrder.map((id, i) => [id, i + 1]));
   const roadmap = course.modules.map((m, moduleIndex) => `### Module ${moduleIndex + 1}: ${m.title}
 
-**Regular pace:** week ${moduleIndex + 1}; ${m.hours} hours plus one hour of cumulative review.
+**Group:** ${m.section === 'notebook' ? 'Notebook lessons' : m.section === 'exam' ? 'Exam preparation' : 'Extra practice'}.
 
-${m.lessonIds.map(id => `- Lesson ${positions.get(id)}: **${lessons.get(id).title}** — ${lessons.get(id).intro}`).join('\n')}
+${m.lessonIds.map(id => `- Lesson ${positions.get(id)}: **${lessons.get(id).title}**${course.notebookPages?.[id] ? ` (notebook PDF pages ${course.notebookPages[id]})` : ''} — ${lessons.get(id).intro}`).join('\n')}
 
 **Outcomes:** ${m.goals.join(' ')}
 
@@ -32,7 +32,7 @@ Prepared: ${course.updated}. Target: ${course.targetExam}. Audience: adult begin
 
 The learner should be able to handle simple everyday situations, understand practical information, give personal details, ask and answer basic questions, make requests, complete forms and write short messages. A correct grammar exercise is one part of that outcome. The learner must also use the language with an unfamiliar prompt, recording or conversation partner.
 
-The course contains 32 sequenced lessons in 16 modules, with vocabulary, pronunciation, listening, reading, writing, interaction and a checkpoint in every module. Existing lesson and checkpoint identifiers remain stable so that older links and saved results continue to refer to the same material. The visible sequence follows the learner's A1 notebook from spelling and personal information through present-tense grammar, family and articles, food and shopping, time and routines, housing, requests and case patterns, past events, and four-skill exam preparation.
+The course contains ${course.lessonOrder.length} lessons in ${course.modules.length} modules. The ${Object.keys(course.notebookPages).length} notebook lessons follow the scan from alphabet and greetings to compass directions. Additional travel, weather, Perfekt and exam lessons follow. Lesson and checkpoint IDs are retained for existing progress. Week boundaries depend on pace and the number of lesson targets in each module.
 
 The course contains original lessons, 16 supported workshops and one preparation assessment. The October 2026 tutor review led to revised grammar, clearer exercise prompts, accepted word-order alternatives, separate goals and speaking models for every lesson, and fuller vocabulary support. Locally generated German recordings cover the spoken course lines; the mock dialogues use two distinct voices. These are synthetic recordings. Independent listening review and assessment with real learners remain further quality work.
 
@@ -172,9 +172,9 @@ Each module now includes an original transfer task with a short success checklis
 
 Private reference material informed the topic and skill review. No scans, notebook examples, names or personal details were copied into the course. See docs/COURSE-REFERENCE-UPDATE.md for the scope of the review and the related A2/B1 changes.
 
-### A1 notebook alignment, 12 November 2026
+### A1 notebook sequence, 14 November 2026
 
-The 123-page A1 notebook was reviewed for its topic progression and recurring practice forms. The roadmap now places food and negation before time and routines, then housing before modal requests and health. The course explicitly teaches the notebook's location-versus-destination distinction, common accusative and dative object pronouns, imperative forms, and bounded clothing adjective endings. Every lesson now ends with one additional, scored notebook-style drill such as a conjugation or case gap, a word-order build, or a short meaning check. These drills and all example sentences were independently written; notebook answers and personal examples were not copied. Lesson and checkpoint IDs remain stable, while the displayed module numbers follow the new order.
+The roadmap includes the notebook's shorter topics, including arithmetic, sequential expressions, school subjects, demonstratives, two-object word order and reading years aloud. Lessons use original examples and notebook-style exercises such as conjugation gaps, sentence building and short model responses. The private notebook and its personal details are excluded from the site.
 
 Before public claims of comprehensive A1 preparation, have a German educator review the syllabus, new lessons, translations, distractors and models; audit vocabulary and meanings against the official reference; review natural audio; and have beginners complete the path and unfamiliar assessment tasks. Correct ambiguous prompts and false rejections of acceptable answers.
 

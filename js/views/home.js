@@ -1,12 +1,13 @@
 // Home presents today's study suggestions and direct links to the study pages.
 import { LEVELS, FAQ } from "../content.js";
-import { dailyGoalProgress, dueCount, lessonSentenceProgress, sitePreferences, smartReviewPlan, nextLesson, openedToday, pinnedStudySets, recentStudyLessons } from "../state.js";
+import { dailyGoalProgress, dueCount, sitePreferences, smartReviewPlan, nextLesson, openedToday, pinnedStudySets } from "../state.js";
 import { ARROW_ICON } from "../ui/icons.js";
 import { esc } from "../utils.js";
 import { todayStudyPlan } from "../course-plan.js";
 import { sessionSteps } from "../home-activities.js";
 import { pendingPractice } from "../practice-progress.js";
 import { GUIDED_SENTENCE_LIMIT, guidedWords } from "../guided-study.js";
+import { lessonsEnabled } from "../site-features.js";
 
 export const updatesInPlace = true;
 const ICONS = {
@@ -24,33 +25,41 @@ function practiceChoice(level, lesson) {
     resume: saved.position + 1, total: saved.indices.length,
   };
   const bank = (level.practice || []).filter(set => set.skill !== "writing" && set.items.length);
-  if (!bank.length) return { title: `${level.name} practice`, href: `#/${level.id}/practice`, min: 6 };
+  if (!bank.length) return { title: `${level.name} exercises`, href: `#/${level.id}/practice`, min: 6 };
   const set = bank[Math.min(bank.length - 1, Math.floor(((lesson?.position || 1) - 1) / 2))];
   return { title: set.title, href: `#/${level.id}/practice?set=${encodeURIComponent(set.id)}`, min: set.minutes };
 }
 
+function practiceActivities(level, home) {
+  const practice = practiceChoice(level, nextLesson(level));
+  const count = dueCount();
+  const words = count ? { title: "Review due words", href: "#/karten?l=due", min: Math.ceil(count / 6) } : null;
+  const primary = (home === "course" ? null : words) || practice;
+  return { plan: null, steps: words ? [words, practice] : [practice], primary, practice, course: practice, review: smartReviewPlan(), home };
+}
+
 /** Prioritise due review, then scheduled course work; no choice is required to start. */
 export function homeActivities(level) {
+  const { home } = sitePreferences();
+  if (!lessonsEnabled) return practiceActivities(level, home);
   const plan = todayStudyPlan(level);
   const steps = sessionSteps(level, plan);
   const open = steps.filter(step => !step.done);
   const lesson = plan?.session?.unit.lesson || nextLesson(level);
   const practice = practiceChoice(level, lesson);
-  const { home, cardMissed } = sitePreferences();
-  const dueWordsStep = open.find(step => step.href === "#/karten?l=due");
-  const words = !cardMissed || guidedWords().length ? dueWordsStep : null;
+  const words = open.find(step => step.href === "#/karten?l=due");
   const course = open.find(step => !step.href.startsWith("#/karten"));
   const review = smartReviewPlan();
   const sentences = (home === "review" || !course) && review.due
     ? { title: "Review due sentences", href: "#/sentences?mode=smart", sub: "Practise the sentences due today, then try a few new ones.", min: 5 } : null;
   const primary = (home === "course" ? course || words || sentences : words || sentences || course)
-    || open.find(step => step !== dueWordsStep)
+    || open[0]
     || { ...practice, sub: "Today's suggested activities are done. Try a short practice set if you feel like more." };
   return { plan, steps, primary, lesson, practice, course, review, home };
 }
 
 function presentation(step, level) {
-  if (step.resume) return { kind: "practice", label: `${level.name} workbook`, title: step.title,
+  if (step.resume) return { kind: "practice", label: `${level.name} · Exercises`, title: step.title,
     description: `Exercise ${step.resume} of ${step.total} · Saved on this device`, action: `Resume exercise ${step.resume}` };
   if (step.href === "#/sentences?mode=smart") return { kind: "practice", label: "Sentence review", title: step.title, description: step.sub, action: "Start Smart Review" };
   const lessonId = step.href.match(/\/lektion\/(\d+)/)?.[1];
@@ -58,8 +67,8 @@ function presentation(step, level) {
   if (step.href.startsWith("#/karten")) {
     const review = step.href.includes("l=due");
     return { kind: "cards", label: review ? "Word review" : "Flashcards", title: step.title,
-      description: review ? `${dueCount()} words are ready for another look. Recall the meaning, then flip to check.` : step.sub,
-      action: review ? "Start word review" : "Start flashcards" };
+      description: review ? "Open Flashcards and choose Due today." : step.sub,
+      action: review ? null : "Start flashcards" };
   }
   if (lesson) {
     const exercises = step.href.includes("part=exercises");
@@ -73,7 +82,7 @@ function presentation(step, level) {
     action: step.href.includes("part=feedback") ? "Open checkpoint feedback" : step.href.includes("part=writing") ? "Open writing task" : "Start checkpoint" };
   if (step.href.endsWith("/test")) return { kind: "practice", label: `${level.name} · Mock test`, title: step.title, description: step.sub, action: "Start mock test" };
   if (LEVELS.some(item => step.href === `#/${item.id}`)) return { kind: "lesson", label: "Your next level", title: step.title, description: "A new chapter is ready when you are.", action: "Continue learning" };
-  return { kind: "practice", label: "Extra practice", title: step.title, description: step.sub || "Work through a short practice set.", action: "Start practice" };
+  return { kind: "practice", label: "Exercises", title: step.title, description: step.sub || "Work through a short exercise set.", action: "Open exercises" };
 }
 
 function suggestedSteps({ home, course, review }, level) {
@@ -100,7 +109,8 @@ function dailyGoal(goals, complete) {
 
 function studyPageLinks(level) {
   return `<nav class="study-page-links" aria-label="Study pages">
-    <a class="btn" href="#/roadmap"><span>Lessons</span>${ARROW_ICON}</a>
+    <a class="btn" href="#/learn"><span>Learn</span>${ARROW_ICON}</a>
+    ${lessonsEnabled ? `<a class="btn" href="#/roadmap"><span>Lessons</span>${ARROW_ICON}</a>` : ""}
     <a class="btn" href="#/karten?l=${level.id}"><span>Flashcards</span>${ARROW_ICON}</a>
     <a class="btn" href="#/practice"><span>Exercises</span>${ARROW_ICON}</a>
   </nav>`;
@@ -121,25 +131,14 @@ const startLink = (href, label) => `<a class="btn study-start" data-home-start h
 
 function singleCard(step, level, links, optional = false) {
   const view = presentation(step, level);
+  const action = optional && view.kind === "lesson" && !step.href.includes("part=exercises") && step.href.includes("/lektion/") ? "Continue lesson" : view.action;
   return `<section class="study-next study-single${optional ? " study-optional" : ""}" aria-labelledby="study-next-title">
     <div class="study-next-meta"><div class="study-next-type"><span class="study-next-icon">${icon(view.kind)}</span><span>${optional ? "If you want to keep going" : esc(view.label)}</span></div>
       ${step.min && !optional ? `<span>About ${esc(step.min)} min</span>` : ""}</div>
     <div class="study-next-copy"><h2 id="study-next-title">${esc(view.title)}</h2><p class="study-next-description">${esc(optional ? view.label : view.description)}</p></div>
-    ${startLink(step.href, optional && view.kind === "lesson" && !step.href.includes("part=exercises") && step.href.includes("/lektion/") ? "Continue lesson" : view.action)}
+    ${action ? startLink(step.href, action) : ""}
     ${links}
   </section>`;
-}
-
-function recentLessons(lessons) {
-  if (!lessons.length) return "";
-  return `<details class="study-help"><summary>Recent lessons</summary><ul>${lessons.map(lesson => {
-    const { opened, seen, total, next } = lessonSentenceProgress(lesson);
-    const percent = total ? Math.round(seen / total * 100) : 0;
-    const date = opened ? new Date(opened).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "";
-    return `<li><a href="#/${lesson.level.id}/lektion/${lesson.id}">${safeStudyTitle(lesson)}</a>
-      ${date || total ? `<span class="small muted"> · ${date ? esc(date) : ""}${date && total ? " · " : ""}${total ? `${percent}% of sentences practised` : ""}</span>` : ""}
-      ${total ? `<a class="tlink small" href="#/sentences?lesson=${lesson.key}&amp;resume">${seen && seen < total ? `Continue from sentence ${next + 1}` : seen ? "Review sentences" : "Start sentence practice"}</a>` : ""}</li>`;
-  }).join("")}</ul></details>`;
 }
 
 function studyLinks(title, sets) {
@@ -157,14 +156,13 @@ export function render(level) {
   const { plan, primary, course, review, home } = activities;
   const goals = dailyGoalProgress();
   const complete = goals.some(goal => goal.value >= goal.target);
-  const lesson = nextLesson(level);
+  const lesson = lessonsEnabled ? nextLesson(level) : null;
   const optional = course || (lesson ? { title: lesson.title, href: `#/${level.id}/lektion/${lesson.id}` } : null);
   const suggestions = complete ? [] : suggestedSteps(activities, level);
   const activeSteps = complete ? (optional ? [optional] : []) : suggestions.length ? suggestions : [primary];
   const activePaths = new Set(activeSteps.map(({ href }) => href.includes("/lektion/") ? href.split("?")[0] : href));
   const unused = set => !activePaths.has(set.kind === "topic" ? `#/karten?l=${set.key}` : `#/${set.level.id}/lektion/${set.id}`);
-  const recent = recentStudyLessons().filter(unused);
-  const favorites = pinnedStudySets().filter(set => unused(set) && !recent.includes(set));
+  const favorites = pinnedStudySets().filter(set => (lessonsEnabled || set.kind === "topic") && unused(set));
   const goal = dailyGoal(goals, complete);
   const words = dueCount();
   const dueCounts = [words ? `${words} ${words === 1 ? "word" : "words"}` : "", review.due ? `${review.due} ${review.due === 1 ? "sentence" : "sentences"}` : ""].filter(Boolean);
@@ -176,9 +174,7 @@ export function render(level) {
     ${complete ? goal + (optional ? singleCard(optional, level, links, true) : links) :
       (suggestions.length ? studyPlanCard(suggestions, links) : singleCard(primary, level, links)) + `<div class="study-status">${goal}${due}</div>`}
     <div class="study-more">
-      ${recentLessons(recent)}
       ${studyLinks("Favorites", favorites)}
-      <details class="study-help"><summary>Study settings</summary><ul><li><a href="#/settings?section=goal">Change goal</a></li><li><a href="#/settings?section=review">Review settings</a></li></ul></details>
       <details class="study-help"><summary>Questions about studying</summary><dl>${FAQ.map(item => `<dt>${esc(item.question)}</dt><dd>${esc(item.answer)}</dd>`).join("")}</dl></details>
     </div>
   </div>`;

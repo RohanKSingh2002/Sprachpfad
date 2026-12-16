@@ -15,6 +15,7 @@ let level;
 const skills = COURSE_SKILLS;
 const reviewed = (module) => moduleReviewed(level, module);
 const filters = [['all', 'All'], ['next', 'Next up'], ['started', 'In progress'], ['done', 'Completed']];
+const sectionNames = { extra: 'Extra A1 practice', exam: 'A1 exam preparation' };
 let statusFilter;
 const nextTarget = plan => plan.units.find(unit => !unit.done);
 
@@ -74,7 +75,7 @@ function moduleHeadingHTML(module, plan, sequence, continuationLinks = []) {
   const firstWeek = targets[0].week;
   const lastWeek = targets[targets.length - 1].lastWeek;
   const timing = firstWeek === lastWeek ? '' : `Weeks ${firstWeek}–${lastWeek} · `;
-  return `<span class="course-module-number">${sequence}</span><span><b>${esc(module.title)}</b><small>${timing}${lessons.length} lessons · ${module.hours} hours of study and practice</small>${continuationLinks.map(link => `<small class="course-module-continue">${link}</small>`).join('')}</span><span class="course-module-status" data-module-status="${module.id}">${reviewed(module) ? 'Practice reviewed' : `${lessons.filter(isDone).length}/${lessons.length} exercises complete`}</span>`;
+  return `<span class="course-module-number">${sequence}</span><span><b>${esc(module.title)}</b><small>${timing}${lessons.length} ${lessons.length === 1 ? 'lesson' : 'lessons'} · ${module.hours} hours of study and practice</small>${continuationLinks.map(link => `<small class="course-module-continue">${link}</small>`).join('')}</span><span class="course-module-status" data-module-status="${module.id}">${reviewed(module) ? 'Practice reviewed' : `${lessons.filter(isDone).length}/${lessons.length} exercises complete`}</span>`;
 }
 function moduleHTML(module, plan, open, continuationLinks = []) {
   const checks = courseChecks(level, module.id);
@@ -83,7 +84,9 @@ function moduleHTML(module, plan, open, continuationLinks = []) {
   const targets = plan.units.filter(unit => unit.module.id === module.id);
   const next = nextTarget(plan);
   const sequence = level.course.modules.indexOf(module) + 1;
-  return `<details class="course-module" id="course-module-${module.id}"${open ? ' open' : ''}>
+  const section = sectionNames[module.section];
+  const startsSection = section && level.course.modules[sequence - 2]?.section !== module.section;
+  return `${startsSection ? `<h4 class="course-section-label">${section}</h4>` : ''}<details class="course-module" id="course-module-${module.id}"${open ? ' open' : ''}>
     <summary>${moduleHeadingHTML(module, plan, sequence, continuationLinks)}</summary>
     <div class="course-module-body">
       <div class="course-lesson-links">${targets.map(unit => targetRow(unit, next)).join('')}</div>
@@ -156,7 +159,7 @@ export function render(lv) {
     <details class="course-overview"><summary>About the ${lv.name} course</summary><p>${esc(course.introduction || lv.summary)}</p>${course.scopeNote ? `<p class="muted small">${esc(course.scopeNote)}</p>` : ''}
       <div class="course-facts"><span><b>${lv.lessons.length}</b> lessons</span><span><b>${course.modules.length}</b> modules</span><span><b id="modules-reviewed">${complete}/${course.modules.length}</b> modules reviewed</span></div>
       ${course.entryReview ? `<p>${esc(course.entryReview)}</p>${lv.index > 0 ? `<a class="tlink" href="#/${['a1','a2'][lv.index - 1]}/roadmap">Review the previous level</a>` : ''}` : ''}</details>
-    <section aria-labelledby="course-path-h"><h2 id="course-path-h">Lessons and checkpoints</h2>
+    <section aria-labelledby="course-path-h"><h2 id="course-path-h">${course.notebookPages ? 'A1 notebook lessons' : 'Lessons and checkpoints'}</h2>
       <div class="course-filters"><label for="course-search">Search lessons and checkpoints</label><input type="search" id="course-search" placeholder="Lesson title or module">
         <div class="study-tabs" role="group" aria-label="Filter by progress">${filters.map(([key, label]) => `<button type="button" class="btn small ghost" data-course-filter="${key}" aria-pressed="${key === 'all'}">${label}</button>`).join('')}</div>
       </div>
@@ -186,6 +189,8 @@ function applyFilters() {
         matches ||= !row.hidden;
       });
       module.hidden = !matches;
+      const sectionLabel = module.previousElementSibling;
+      if (sectionLabel?.classList.contains('course-section-label')) sectionLabel.hidden = !matches;
       if (matches && active && !module.open) {
         module.open = true;
         module.dataset.filterOpened = '';

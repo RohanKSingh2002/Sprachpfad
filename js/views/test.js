@@ -2,7 +2,6 @@
 
 import { audioPlaybackSpeed, logPractice, recordTest } from "../state.js";
 import { speakerButton, stopAudio } from "../ui/audio.js";
-import { slidePill } from "../ui/effects.js?v=20261113-polish1";
 import { enter, gsap, motionOK, onLeave, shake, splitReveal } from "../ui/motion.js?v=20261113-polish1";
 import { jumpTo, scrollToCenter } from "../ui/scroll.js?v=20261113-polish1";
 import { esc, norm } from "../utils.js";
@@ -349,7 +348,6 @@ export function unmount() {
 }
 
 export function mount(lv, { sameKind } = {}) {
-  slidePill(document.querySelector(".page-head .lvswitch"), "test-levels", { animate: !!sameKind });
   if (!motionOK()) return;
   if (sameKind) {
     enter("#app > h1, .page-head h1, #app > .muted", { y: 12, duration: 0.6, stagger: 0.05 });

@@ -6,6 +6,9 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const target = process.argv[2] || 'sites';
+const publishLessons = true;
+const publishHome = false;
+const hideLessons = target === 'cloudflare' && !publishLessons;
 if (!['sites', 'cloudflare'].includes(target) || process.argv.length > 3) {
   throw new Error('Usage: node tools/prepare_site.mjs [sites|cloudflare]');
 }
@@ -28,6 +31,30 @@ for (const asset of ['index.html', 'about.html', 'privacy.html', 'terms.html', '
   await cp(path.join(root, asset), path.join(output, asset), { recursive: true });
 }
 await cp(path.join(root, 'LICENSE'), path.join(output, 'LICENSE.txt'));
+
+const indexFile = path.join(output, 'index.html');
+if (hideLessons) {
+  const source = await readFile(indexFile, 'utf8');
+  const flashcards = source.match(/<a href="#\/karten" data-nav="karten">[^\r\n]+?<\/a>/)?.[0];
+  const lessonLinks = /<a href="#\/roadmap" data-nav="lessons">[^\r\n]+?<\/a>/g;
+  if (!flashcards || [...source.matchAll(lessonLinks)].length !== 2) throw new Error('Expected a Lessons link in each navigation menu.');
+  const index = source.replace(lessonLinks, '')
+    .replace('grammar lessons, original practice workbooks', 'original practice workbooks')
+    .replace('Grammar lessons, original practice workbooks', 'Original practice workbooks')
+    .replace('with grammar lessons, listening, flashcards and mock tests', 'with exercises, listening, flashcards and mock tests');
+  await writeFile(indexFile, index);
+}
+if (target === 'cloudflare') {
+  if (!publishHome) {
+    const source = await readFile(indexFile, 'utf8');
+    const homeLinks = /<a href="#\/" data-nav="home">[^\r\n]+?<\/a>/g;
+    if ([...source.matchAll(homeLinks)].length !== 1) throw new Error('Expected the local Home link in the navigation menu.');
+    await writeFile(indexFile, source.replace(homeLinks, '')
+      .replace('class="logo" href="#/" aria-label="Sprachpfad home"', 'class="logo" href="#/karten" aria-label="Sprachpfad flashcards"'));
+  }
+  await writeFile(path.join(output, 'js/site-features.js'),
+    `export const lessonsEnabled = ${publishLessons};\nexport const homeEnabled = ${publishHome};\n`);
+}
 
 // Version the complete module graph together. Updating just main.js can leave
 // returning visitors with cached views and a router from a previous release.
@@ -55,18 +82,10 @@ for (const { file, text } of modules) {
     (_, prefix, source, quote) => `${prefix}${source}?v=${version}${quote}`);
   await writeFile(file, versioned);
 }
-const indexFile = path.join(output, 'index.html');
 const index = (await readFile(indexFile, 'utf8'))
   .replace(/((?:src|href)=")(js\/(?:main|theme-init)\.js|css\/[^"?]+\.css)(?:\?[^"]*)?"/g,
     (_, attribute, file) => `${attribute}${file}?v=${version}"`);
 await writeFile(indexFile, index);
-const entryAssets = [...index.matchAll(/(?:href|src)="((?:css|js)\/[^"]+)"/g)].map(match => match[1]);
-const vendorFiles = (await readdir(path.join(output, 'js', 'vendor'))).filter(file => file.endsWith('.js'));
-const offlineAssets = new Set(['./', 'audio/index.json', 'manifest.webmanifest', 'app-icon.svg', ...entryAssets,
-  ...staticAssets.filter(file => file.startsWith('data/')),
-  ...modules.map(({ file }) => `${path.relative(output, file).split(path.sep).join('/')}?v=${version}`),
-  ...vendorFiles.map(file => `js/vendor/${file}?v=${version}`)]);
-await writeFile(path.join(output, 'offline-assets.json'), JSON.stringify({ version, assets: [...offlineAssets] }));
 async function measure(directory) {
   let files = 0, bytes = 0;
   for (const entry of await readdir(directory, { withFileTypes: true })) {

@@ -36,6 +36,6 @@ const rows = [
 
 export const lessonSupport = Object.fromEntries(rows.map(([id, outcomes, pronunciation, text, task, modelAnswer]) => [id, {
   outcomes, pronunciation,
-  pronunciationDrills: [{ label: 'Say and apply', text, instruction: 'Listen, repeat, then change one detail and say the phrase from memory.' }],
+  pronunciationDrills: [{ label: 'Listen and repeat', text, instruction: pronunciation }],
   speaking: [{ task, modelAnswer, checklist: ['I answered every part of the task.', 'My partner understood me.', 'I asked and answered a relevant question.', 'I asked for repetition when needed.'] }],
 }]));

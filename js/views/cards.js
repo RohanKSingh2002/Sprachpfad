@@ -5,7 +5,7 @@
 // see now, and each of its cards says why it is back. "New words" is today's ten words from the
 // level's topics; once answered they join the queue too.
 
-import { ALL_WORDS, LEVELS, LEVEL_BY_ID, SETS, WORDS, isFlashcardSet, pluralText, setLabel, wordsOfLevel } from "../content.js";
+import { LEVELS, SETS, WORDS, isFlashcardSet, pluralText, setLabel, wordsOfLevel } from "../content.js";
 import {
   addedToday,
   currentLevel,
@@ -18,11 +18,7 @@ import {
   nextTopic,
   rateWord,
   reviewOf,
-  setWordCue,
-  setSitePreferences,
-  sitePreferences,
   toggleStudyPin,
-  wordCue,
   wordsToLearn,
 } from "../state.js";
 import { speakerButton } from "../ui/audio.js";
@@ -33,6 +29,7 @@ import { Draggable, enter, gsap, motionOK } from "../ui/motion.js?v=20261113-pol
 import { daysBetween, esc, shuffle, todayKey } from "../utils.js";
 import { refreshInterface } from "../study-language.js";
 import { currentGuide, guidedContinue, guidedWords } from "../guided-study.js";
+import { lessonsEnabled } from "../site-features.js";
 import { breadcrumb } from "./shared.js";
 
 let scope = null; // the chosen deck, see deckScope()
@@ -40,83 +37,63 @@ let guide = null;
 let deck = []; // cards still to go
 let deckWords = []; // every word in the chosen deck
 let pos = 0;
-let reverseWords = new Set();
 let lastDrag = 0;
 let deciding = false;
 let focusNext = false; // give the next card keyboard focus once it's dealt
-let focusDeckMenu = false; // the deck was switched from the keyboard: keep focus on the menu
-let menuByPointer = false; // the deck menu was last used with a mouse or finger
-
-// After a deck is picked with the keyboard, focus stays on the menu (its arrow keys keep working);
-// after a pick with the mouse, focus goes to the page, so the arrow keys steer the cards.
-document.addEventListener("pointerdown", (e) => (menuByPointer = e.target?.id === "deck"), true);
-document.addEventListener("keydown", (e) => e.target?.id === "deck" && (menuByPointer = false), true);
+let focusDeckMenu = false;
 let drag = null;
 let stopTilt = null;
 
 const unique = (words) => words.filter((w, i) => words.indexOf(w) === i);
+const isStudyMode = value => value === "due" || value === "new";
 
 /**
- * The deck from the URL: ?l=due, ?l=new, ?l=all, a level (?l=a2), a lesson (?l=a2-3), a topic
- * (?l=a1-food) or, from older links, an A1 lesson number (?l=3). Without one: the words due for
- * review if there are any, else the current level.
+ * The level picker uses one level or a comma-separated list. Review, new-word and lesson links
+ * keep their own decks. Older links can use ?l=all or a bare A1 lesson number.
  */
 function deckScope() {
   let v = new URLSearchParams(location.hash.split("?")[1] || "").get("l") || "";
   if (/^\d+$/.test(v)) v = `a1-${v}`;
-  if (v === "due" || (!v && dueCount() > 0)) return { value: "due", due: true, level: null };
+  if (v === "due") return { due: true };
   if (v === "new") {
     const level = currentLevel();
-    return { value: v, fresh: true, level, words: wordsToLearn(level) };
+    return { fresh: true, level, words: wordsToLearn(level) };
   }
-  if (v === "all") return { value: v, words: ALL_WORDS, level: null };
-  if (LEVEL_BY_ID[v]) return { value: v, words: wordsOfLevel(LEVEL_BY_ID[v]), level: LEVEL_BY_ID[v] };
   const set = SETS.get(v);
-  if (isFlashcardSet(set)) return { value: v, words: unique(set.vocab.map((w) => w.de)), level: set.level, set };
-  const level = set?.level || currentLevel();
-  return { value: level.id, words: wordsOfLevel(level), level };
+  if (isFlashcardSet(set)) return { words: unique(set.vocab.map((w) => w.de)), level: set.level, set };
+  const ids = v.split(",");
+  const selected = v === "all" ? LEVELS : LEVELS.filter(level => ids.includes(level.id));
+  const levels = selected.length ? selected : [set?.level || currentLevel()];
+  return { levels, level: levels[0], words: levels.flatMap(wordsOfLevel) };
 }
 
-const dueLabel = () => `Due today (${dueCount()})`;
-const newLabel = () => `New words (${wordsToLearn(currentLevel()).length})`;
-
-function deckOptions(selected, search = "") {
-  const query = search.trim().toLocaleLowerCase();
-  const option = (value, label, alternate = "") => !`${label} ${alternate}`.toLocaleLowerCase().includes(query) ? "" :
-    `<option value="${value}"${value === selected ? " selected" : ""}>${esc(label)}</option>`;
-  const group = (label, contents) => contents ? `<optgroup label="${label}">${contents}</optgroup>` : "";
-  const groups = LEVELS.map((lv) => {
-    const lessons = lv.lessons.map((l) => option(l.key, `${lv.name} lesson ${l.position}: ${l.germanTitle}`, l.title)).join("");
-    const topics = lv.topics.filter(isFlashcardSet).map((t) => option(t.key, `${lv.name} topic: ${t.title}`)).join("");
-    return group(lv.name, option(lv.id, `All ${lv.name} words`) + lessons) + group(`${lv.name} topics`, topics);
-  }).join("");
-  const matches = option("due", dueLabel()) + option("new", newLabel()) + option("all", "All levels") + groups;
-  return matches ? (query ? '<option value="" disabled selected>Choose a matching deck</option>' : "") + matches
-    : '<option value="" disabled selected>No matching decks</option>';
+function deckPicker() {
+  const levels = scope.levels || [];
+  const selected = scope.due ? "Due today" : scope.fresh ? "New words" : levels.map(level => level.name).join(" + ");
+  const options = [
+    ["due", "Due today", scope.due, dueCount()],
+    ["new", "New words", scope.fresh, scope.fresh ? scope.words.length : wordsToLearn(currentLevel()).length],
+    ...LEVELS.map(level => [level.id, level.name, levels.includes(level)]),
+  ];
+  const rows = options.map(([id, label, checked, count]) => `<label class="cards-deck-option">
+    <input type="checkbox" name="deck-option" value="${id}"${checked ? " checked" : ""}><span>${esc(label)}</span>${count === undefined ? "" : `<small class="num muted">${count}</small>`}
+  </label>`).join("");
+  return `<details class="cards-level-picker" id="deck-level-picker">
+    <summary class="btn ghost" id="deck-level-summary"><span class="cards-deck-label">Deck</span><b>${selected || "Choose a deck"}</b></summary>
+    <div class="panel cards-level-panel">
+      <p id="deck-picker-hint" class="muted small">Choose a study mode or combine levels.</p>
+      <fieldset aria-describedby="deck-picker-hint"><legend class="sr">Deck options</legend>${rows}</fieldset>
+      <button class="btn small" type="button" data-apply-deck${selected ? "" : " disabled"}>Apply</button>
+    </div>
+  </details>`;
 }
 
 function buildDeck() {
   if (scope.due) deck = (guide ? guidedWords() : dueWords()).map((w) => WORDS.get(w)); // most urgent first
   else if (scope.fresh) deck = scope.words.map((w) => WORDS.get(w)); // in topic order
   else deck = shuffle(scope.words.map((w) => WORDS.get(w)));
-  const { cardDirection, cardSize, cardMissed } = sitePreferences();
-  if (cardMissed && !scope.fresh) deck = deck.filter(card => reviewOf(card.de)?.missed);
-  if (cardSize) deck = deck.slice(0, cardSize);
   deckWords = deck.map(card => card.de);
-  reverseWords = new Set(deckWords.filter((_, i) => cardDirection === "en" || (cardDirection === "mixed" && i % 2)));
   pos = 0;
-}
-
-function deckSettings() {
-  const { cardDirection, cardSize, cardMissed } = sitePreferences();
-  const option = (value, label, selected) => `<option value="${value}"${value === selected ? " selected" : ""}>${label}</option>`;
-  return `<details class="panel cards-settings"><summary>Deck settings</summary><p class="muted small">Choose how to practise this deck.</p>
-    <div class="settings-study-controls">
-      <label>Direction<select id="cards-direction">${[["de", "German → English"], ["en", "English → German"], ["mixed", "Mixed"]].map(([value, label]) => option(value, label, cardDirection)).join("")}</select></label>
-      <label>Round size<select id="cards-round-size">${[10, 20, 0].map(size => option(size, size || "All", cardSize)).join("")}</select></label>
-      ${scope.fresh ? "" : `<label class="setting-switch-label"><input class="setting-switch" type="checkbox" id="cards-missed"${cardMissed ? " checked" : ""}> <span>Only missed words</span></label>`}
-      <button class="btn small" type="button" data-start-card-round>Start round</button>
-    </div></details>`;
 }
 
 /** The topic a word is new from (for the "New words" deck): the first of the level's topics that has it. */
@@ -149,9 +126,9 @@ function intro() {
     return `Words come back just before you'd forget them: after 1, 3, 7, 14 and 30 days when you know them, the same day when you don't. Due now: <b class="num" id="dueNum">${deck.length}</b>.`;
   }
   if (scope.fresh) {
-    return `Up to ${NEW_PER_DAY} new words a day ${scope.level.course ? "from your current module and earlier vocabulary gaps" : `from the ${scope.level.name} topics`}. Once you answer a card, the word joins your review queue. New words left today: <b class="num" id="newNum">${deck.length}</b>.`;
+    return `Up to ${NEW_PER_DAY} new words a day ${lessonsEnabled && scope.level.course ? "from your current module and earlier vocabulary gaps" : `from the ${scope.level.name} topics`}. Once you answer a card, the word joins your review queue. New words left today: <b class="num" id="newNum">${deck.length}</b>.`;
   }
-  return `Tap the card to check your answer. Words known in this round: <b class="num" id="knownNum">${knownIn(deckWords)}</b> of ${deckWords.length}.`;
+  return scope.set ? esc(scope.set.title) : "";
 }
 
 /** Every word of a topic deck (or today's new words) with its plural and example, to read or hear. */
@@ -177,14 +154,15 @@ export function render() {
   scope = deckScope();
   buildDeck();
   const home = scope.level || currentLevel();
+  const description = intro();
   return `
-  ${breadcrumb(home, "Flashcards")}
+  ${scope.levels?.length > 1 ? '<nav class="crumb" aria-label="Breadcrumb"><a href="#/">Home</a> <span aria-hidden="true">/</span> Flashcards</nav>' : breadcrumb(home, "Flashcards")}
   <div class="cards-head">
-    <div><h1>Flashcards</h1><p class="muted">${intro()}</p></div>
-    ${guide ? "" : `<div class="cards-deck-picker"><label class="cards-search">Find a deck<input id="deck-search" type="search" placeholder="Search by level, lesson, or topic"></label>
-    <label class="deck-select">Deck <select id="deck">${deckOptions(scope.value)}</select></label>${scope.set?.kind === "topic" ? `<button class="link-btn" type="button" data-pin-topic aria-pressed="${isStudyPinned(scope.set.key)}">${isStudyPinned(scope.set.key) ? "★ Topic favorited" : "☆ Favorite topic"}</button>` : ""}</div>`}
+    <h1>Flashcards</h1>
+    ${guide ? "" : `<div class="cards-deck-picker">
+    ${deckPicker()}${scope.set?.kind === "topic" ? `<button class="link-btn" type="button" data-pin-topic aria-pressed="${isStudyPinned(scope.set.key)}">${isStudyPinned(scope.set.key) ? "★ Topic favorited" : "☆ Favorite topic"}</button>` : ""}</div>`}
+    ${description ? `<p class="muted">${description}</p>` : ""}
   </div>
-  ${guide ? "" : deckSettings()}
   <div class="deck" id="deckbox"></div>
   <div class="card-actions" id="cardActions">
     <button class="btn ghost" type="button" data-again>${guide ? "Review later" : "Again"}</button>
@@ -194,7 +172,6 @@ export function render() {
   <div class="meter" aria-hidden="true"><i id="cardMeter"></i></div>
   <p class="muted center small num" id="cardCount" style="margin-top:10px"></p>
   <p class="muted center small" id="cardHint">${guide ? "Swipe right if you knew it, left to review it later." : "Swipe right if you knew it, left to see it again. With the card selected, the arrow keys work too."}</p>
-  <div id="card-cue"></div>
   ${wordList()}`;
 }
 
@@ -205,22 +182,17 @@ function emptyPanel() {
   if (guide) return panel(deckWords.length ? "Word review complete" : "Nothing due right now",
     deckWords.length ? `You reviewed ${deckWords.length} ${deckWords.length === 1 ? "word" : "words"}.` : "Continue with the next activity.",
     guidedContinue(guide));
-  if (sitePreferences().cardMissed && !scope.fresh && !deckWords.length) {
-    return panel("No missed words in this deck", "Turn off Only missed words in Deck settings or choose a different deck.", "");
-  }
-  if (sitePreferences().cardSize && deckWords.length) {
-    return panel("Round complete", `You finished ${deckWords.length} cards.`, '<button class="btn" type="button" data-reshuffle>Start another round</button>');
-  }
   if (scope.fresh) {
     const level = scope.level;
     const topic = nextTopic(level);
     const due = dueCount();
     const review = due ? `<a class="btn" href="#/karten?l=due">Review ${due} ${due === 1 ? "word" : "words"}</a>` : "";
+    const moduleAvailable = lessonsEnabled && level.course;
     if (!topic) {
       return panel(
-        level.course ? 'Module vocabulary in review' : `Every ${level.name} topic started`,
-        level.course ? 'The vocabulary for your current module is in your review queue. Complete its lessons and checkpoint to bring in the next module’s words.' : `All the words from the ${level.name} topics are in your review queue.`,
-        `<div class="btn-row">${review || `<a class="btn" href="#/karten?l=${level.id}">Practise all ${level.name} words</a>`}${level.course ? `<a class="btn ghost" href="#/${level.id}/roadmap">Continue your module</a>` : ''}</div>`,
+        moduleAvailable ? 'Module vocabulary in review' : `Every ${level.name} topic started`,
+        moduleAvailable ? 'The vocabulary for your current module is in your review queue. Complete its lessons and checkpoint to bring in the next module’s words.' : `All the words from the ${level.name} topics are in your review queue.`,
+        `<div class="btn-row">${review || `<a class="btn" href="#/karten?l=${level.id}">Open the ${level.name} deck</a>`}${moduleAvailable ? `<a class="btn ghost" href="#/${level.id}/roadmap">Continue your module</a>` : ''}</div>`,
       );
     }
     const more = `<a class="btn${review ? " ghost" : ""}" href="#/karten?l=${topic.key}">Keep going: ${esc(topic.title)}</a>`;
@@ -243,13 +215,12 @@ function emptyPanel() {
   const title = deckWords.length ? "All caught up" : "Nothing due right now";
   const text = next
     ? `The next ${next.count === 1 ? "word comes" : `${next.count} words come`} back ${whenDue(next.date)}.`
-    : "Finish a lesson or learn some new words, and they join the review queue.";
-  return panel(title, text, `<a class="btn" href="#/karten?l=${level.id}">Practise all ${level.name} words</a>`);
+    : lessonsEnabled ? "Finish a lesson or learn some new words, and they join the review queue."
+      : "Learn some new words and they’ll join your review queue.";
+  return panel(title, text, `<a class="btn" href="#/karten?l=${level.id}">Open the ${level.name} deck</a>`);
 }
 
 function updateCounts() {
-  const known = document.getElementById("knownNum");
-  if (known) known.textContent = knownIn(deckWords);
   const due = document.getElementById("dueNum");
   if (due) due.textContent = dueCount();
   const fresh = document.getElementById("newNum");
@@ -267,16 +238,14 @@ function wordSize(text) {
   return longest > 15 ? " xlong" : longest > 11 ? " long" : "";
 }
 
-function backFace(card, reverse) {
+function backFace(card) {
   const pl = pluralText(card);
   const plural = pl ? ` · <span${card.pl.length > 2 ? ' lang="de"' : ""}>${esc(pl)}</span>` : "";
   const ex = card.ex
     ? `<span class="ex"><span lang="de">${esc(card.ex.de)}</span><span class="ex-en">${esc(card.ex.en)}</span></span>`
     : "";
   const verbs = card.forms ? `<span class="verb-forms" lang="de">${esc(card.forms)}</span>` : "";
-  const answer = reverse ? card.de : card.en;
-  const cue = reverse ? card.en : card.de;
-  return `<div class="face back${card.ex ? " has-ex" : ""}"><span class="word${wordSize(answer)}" lang="${reverse ? "de" : "en"}">${esc(answer)}</span><span class="forms"><span lang="${reverse ? "en" : "de"}">${esc(cue)}</span>${plural}</span>${verbs}${ex}</div>`;
+  return `<div class="face back${card.ex ? " has-ex" : ""}"><span class="word${wordSize(card.en)}" lang="en">${esc(card.en)}</span><span class="forms"><span lang="de">${esc(card.de)}</span>${plural}</span>${verbs}${ex}</div>`;
 }
 
 function drawCard() {
@@ -287,7 +256,6 @@ function drawCard() {
   const actions = document.getElementById("cardActions");
   const count = document.getElementById("cardCount");
   const meter = document.getElementById("cardMeter");
-  const cueBox = document.getElementById("card-cue");
   const cleared = deckWords.length ? (deckWords.length - deck.length) / deckWords.length : 1;
   meter.style.width = `${Math.round(cleared * 100)}%`;
   if (!deck.length) {
@@ -297,7 +265,6 @@ function drawCard() {
     actions.hidden = true;
     document.getElementById("cardHint").hidden = true;
     count.textContent = "";
-    cueBox.innerHTML = "";
     if (focusNext) box.querySelector("a, button")?.focus({ preventScroll: true });
     focusNext = false;
     return;
@@ -307,27 +274,18 @@ function drawCard() {
   document.getElementById("cardHint").hidden = false;
   const index = pos % deck.length;
   const card = deck[index];
-  const reverse = reverseWords.has(card.de);
-  const prompt = reverse ? card.en : card.de;
-  const cue = wordCue(card.de);
-  cueBox.innerHTML = `<details class="panel vocabulary-cue"><summary>${cue ? "Your memory cue" : "Add a memory cue"}</summary>
-    <label for="vocabulary-cue-text">A connection to remember <span lang="de">${esc(card.de)}</span></label>
-    <div class="sentence-form-row"><input id="vocabulary-cue-text" maxlength="120" value="${esc(cue)}"><button class="btn small ghost" type="button" data-save-word-cue>Save cue</button></div>
-    <p id="vocabulary-cue-status" class="small muted" role="status">${cue ? "Clear the text and save to remove the cue." : "Try an image, phrase, or association that makes the word easier to recall."}</p>
-  </details>`;
   box.classList.toggle('has-verb-forms', !!card.forms);
   const why = reason(card.de);
   const badge = why ? `<span class="why is-${why.kind}">${esc(why.text)}</span>` : "";
   const hint = !scope.due && !scope.fresh && knownIn([card.de]) ? "Marked known before" : "Tap to flip";
-  box.innerHTML = `<div class="flash" id="flash" tabindex="0" role="button" aria-label="${esc(prompt)}. Press Enter to flip.">
+  box.innerHTML = `<div class="flash" id="flash" tabindex="0" role="button" aria-label="${esc(card.de)}. Press Enter to flip.">
     <span class="swipe yes" aria-hidden="true">Wusste ich</span><span class="swipe no" aria-hidden="true">Nochmal</span>
     <div class="flash-inner">
-      <div class="face front">${badge}<span class="word${wordSize(prompt)}" lang="${reverse ? "en" : "de"}">${esc(prompt)}</span><span class="hint">${hint}</span></div>
-      ${backFace(card, reverse)}
+      <div class="face front">${badge}<span class="word${wordSize(card.de)}" lang="de">${esc(card.de)}</span><span class="hint">${hint}</span></div>
+      ${backFace(card)}
     </div></div>`;
   const audio = document.getElementById("cardSay");
   audio.dataset.say = card.de;
-  audio.disabled = reverse;
   count.textContent = `${index + 1} of ${deck.length}`;
   const el = document.getElementById("flash");
   if (focusNext) el.focus({ preventScroll: true });
@@ -360,11 +318,7 @@ export function teacherContext() {
 }
 
 function flipCard() {
-  const card = document.getElementById("flash");
-  if (!card) return;
-  const flipped = card.classList.toggle("flipped");
-  const audio = document.getElementById("cardSay");
-  audio.disabled = reverseWords.has(audio.dataset.say) && !flipped;
+  document.getElementById("flash")?.classList.toggle("flipped");
 }
 
 /**
@@ -407,17 +361,12 @@ function decide(dir, { focusCard = false } = {}) {
 export const updatesInPlace = true;
 
 export function mount(param, { sameKind } = {}) {
-  document.getElementById("deck-search")?.addEventListener("input", searchDecks);
   drawCard();
-  if (focusDeckMenu) document.getElementById("deck")?.focus({ preventScroll: true });
+  if (focusDeckMenu) document.getElementById("deck-level-summary")?.focus({ preventScroll: true });
   focusDeckMenu = false;
   if (sameKind) return;
-  enter(".crumb, .cards-head > div, .deck-select", { y: 14, stagger: 0.06 });
+  enter(".crumb, .cards-head > *", { y: 14, stagger: 0.06 });
   enter("#cardActions > *, .meter, #cardCount, #cardHint, .word-list", { y: 10, stagger: 0.05, delay: 0.25 });
-}
-
-function searchDecks(event) {
-  document.getElementById("deck").innerHTML = deckOptions(scope.value, event.target.value);
 }
 
 export function unmount() {
@@ -430,37 +379,30 @@ export function unmount() {
 }
 
 export function onClick(e, button) {
+  const picker = document.getElementById("deck-level-picker");
+  if (picker?.open && !picker.contains(e.target)) picker.open = false;
   if (!button) {
     if (e.target.closest("#flash") && Date.now() - lastDrag > 350) flipCard();
     return;
   }
   const d = button.dataset;
-  if (d.startCardRound !== undefined) {
-    setSitePreferences({
-      cardDirection: document.getElementById("cards-direction").value,
-      cardSize: Number(document.getElementById("cards-round-size").value),
-      cardMissed: document.getElementById("cards-missed")?.checked ?? sitePreferences().cardMissed,
-    });
-    gsap?.killTweensOf(document.getElementById("flash"));
-    const app = document.getElementById("app");
-    app.innerHTML = render();
-    refreshInterface(app);
-    mount(undefined, { sameKind: true });
-    document.getElementById("flash")?.focus({ preventScroll: true });
+  if (d.applyDeck !== undefined && picker) {
+    const chosen = [...picker.querySelectorAll('[name="deck-option"]:checked')].map(input => input.value);
+    const selection = chosen.find(isStudyMode) || LEVELS.filter(level => chosen.includes(level.id)).map(level => level.id).join(",");
+    if (!selection) return;
+    picker.open = false;
+    const hash = `#/karten?l=${selection}`;
+    if (hash === location.hash) document.getElementById("deck-level-summary")?.focus();
+    else {
+      focusDeckMenu = true;
+      location.hash = hash;
+    }
     return;
   }
   if (d.pinTopic !== undefined && scope.set?.kind === "topic") {
     const pinned = toggleStudyPin(scope.set.key);
     button.setAttribute("aria-pressed", String(pinned));
     button.textContent = pinned ? "★ Topic favorited" : "☆ Favorite topic";
-    return;
-  }
-  if (d.saveWordCue !== undefined && deck.length && !deciding) {
-    const field = document.getElementById("vocabulary-cue-text");
-    setWordCue(deck[pos % deck.length].de, field.value);
-    const status = document.getElementById("vocabulary-cue-status");
-    status.textContent = field.value.trim() ? "Memory cue saved." : "Memory cue removed.";
-    field.closest("details").querySelector("summary").textContent = field.value.trim() ? "Your memory cue" : "Add a memory cue";
     return;
   }
   // e.detail is 0 when a button is pressed from the keyboard: keep focus on it then
@@ -482,6 +424,13 @@ const steersCard = (e) =>
   (e.target === document.body || e.target.id === "app" || e.target.id === "flash");
 
 export function onKeydown(e) {
+  const picker = document.getElementById("deck-level-picker");
+  if (e.key === "Escape" && picker?.open && picker.contains(e.target)) {
+    e.preventDefault();
+    picker.open = false;
+    document.getElementById("deck-level-summary")?.focus();
+    return;
+  }
   if ((e.key === "Enter" || e.key === " ") && e.target.id === "flash") {
     e.preventDefault();
     flipCard();
@@ -494,7 +443,14 @@ export function onKeydown(e) {
 }
 
 export function onChange(e) {
-  if (e.target.id !== "deck" || !e.target.value) return;
-  focusDeckMenu = !menuByPointer;
-  location.hash = `#/karten?l=${e.target.value}`;
+  const input = e.target;
+  if (input.name !== "deck-option") return;
+  const picker = input.closest("#deck-level-picker");
+  if (!picker) return;
+  if (input.checked) {
+    for (const other of picker.querySelectorAll('[name="deck-option"]:checked')) {
+      if (other !== input && (isStudyMode(input.value) || isStudyMode(other.value))) other.checked = false;
+    }
+  }
+  picker.querySelector("[data-apply-deck]").disabled = !picker.querySelector('[name="deck-option"]:checked');
 }

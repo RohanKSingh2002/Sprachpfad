@@ -1,7 +1,7 @@
 // Entry point: load the content, restore progress, then hand over to the router.
 
 import { loadContent } from "./content.js";
-import { activeView, currentTeacherPage, relayout, route } from "./router.js?v=20261113-profile-header1";
+import { activeView, currentTeacherPage, relayout, route } from "./router.js?v=20261114-study-labels1";
 import { initState, profilePhoto, resetState } from "./state.js";
 import { clearDevicePractice } from "./practice-progress.js";
 import { flushStudyTime, resetStudyClock, startStudyClock } from "./study-clock.js";
@@ -16,10 +16,9 @@ import { esc } from "./utils.js";
 import { refreshInterface } from "./study-language.js";
 import { authClient, currentUser, initAuth, onAccountChange, signInWithGoogle, signOut } from "./auth.js";
 import { clearGuestEntry, enterAsGuest } from "./entry.js";
-import { registerStudyWorker } from "./offline-study.js";
 import { startStudyNotifications } from "./study-reminder.js";
 import {
-  connectProgress, dismissBrowserImport, downloadProgress, flushProgress, importBrowserProgress,
+  connectProgress, dismissBrowserImport, flushProgress, importBrowserProgress,
   onProgressChange, progressStatus, resetAccountProgress, resolveProgressConflict, retryProgress,
 } from "./progress.js";
 
@@ -49,6 +48,7 @@ async function onClick(e) {
     const started = await speak(button.dataset.say, button, {
       voice: button.dataset.voice, slower: button.hasAttribute("data-say-slower"),
       alternate: button.hasAttribute("data-say-alternate"), segments: view?.audioSegments?.(button),
+      natural: button.hasAttribute("data-say-natural"),
     });
     if (activeView() === view && button.isConnected) view?.onAudioStarted?.(button, started);
     return;
@@ -87,7 +87,7 @@ function confirmSignOut({ pending, persistent }) {
   if (dialog.open) return Promise.resolve(false);
   const message = !pending ? "Sign out of Sprachpfad on this device?" : persistent
     ? "Some progress is still waiting to sync. A copy will stay in this browser for your account."
-    : "Some progress is only saved in this tab. If you sign out now, you’ll lose it. Cancel to download a backup first.";
+    : "Some progress is only saved in this tab. If you sign out now, you’ll lose it. Cancel and try syncing to keep it.";
   dialog.querySelector("#signout-message").textContent = message;
   refreshInterface(dialog);
   dialog.returnValue = "cancel";
@@ -126,8 +126,6 @@ async function onAccountAction(button) {
       location.hash = "#/login";
     } else if (action === "retry") {
       await retryProgress();
-    } else if (action === "download") {
-      downloadProgress();
     } else if (action === "reset") {
       await onReset();
     } else if (action === "certificate") {
@@ -147,7 +145,7 @@ async function onAccountAction(button) {
     } else if (action === "use-account" || action === "use-device") {
       const choice = action === "use-account" ? "account" : "device";
       if (!confirm(choice === "account"
-        ? "Replace this device's unsynced progress with the account save? Download a backup first if you need to keep both."
+        ? "Replace this device's unsynced progress with the account save?"
         : "Replace the account save with this device's progress? This affects your other devices too.")) return;
       await resolveProgressConflict(choice);
     }
@@ -191,7 +189,6 @@ async function start() {
   connectProgress(authClient(), currentUser());
   initAudio();
   initTeacher(currentTeacherPage);
-  void registerStudyWorker();
   startStudyNotifications();
   startStudyClock();
   startClock();

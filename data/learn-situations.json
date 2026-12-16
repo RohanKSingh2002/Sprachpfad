@@ -1,0 +1,1300 @@
+[
+  {
+    "id": "foundations",
+    "title": "First steps",
+    "summary": "Introduce yourself, ask for help and talk about your everyday life.",
+    "packs": [
+      {
+        "id": "help-in-town",
+        "level": "A1",
+        "title": "Getting help in town",
+        "summary": "Ask someone to slow down, help you or show you where to go.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Ich suche die nächste Haltestelle.","en":"I'm looking for the nearest stop."},
+            {"id":"2","de":"Können Sie das bitte langsamer sagen?","en":"Could you say that more slowly, please?"},
+            {"id":"3","de":"Ich verstehe das Wort auf dem Schild nicht.","en":"I don't understand the word on the sign."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Entschuldigung, können Sie mir kurz helfen?","en":"Excuse me, can you help me for a moment?"},
+            {"id":"5","de":"Ja, was suchen Sie denn?","en":"Yes, what are you looking for?"},
+            {"id":"6","de":"Ich muss zur Stadtbibliothek.","en":"I need to get to the city library."},
+            {"id":"7","de":"Kommen Sie mit, ich gehe auch in die Richtung.","en":"Come with me, I'm going that way too."}
+          ],
+          "story": [
+            {"id":"8","de":"Lina steht mit einem Stadtplan vor dem Rathaus.","en":"Lina is standing outside the town hall with a map."},
+            {"id":"9","de":"Eine Frau zeigt ihr den Weg zur Bibliothek.","en":"A woman shows her the way to the library."}
+          ]
+        }
+      },
+      {
+        "id": "everyday-questions",
+        "level": "A1",
+        "title": "Everyday questions",
+        "summary": "Ask simple questions about times, places and people.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Wo wohnst du jetzt?","en":"Where do you live now?"},
+            {"id":"2","de":"Wann beginnt deine Pause?","en":"When does your break start?"},
+            {"id":"3","de":"Wer hat heute den Schlüssel?","en":"Who has the key today?"}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Was machst du nach dem Kurs?","en":"What are you doing after class?"},
+            {"id":"5","de":"Ich gehe noch kurz einkaufen.","en":"I'm popping to the shops."},
+            {"id":"6","de":"Kommst du danach zu uns?","en":"Are you coming over afterwards?"},
+            {"id":"7","de":"Ja, ich bin gegen sechs bei euch.","en":"Yes, I'll be at your place around six."}
+          ],
+          "story": [
+            {"id":"8","de":"Emre hat am Mittwoch frei und möchte seine Freunde sehen.","en":"Emre has Wednesday off and wants to see his friends."},
+            {"id":"9","de":"Er fragt in der Gruppe, wer am Nachmittag Zeit hat.","en":"He asks the group who is free in the afternoon."}
+          ]
+        }
+      },
+      {
+        "id": "follow-up-questions",
+        "level": "A2",
+        "title": "Asking follow-up questions",
+        "summary": "Clarify a detail or ask for a reason after hearing an answer.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Seit wann gilt der neue Plan?","en":"How long has the new schedule been in effect?"},
+            {"id":"2","de":"Was meinst du genau damit?","en":"What exactly do you mean by that?"},
+            {"id":"3","de":"Weißt du, warum der Termin ausfällt?","en":"Do you know why the appointment is cancelled?"}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Der Kurs findet diese Woche online statt.","en":"Class is online this week."},
+            {"id":"5","de":"Gilt das auch für die Prüfung am Freitag?","en":"Does that also apply to Friday's exam?"},
+            {"id":"6","de":"Nein, für die Prüfung treffen wir uns wie geplant hier.","en":"No, we'll meet here for the exam as planned."},
+            {"id":"7","de":"Und in welchem Raum schreiben wir?","en":"And which room are we taking it in?"}
+          ],
+          "story": [
+            {"id":"8","de":"Mira hört, dass sich der Kursplan geändert hat.","en":"Mira hears that the class schedule has changed."},
+            {"id":"9","de":"Sie fragt nach, weil sie am Freitag in den richtigen Raum gehen möchte.","en":"She asks for details because she wants to go to the right room on Friday."}
+          ]
+        }
+      },
+      {
+        "id": "explaining-decisions",
+        "level": "B1",
+        "title": "Explaining a decision",
+        "summary": "Give reasons, consider an alternative and explain what changed your mind.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Ich habe mich dafür entschieden, weil es besser zu meinem Zeitplan passt.","en":"I decided in favour of it because it fits my schedule better."},
+            {"id":"2","de":"Was hättest du im Nachhinein anders gemacht?","en":"What would you have done differently in hindsight?"},
+            {"id":"3","de":"Ausschlaggebend war für mich die kurze Anfahrt.","en":"The deciding factor for me was the short commute."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Warum hast du den späteren Kurs gewählt?","en":"Why did you choose the later class?"},
+            {"id":"5","de":"So kann ich nach der Arbeit in Ruhe hinfahren.","en":"That way I can get there after work without rushing."},
+            {"id":"6","de":"War der frühere Kurs nicht günstiger?","en":"Wasn't the earlier class cheaper?"},
+            {"id":"7","de":"Schon, aber dann müsste ich jede Woche früher Feierabend machen.","en":"It was, but then I'd have to leave work early every week."}
+          ],
+          "story": [
+            {"id":"8","de":"Nora vergleicht zwei Kurse, die denselben Stoff behandeln.","en":"Nora compares two classes that cover the same material."},
+            {"id":"9","de":"Sie wählt den Abendkurs, weil ihr ein verlässlicher Termin wichtiger ist als der Preis.","en":"She chooses the evening class because a reliable time matters more to her than the price."}
+          ]
+        }
+      },
+      {
+        "id": "sentence-order",
+        "level": "A1",
+        "title": "Building short sentences",
+        "summary": "Put the verb in the right place after time and place expressions.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Heute lerne ich zu Hause.","en":"Today I'm studying at home."},
+            {"id":"2","de":"Am Montag fängt der Kurs später an.","en":"On Monday the class starts later."},
+            {"id":"3","de":"Vor dem Kino wartet meine Schwester.","en":"My sister is waiting outside the cinema."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Morgen gehe ich zu Fuß zur Arbeit.","en":"Tomorrow I'm walking to work."},
+            {"id":"5","de":"Um wie viel Uhr gehst du los?","en":"What time are you leaving?"},
+            {"id":"6","de":"Um sieben verlasse ich das Haus.","en":"I'm leaving the house at seven."},
+            {"id":"7","de":"Dann treffen wir uns an der Kreuzung.","en":"Then we'll meet at the intersection."}
+          ],
+          "story": [
+            {"id":"8","de":"Am Abend kocht Tom eine Suppe.","en":"In the evening Tom makes soup."},
+            {"id":"9","de":"Danach räumt er die Küche auf.","en":"After that he tidies up the kitchen."}
+          ]
+        }
+      },
+      {
+        "id": "needs-and-requests",
+        "level": "A2",
+        "title": "Expressing needs and requests",
+        "summary": "Use modal verbs to say what you need and ask for permission.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Ich muss den Antrag heute abgeben.","en":"I have to hand in the application today."},
+            {"id":"2","de":"Darf ich hier kurz sitzen?","en":"May I sit here for a moment?"},
+            {"id":"3","de":"Wir können den Raum morgen reservieren.","en":"We can book the room tomorrow."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Könnte ich Ihren Stift kurz benutzen?","en":"Could I borrow your pen for a moment?"},
+            {"id":"5","de":"Natürlich, legen Sie ihn nachher bitte hierhin.","en":"Of course, please put it back here afterwards."},
+            {"id":"6","de":"Danke, ich muss nur noch dieses Feld ausfüllen.","en":"Thanks, I only have to fill in this field."},
+            {"id":"7","de":"Wenn Sie Hilfe brauchen, können Sie gern fragen.","en":"If you need help, feel free to ask."}
+          ],
+          "story": [
+            {"id":"8","de":"Ebru möchte ihren Ausweis abholen, aber das Büro hat geschlossen.","en":"Ebru wants to pick up her ID, but the office is closed."},
+            {"id":"9","de":"Sie muss bis morgen warten und kann dann gleich morgens hingehen.","en":"She has to wait until tomorrow and can go first thing in the morning."}
+          ]
+        }
+      },
+      {
+        "id": "joining-ideas",
+        "level": "B1",
+        "title": "Connecting thoughts",
+        "summary": "Link reasons, conditions and contrasts with clear word order.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Ich fahre mit dem Rad, obwohl es kalt ist.","en":"I'm cycling even though it's cold."},
+            {"id":"2","de":"Wenn der Laden noch offen ist, hole ich Milch.","en":"If the shop is still open, I'll get milk."},
+            {"id":"3","de":"Wir sind früh losgefahren, damit wir den Anschluss erreichen.","en":"We set off early so we could catch our connection."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Hast du den Regenschirm eingepackt?","en":"Did you pack the umbrella?"},
+            {"id":"5","de":"Ja, falls es später anfängt zu regnen.","en":"Yes, in case it starts raining later."},
+            {"id":"6","de":"Ich nehme eine Jacke mit, damit mir nicht kalt wird.","en":"I'm bringing a jacket so I won't get cold."},
+            {"id":"7","de":"Gut, dann können wir länger draußen bleiben.","en":"Good, then we can stay outside longer."}
+          ],
+          "story": [
+            {"id":"8","de":"Seit Ali in der Nähe arbeitet, fährt er seltener mit dem Auto.","en":"Since Ali started working nearby, he drives less often."},
+            {"id":"9","de":"Bei starkem Regen nimmt er den Bus, weil ihm der Radweg dann zu rutschig ist.","en":"In heavy rain he takes the bus because the cycle path is too slippery for him then."}
+          ]
+        }
+      },
+      {
+        "id": "finding-your-way",
+        "level": "A1",
+        "title": "Finding your way",
+        "summary": "Understand directions and recognise landmarks.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Gehen Sie an der Apotheke vorbei.","en":"Go past the pharmacy."},
+            {"id":"2","de":"Die Bank ist schräg gegenüber vom Bahnhof.","en":"The bank is diagonally across from the station."},
+            {"id":"3","de":"An der nächsten Ampel biegen Sie rechts ab.","en":"Turn right at the next traffic light."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Ist das Bürgerbüro weit von hier?","en":"Is the municipal office far from here?"},
+            {"id":"5","de":"Nein, es ist gleich hinter der Brücke.","en":"No, it's just past the bridge."},
+            {"id":"6","de":"Muss ich über die große Straße?","en":"Do I have to cross the main road?"},
+            {"id":"7","de":"Ja, an der Ampel können Sie sicher rübergehen.","en":"Yes, you can cross safely at the traffic light."}
+          ],
+          "story": [
+            {"id":"8","de":"Pia geht erst am Park entlang und dann über eine Brücke.","en":"Pia first walks alongside the park and then crosses a bridge."},
+            {"id":"9","de":"Hinter der Brücke sieht sie sofort das Bürgerbüro.","en":"Immediately after the bridge she sees the municipal office."}
+          ]
+        }
+      },
+      {
+        "id": "introducing-yourself",
+        "level": "A1",
+        "title": "Introducing yourself",
+        "summary": "Say where you live, what you do and which languages you speak.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Ich komme aus Izmir und wohne jetzt in Jena.","en":"I'm from Izmir and now live in Jena."},
+            {"id":"2","de":"Ich spreche Türkisch und ein bisschen Deutsch.","en":"I speak Turkish and a little German."},
+            {"id":"3","de":"In meiner Freizeit gehe ich gern schwimmen.","en":"I like going swimming in my free time."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Hallo, ich bin Aylin. Und wie heißt du?","en":"Hi, I'm Aylin. And what's your name?"},
+            {"id":"5","de":"Ich heiße Luis. Bist du auch neu hier?","en":"I'm Luis. Are you new here too?"},
+            {"id":"6","de":"Ja, ich bin erst seit September in der Stadt.","en":"Yes, I've only been in town since September."},
+            {"id":"7","de":"Dann kann ich dir nach dem Kurs den Campus zeigen.","en":"Then I can show you the campus after class."}
+          ],
+          "story": [
+            {"id":"8","de":"Omar stellt sich in seinem neuen Sprachkurs vor.","en":"Omar introduces himself in his new language class."},
+            {"id":"9","de":"Beim Erzählen merkt er, dass er schon viele deutsche Wörter kennt.","en":"While talking, he realises he already knows lots of German words."}
+          ]
+        }
+      },
+      {
+        "id": "clock-and-calendar",
+        "level": "A1",
+        "title": "Times and dates",
+        "summary": "Tell the time and arrange an appointment on a specific day.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Der Termin ist am dritten April.","en":"The appointment is on the third of April."},
+            {"id":"2","de":"Ich kann erst ab halb vier.","en":"I'm only free from half past three."},
+            {"id":"3","de":"Heute ist der Laden bis acht geöffnet.","en":"Today the shop is open until eight."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Hast du am Dienstag um Viertel nach zwei Zeit?","en":"Are you free on Tuesday at a quarter past two?"},
+            {"id":"5","de":"Dienstag geht nicht. Passt dir Donnerstag?","en":"Tuesday doesn't work. Does Thursday suit you?"},
+            {"id":"6","de":"Ja, dann treffen wir uns um drei.","en":"Yes, then let's meet at three."},
+            {"id":"7","de":"Gut, ich schreibe es gleich in meinen Kalender.","en":"Great, I'll put it in my calendar right away."}
+          ],
+          "story": [
+            {"id":"8","de":"Der Wecker klingelt um sechs, aber der Arzttermin ist erst um neun.","en":"The alarm goes off at six, but the doctor's appointment isn't until nine."},
+            {"id":"9","de":"Tarek hat also noch Zeit für ein Frühstück.","en":"So Tarek still has time for breakfast."}
+          ]
+        }
+      },
+      {
+        "id": "weekday-routine",
+        "level": "A1",
+        "title": "A weekday routine",
+        "summary": "Describe a typical day from getting up to going to bed.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Ich stehe werktags früh auf.","en":"I get up early on weekdays."},
+            {"id":"2","de":"Nach der Arbeit hole ich mein Fahrrad ab.","en":"I pick up my bike after work."},
+            {"id":"3","de":"Abends lege ich meine Sachen für morgen bereit.","en":"In the evening I lay out my things for tomorrow."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Wann frühstückst du normalerweise?","en":"When do you usually have breakfast?"},
+            {"id":"5","de":"Zu Hause um sieben. Und du?","en":"At home at seven. How about you?"},
+            {"id":"6","de":"Ich esse oft erst in der Pause etwas.","en":"I often don't eat until my break."},
+            {"id":"7","de":"Dann bringe ich dir morgen ein Brötchen mit.","en":"In that case I'll bring you a bread roll tomorrow."}
+          ],
+          "story": [
+            {"id":"8","de":"Sonja fährt morgens mit der ersten Straßenbahn zur Arbeit.","en":"Sonja takes the first tram to work in the morning."},
+            {"id":"9","de":"Auf dem Heimweg steigt sie früher aus und geht noch eine Runde spazieren.","en":"On her way home she gets off early and goes for a short walk."}
+          ]
+        }
+      },
+      {
+        "id": "changing-a-habit",
+        "level": "A2",
+        "title": "Changing a habit",
+        "summary": "Say how often you do something and explain what you want to change.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Ich möchte seltener am Handy sein.","en":"I'd like to spend less time on my phone."},
+            {"id":"2","de":"Seit einem Monat gehe ich jeden Samstag laufen.","en":"I've been going running every Saturday for a month."},
+            {"id":"3","de":"Früher habe ich viel öfter draußen gegessen.","en":"I used to eat out much more often."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Du kommst jetzt immer mit dem Rad, oder?","en":"You always come by bike now, right?"},
+            {"id":"5","de":"Meistens, außer wenn es stark regnet.","en":"Usually, except when it's raining hard."},
+            {"id":"6","de":"War es am Anfang schwierig?","en":"Was it hard at first?"},
+            {"id":"7","de":"Ein bisschen, aber inzwischen macht es mir Spaß.","en":"A little, but I've grown to enjoy it."}
+          ],
+          "story": [
+            {"id":"8","de":"Jonas will sich abends mehr bewegen und stellt seine Schuhe an die Tür.","en":"Jonas wants to move more in the evenings and puts his shoes by the door."},
+            {"id":"9","de":"Die Schuhe erinnern ihn daran, nach dem Essen noch kurz spazieren zu gehen.","en":"The shoes remind him to go for a short walk after dinner."}
+          ]
+        }
+      },
+      {
+        "id": "learning-german",
+        "level": "A2",
+        "title": "Talking about learning German",
+        "summary": "Ask for corrections and describe how you remember new words.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Wie spricht man die Endung aus?","en":"How do you pronounce the ending?"},
+            {"id":"2","de":"Kannst du mir ein anderes Beispiel geben?","en":"Can you give me another example?"},
+            {"id":"3","de":"Neue Wörter merke ich mir besser im Satz.","en":"I remember new words better in a sentence."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Möchtest du, dass ich dich beim Sprechen korrigiere?","en":"Would you like me to correct you when you're speaking?"},
+            {"id":"5","de":"Ja, aber erst wenn ich mit dem Satz fertig bin.","en":"Yes, but only when I've finished the sentence."},
+            {"id":"6","de":"Gut, ich schreibe mir die wichtigsten Stellen auf.","en":"OK, I'll make a note of the key points."},
+            {"id":"7","de":"Danach lese ich meine Sätze noch einmal laut vor.","en":"Afterwards I'll read my sentences aloud again."}
+          ],
+          "story": [
+            {"id":"8","de":"Aya hört jeden Morgen eine kurze Folge ihres Lieblingspodcasts.","en":"Aya listens to a short episode of her favourite podcast every morning."},
+            {"id":"9","de":"Wenn sie einen nützlichen Ausdruck hört, erfindet sie einen eigenen Beispielsatz.","en":"When she hears a useful expression, she makes up her own example sentence."}
+          ]
+        }
+      },
+      {
+        "id": "first-conversations",
+        "level": "A1",
+        "title": "First conversations",
+        "summary": "Greet someone, thank them and end a short conversation.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Schön, dass du da bist.","en":"It's nice to see you here."},
+            {"id":"2","de":"Danke für deine Nachricht.","en":"Thanks for your message."},
+            {"id":"3","de":"Mach's gut und bis morgen!","en":"Take care and see you tomorrow!"}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Guten Morgen! Wie geht es Ihnen?","en":"Good morning! How are you?"},
+            {"id":"5","de":"Gut, danke. Sind Sie neu im Haus?","en":"Fine, thank you. Are you new to the building?"},
+            {"id":"6","de":"Ja, ich wohne seit gestern im zweiten Stock.","en":"Yes, I've lived on the second floor since yesterday."},
+            {"id":"7","de":"Dann herzlich willkommen!","en":"Well, a warm welcome!"}
+          ],
+          "story": [
+            {"id":"8","de":"Ben begegnet seiner neuen Nachbarin im Treppenhaus.","en":"Ben runs into his new neighbour in the stairwell."},
+            {"id":"9","de":"Sie grüßen sich und unterhalten sich kurz über das Haus.","en":"They greet each other and chat briefly about the building."}
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "relationships",
+    "title": "Family and friends",
+    "summary": "Talk about your family, keep in touch and make plans with people you know.",
+    "packs": [
+      {
+        "id": "talking-about-family",
+        "level": "A1",
+        "title": "Talking about family",
+        "summary": "Introduce relatives and say where they live.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Meine Eltern wohnen in einer kleinen Stadt.","en":"My parents live in a small town."},
+            {"id":"2","de":"Ich habe einen älteren Bruder.","en":"I have an older brother."},
+            {"id":"3","de":"Meine Tante kommt am Wochenende zu Besuch.","en":"My aunt is coming to visit this weekend."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Wer ist das auf dem Foto?","en":"Who's that in the photo?"},
+            {"id":"5","de":"Das ist meine Cousine, neben ihr steht mein Onkel.","en":"That's my cousin, and my uncle is standing next to her."},
+            {"id":"6","de":"Wohnen sie auch hier in der Stadt?","en":"Do they live here in town too?"},
+            {"id":"7","de":"Nein, sie wohnen eine Stunde von hier entfernt.","en":"No, they live an hour away."}
+          ],
+          "story": [
+            {"id":"8","de":"Salma zeigt ihrer Mitbewohnerin ein Bild von einem Familienfest.","en":"Salma shows her flatmate a photo from a family gathering."},
+            {"id":"9","de":"Auf dem Bild sitzen drei Generationen an einem langen Tisch.","en":"In the photo three generations are sitting at a long table."}
+          ]
+        }
+      },
+      {
+        "id": "keeping-in-touch",
+        "level": "A2",
+        "title": "Keeping in touch with friends",
+        "summary": "Catch up, reach out and offer support.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Wir haben schon lange nichts mehr voneinander gehört.","en":"We haven't heard from each other in a long time."},
+            {"id":"2","de":"Melde dich, wenn du jemanden zum Reden brauchst.","en":"Get in touch if you need someone to talk to."},
+            {"id":"3","de":"Ich würde dich gern mal wiedersehen.","en":"I'd like to see you again sometime."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Wie läuft es bei dir in der neuen Stadt?","en":"How are things going in your new city?"},
+            {"id":"5","de":"Ganz gut, aber ich vermisse unsere gemeinsamen Abende.","en":"Pretty well, but I miss our evenings together."},
+            {"id":"6","de":"Wollen wir am Samstag telefonieren?","en":"Shall we talk on the phone on Saturday?"},
+            {"id":"7","de":"Gern, ich rufe dich nach dem Frühstück an.","en":"Sure, I'll call you after breakfast."}
+          ],
+          "story": [
+            {"id":"8","de":"Ivo findet beim Aufräumen eine Postkarte von einem alten Freund.","en":"While tidying up, Ivo finds a postcard from an old friend."},
+            {"id":"9","de":"Er schickt ihm ein Foto davon und bekommt noch am selben Abend eine Antwort.","en":"He sends him a photo of it and gets a reply that evening."}
+          ]
+        }
+      },
+      {
+        "id": "dating-and-boundaries",
+        "level": "B1",
+        "title": "Dating and relationships",
+        "summary": "Suggest a date and talk openly about expectations.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Ich würde dich gern besser kennenlernen.","en":"I'd like to get to know you better."},
+            {"id":"2","de":"Mir ist wichtig, dass wir offen miteinander sprechen.","en":"It's important to me that we talk openly with each other."},
+            {"id":"3","de":"Ich brauche manchmal einen Abend für mich allein.","en":"Sometimes I need an evening to myself."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Hättest du Lust, mit mir ins Freiluftkino zu gehen?","en":"Would you like to go to the outdoor cinema with me?"},
+            {"id":"5","de":"Gern, aber beim ersten Treffen wäre mir ein Café lieber.","en":"I'd like to, but I'd prefer a café for our first meeting."},
+            {"id":"6","de":"Kein Problem, kennst du das kleine Café am Markt?","en":"No problem, do you know the little café by the market?"},
+            {"id":"7","de":"Ja, lass uns dort am Sonntag treffen.","en":"Yes, let's meet there on Sunday."}
+          ],
+          "story": [
+            {"id":"8","de":"Melek und Alex haben unterschiedliche Vorstellungen vom perfekten Wochenende.","en":"Melek and Alex have different ideas about the perfect weekend."},
+            {"id":"9","de":"Als sie darüber sprechen, finden sie einen Plan, der beiden gefällt.","en":"When they talk about it, they find a plan they both like."}
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "home-and-errands",
+    "title": "Home and daily errands",
+    "summary": "Manage a home, shop for essentials and get things done around town.",
+    "packs": [
+      {
+        "id": "apartment-move-in",
+        "level": "A2",
+        "title": "Moving into a flat",
+        "summary": "Handle keys, meters and basic questions on move-in day.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Wie viele Schlüssel bekomme ich?","en":"How many keys do I get?"},
+            {"id":"2","de":"Wir sollten den Zählerstand aufschreiben.","en":"We should write down the meter reading."},
+            {"id":"3","de":"Der Briefkasten ist noch nicht beschriftet.","en":"The mailbox doesn't have a name on it yet."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Gehört der Kellerraum zu dieser Wohnung?","en":"Does the storage room in the basement come with this flat?"},
+            {"id":"5","de":"Ja, es ist die Tür mit der Nummer acht.","en":"Yes, it's the door with number eight on it."},
+            {"id":"6","de":"Wo stelle ich mein Fahrrad ab?","en":"Where do I park my bike?"},
+            {"id":"7","de":"Im Hof gibt es einen überdachten Stellplatz.","en":"There's a covered bike parking area in the courtyard."}
+          ],
+          "story": [
+            {"id":"8","de":"Kian fotografiert am ersten Tag die Zähler und den Zustand des Bodens.","en":"On the first day Kian takes photos of the meters and the condition of the floor."},
+            {"id":"9","de":"Anschließend prüft er mit der Vermieterin, ob alle Schlüssel passen.","en":"He then checks with the landlord that all the keys work."}
+          ]
+        }
+      },
+      {
+        "id": "rooms-and-chores",
+        "level": "A1",
+        "title": "Rooms and chores",
+        "summary": "Describe where things are and divide up household jobs.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Die Handtücher liegen im Schrank neben dem Bad.","en":"The towels are in the cupboard next to the bathroom."},
+            {"id":"2","de":"Heute bringe ich den Müll raus.","en":"I'll take the rubbish out today."},
+            {"id":"3","de":"Kannst du nachher den Tisch abwischen?","en":"Can you wipe the table later?"}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Wo ist der Staubsauger?","en":"Where's the vacuum cleaner?"},
+            {"id":"5","de":"Er steht hinter der Tür im Flur.","en":"It's behind the door in the hall."},
+            {"id":"6","de":"Dann sauge ich jetzt das Wohnzimmer.","en":"Then I'll vacuum the living room now."},
+            {"id":"7","de":"Gut, ich wische in der Zeit die Küche.","en":"Great, I'll mop the kitchen in the meantime."}
+          ],
+          "story": [
+            {"id":"8","de":"Elias und Feli schreiben ihren Putzplan auf ein Blatt Papier.","en":"Elias and Feli write their cleaning schedule on a sheet of paper."},
+            {"id":"9","de":"Sie hängen es an den Kühlschrank, damit beide es sehen.","en":"They stick it on the fridge so they can both see it."}
+          ]
+        }
+      },
+      {
+        "id": "cooking-together",
+        "level": "A2",
+        "title": "Cooking together",
+        "summary": "Read simple cooking instructions and talk about quantities.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Schneide die Karotten in kleine Stücke.","en":"Cut the carrots into small pieces."},
+            {"id":"2","de":"Gib zwei Esslöffel Öl in die Pfanne.","en":"Add two tablespoons of oil to the pan."},
+            {"id":"3","de":"Lass die Suppe zehn Minuten köcheln.","en":"Let the soup simmer for ten minutes."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Soll ich die Kartoffeln vorher schälen?","en":"Should I peel the potatoes first?"},
+            {"id":"5","de":"Ja, und danach bitte in dünne Scheiben schneiden.","en":"Yes, and slice them thinly afterwards, please."},
+            {"id":"6","de":"Wie viel Salz kommt dazu?","en":"How much salt goes in?"},
+            {"id":"7","de":"Erst einmal eine Prise, dann probieren wir.","en":"A pinch to start with, then we'll taste it."}
+          ],
+          "story": [
+            {"id":"8","de":"Lea hat nur noch Reis, Erbsen und eine Zwiebel zu Hause.","en":"Lea only has rice, peas and an onion left at home."},
+            {"id":"9","de":"Sie brät alles mit etwas Öl an und würzt das Gericht zum Schluss.","en":"She fries everything in a little oil and seasons the dish at the end."}
+          ]
+        }
+      },
+      {
+        "id": "supermarket-essentials",
+        "level": "A1",
+        "title": "At the supermarket",
+        "summary": "Find products, compare prices and pay at the checkout.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"In welchem Gang finde ich den Reis?","en":"Which aisle is the rice in?"},
+            {"id":"2","de":"Ich hätte gern ein halbes Kilo Tomaten.","en":"I'd like half a kilo of tomatoes."},
+            {"id":"3","de":"Die größere Packung kostet pro Kilo weniger.","en":"The bigger packet costs less per kilo."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Entschuldigung, ist diese Milch im Angebot?","en":"Excuse me, is this milk on special offer?"},
+            {"id":"5","de":"Ja, aber nur die Packung mit dem blauen Deckel.","en":"Yes, but only the one with the blue cap."},
+            {"id":"6","de":"Danke. Kann ich an der Kasse bar bezahlen?","en":"Thanks. Can I pay in cash at the checkout?"},
+            {"id":"7","de":"Natürlich, die Kasse dort drüben nimmt Bargeld an.","en":"Of course, the checkout over there accepts cash."}
+          ],
+          "story": [
+            {"id":"8","de":"Mina vergleicht im Laden die Kilopreise von zwei Sorten Reis.","en":"At the shop, Mina compares the price per kilo of two kinds of rice."},
+            {"id":"9","de":"Sie kauft die kleinere Packung, weil sie heute mit dem Rad unterwegs ist.","en":"She buys the smaller packet because she's out on her bike today."}
+          ]
+        }
+      },
+      {
+        "id": "health-and-fitness",
+        "level": "A2",
+        "title": "Health and fitness",
+        "summary": "Describe how you feel and talk about exercise plans.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Seit gestern tut mir der Rücken weh.","en":"My back has been hurting since yesterday."},
+            {"id":"2","de":"Ich möchte einen Termin vereinbaren.","en":"I'd like to make an appointment."},
+            {"id":"3","de":"Beim Training mache ich heute eine kürzere Pause zwischen den Sätzen.","en":"I'm taking a shorter break between sets in today's workout."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Gehst du heute zum Training?","en":"Are you going to work out today?"},
+            {"id":"5","de":"Vielleicht später, ich fühle mich gerade nicht so fit.","en":"Maybe later. I'm not feeling that great right now."},
+            {"id":"6","de":"Wollen wir stattdessen eine Runde spazieren gehen?","en":"Shall we go for a walk instead?"},
+            {"id":"7","de":"Ja, eine kurze Runde klingt gut.","en":"Yes, a short walk sounds good."}
+          ],
+          "story": [
+            {"id":"8","de":"Ravi probiert im Sportverein eine neue Gruppe aus.","en":"Ravi tries out a new group at the sports club."},
+            {"id":"9","de":"Am Ende fragt er die Trainerin nach einem Kurs für Anfänger.","en":"At the end he asks the instructor about a beginners' class."}
+          ]
+        }
+      },
+      {
+        "id": "repairs-and-utility-bills",
+        "level": "B1",
+        "title": "Repairs and household bills",
+        "summary": "Report a problem, arrange a visit and ask about a charge.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Die Heizung wird trotz aufgedrehtem Thermostat nicht warm.","en":"The heater won't warm up even with the thermostat turned up."},
+            {"id":"2","de":"Auf der Abrechnung steht ein Betrag, den ich nicht zuordnen kann.","en":"There is a charge on the statement that I can't identify."},
+            {"id":"3","de":"Ich kann den Handwerker am Donnerstag zwischen zwei und vier hereinlassen.","en":"I can let the repair person in on Thursday between two and four."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Seit wann tropft das Rohr unter der Spüle?","en":"How long has the pipe under the sink been dripping?"},
+            {"id":"5","de":"Seit gestern Abend, besonders wenn das Wasser abläuft.","en":"Since last night, especially when the water drains."},
+            {"id":"6","de":"Können Sie ein Foto von der undichten Stelle schicken?","en":"Could you send a photo of where it's leaking?"},
+            {"id":"7","de":"Ja, ich schicke Ihnen direkt eins mit meiner Wohnungsnummer.","en":"Yes, I'll send you one with my flat number right away."}
+          ],
+          "story": [
+            {"id":"8","de":"Tina notiert die Werte auf beiden Zählern, bevor sie die Abrechnung prüft.","en":"Tina writes down both meter readings before she checks the bill."},
+            {"id":"9","de":"Als sie einen Zahlendreher entdeckt, bittet sie die Hausverwaltung um eine Erklärung.","en":"When she spots two transposed digits, she asks the property management company for an explanation."}
+          ]
+        }
+      },
+      {
+        "id": "parcel-and-errands",
+        "level": "A2",
+        "title": "Parcels and errands",
+        "summary": "Pick up a parcel, drop off paperwork and check opening times.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Das Paket liegt zur Abholung bereit.","en":"The parcel is ready to collect."},
+            {"id":"2","de":"Ich muss noch einen Brief einwerfen.","en":"I still need to post a letter."},
+            {"id":"3","de":"Wann schließt die Änderungsschneiderei?","en":"When does the alterations shop close?"}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Kann ich dieses Paket für meine Mitbewohnerin abholen?","en":"Can I pick up this parcel for my flatmate?"},
+            {"id":"5","de":"Haben Sie eine Vollmacht von ihr dabei?","en":"Do you have written authorisation from her with you?"},
+            {"id":"6","de":"Ja, hier sind die Vollmacht und mein Ausweis.","en":"Yes, here's the authorisation and my ID."},
+            {"id":"7","de":"Danke, dann holen wir das Paket gleich aus dem Lager.","en":"Thank you, we'll get the parcel from the stockroom right away."}
+          ],
+          "story": [
+            {"id":"8","de":"Am Samstag will Jo zuerst die Schuhe zur Reparatur bringen.","en":"On Saturday, Jo wants to take the shoes in for repair first."},
+            {"id":"9","de":"Auf dem Rückweg holt Jo noch ein Paket ab und kauft Briefmarken.","en":"On the way back, Jo also picks up a parcel and buys stamps."}
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "social-life",
+    "title": "Social situations",
+    "summary": "Make plans, sound polite and talk about what you think.",
+    "packs": [
+      {
+        "id": "making-plans",
+        "level": "A1",
+        "title": "Making plans",
+        "summary": "Suggest a time, accept an invitation or offer another day.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Hast du am Freitag schon etwas vor?","en":"Do you already have plans for Friday?"},
+            {"id":"2","de":"Lass uns am Eingang aufeinander warten.","en":"Let's wait for each other at the entrance."},
+            {"id":"3","de":"Heute schaffe ich es leider nicht.","en":"I'm afraid I can't make it today."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Wollen wir morgen zusammen essen gehen?","en":"Shall we go out to eat tomorrow?"},
+            {"id":"5","de":"Gern, aber ich kann erst nach sieben.","en":"Sure, but I'm only free after seven."},
+            {"id":"6","de":"Dann reserviere ich einen Tisch für halb acht.","en":"Then I'll book a table for half past seven."},
+            {"id":"7","de":"Gut, ich komme direkt von der Arbeit.","en":"Great, I'll come straight from work."}
+          ],
+          "story": [
+            {"id":"8","de":"Hanna schlägt einen Spaziergang im Park vor.","en":"Hanna suggests a walk in the park."},
+            {"id":"9","de":"Als es anfängt zu regnen, verabredet sie sich mit ihren Freunden im Museum.","en":"When it starts to rain, she makes plans to meet her friends at the museum."}
+          ]
+        }
+      },
+      {
+        "id": "polite-requests",
+        "level": "A2",
+        "title": "Being polite in everyday situations",
+        "summary": "Get someone's attention, apologise and soften requests.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Störe ich gerade?","en":"Am I interrupting?"},
+            {"id":"2","de":"Würden Sie bitte ein Stück zur Seite rücken?","en":"Would you mind moving over a little, please?"},
+            {"id":"3","de":"Das war ein Versehen, entschuldigen Sie bitte.","en":"That was an accident. I'm sorry."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Darf ich das Fenster einen Spalt öffnen?","en":"May I open the window a little?"},
+            {"id":"5","de":"Natürlich, hier drin ist es ziemlich warm.","en":"Of course, it's quite warm in here."},
+            {"id":"6","de":"Sagen Sie bitte Bescheid, wenn es zieht.","en":"Please let me know if there's a draught."},
+            {"id":"7","de":"Mache ich, danke, dass Sie fragen.","en":"I will, thanks for asking."}
+          ],
+          "story": [
+            {"id":"8","de":"Levent stößt im Bus aus Versehen gegen die Tasche eines Fahrgasts.","en":"On the bus, Levent accidentally bumps into a passenger's bag."},
+            {"id":"9","de":"Er entschuldigt sich und macht Platz, damit die Person aussteigen kann.","en":"He apologises and moves aside so the person can get off."}
+          ]
+        }
+      },
+      {
+        "id": "preferences-and-opinions",
+        "level": "B1",
+        "title": "Sharing an opinion",
+        "summary": "Explain what you prefer and disagree respectfully.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Mir gefällt die erste Idee besser, weil sie einfacher umzusetzen ist.","en":"I prefer the first idea because it's easier to put into practice."},
+            {"id":"2","de":"Ich sehe das etwas anders.","en":"I see it a little differently."},
+            {"id":"3","de":"Was spricht deiner Meinung nach dafür?","en":"What do you think is in its favour?"}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Würdest du lieber in der Stadt oder auf dem Land wohnen?","en":"Would you rather live in the city or in the countryside?"},
+            {"id":"5","de":"In der Stadt, weil ich vieles zu Fuß erledigen kann.","en":"In the city, because I can do a lot on foot."},
+            {"id":"6","de":"Mir wäre es dort zu laut, jedenfalls an einer Hauptstraße.","en":"It would be too noisy for me there, at least on a main road."},
+            {"id":"7","de":"Das verstehe ich, eine ruhige Nebenstraße wäre mir auch lieber.","en":"I understand. I'd prefer a quiet side street too."}
+          ],
+          "story": [
+            {"id":"8","de":"Im Kurs spricht eine Gruppe darüber, ob ein autofreier Freitag sinnvoll wäre.","en":"In class, a group discusses whether a car-free Friday would make sense."},
+            {"id":"9","de":"Am Ende halten sie fest, worüber sie sich einig sind und wo ihre Meinungen auseinandergehen.","en":"In the end they note where they agree and where their opinions differ."}
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "hobbies",
+    "title": "Free time and interests",
+    "summary": "Join activities, learn practical skills and talk about the things you enjoy.",
+    "packs": [
+      {
+        "id": "joining-a-local-group",
+        "level": "A2",
+        "title": "Joining a local group",
+        "summary": "Ask about a trial session and find out what to bring.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Ich würde gern einmal unverbindlich mitmachen.","en":"I'd like to try it once with no obligation."},
+            {"id":"2","de":"Muss ich eigene Sachen mitbringen?","en":"Do I need to bring my own equipment?"},
+            {"id":"3","de":"Wo meldet man sich für den Schnuppertermin an?","en":"Where do you sign up for the trial session?"}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Kann ich am Mittwoch bei eurer Gruppe vorbeikommen?","en":"Can I come by your group on Wednesday?"},
+            {"id":"5","de":"Gern, die Anfänger treffen sich um sechs vor dem Saal.","en":"Of course, the beginners meet in front of the hall at six."},
+            {"id":"6","de":"Soll ich schon etwas vorbereiten?","en":"Should I prepare anything in advance?"},
+            {"id":"7","de":"Nein, wir erklären dir den Ablauf vor Ort.","en":"No, we'll explain how it works when you get here."}
+          ],
+          "story": [
+            {"id":"8","de":"Toni entdeckt im Stadtteilzentrum einen Aushang für eine offene Gruppe.","en":"Toni spots a notice for a drop-in group at the community centre."},
+            {"id":"9","de":"Nach der ersten Stunde verabredet sich Toni mit zwei Leuten für die nächste Woche.","en":"After the first session, Toni makes plans with two people for the following week."}
+          ]
+        }
+      },
+      {
+        "id": "painting-and-drawing",
+        "level": "A2",
+        "title": "Painting and drawing",
+        "summary": "Talk about materials and ask for feedback on something you made.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Ich skizziere das Motiv zuerst mit Bleistift.","en":"I sketch the subject in pencil first."},
+            {"id":"2","de":"Für den Himmel mische ich Blau und Weiß.","en":"I mix blue and white for the sky."},
+            {"id":"3","de":"Wie wirkt die Farbe neben dem dunklen Grün?","en":"How does the colour look next to the dark green?"}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Möchtest du mein Bild kurz ansehen?","en":"Would you like to take a quick look at my picture?"},
+            {"id":"5","de":"Gern, der Vordergrund ist dir gut gelungen.","en":"Sure, the foreground came out really well."},
+            {"id":"6","de":"Findest du den Hintergrund zu hell?","en":"Do you think the background is too light?"},
+            {"id":"7","de":"Nur an der linken Seite könnte er etwas dunkler sein.","en":"It could be a little darker just on the left side."}
+          ],
+          "story": [
+            {"id":"8","de":"Lou zeichnet einen alten Kiosk, bevor er abgebaut wird.","en":"Lou sketches an old kiosk before it's taken down."},
+            {"id":"9","de":"Zu Hause ergänzt Lou die Farben aus dem Gedächtnis.","en":"At home, Lou adds the colours from memory."}
+          ]
+        }
+      },
+      {
+        "id": "small-diy-projects",
+        "level": "A2",
+        "title": "Small DIY projects",
+        "summary": "Measure a space, name tools and explain what you're making.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Das Regal soll genau in diese Ecke passen.","en":"The shelf needs to fit exactly into this corner."},
+            {"id":"2","de":"Kannst du mir den Zollstock reichen?","en":"Can you pass me the folding ruler?"},
+            {"id":"3","de":"Die Schraube ist zu kurz für das dicke Brett.","en":"The screw is too short for the thick board."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Wie breit ist die Nische?","en":"How wide is the recess?"},
+            {"id":"5","de":"Knapp achtzig Zentimeter, wenn ich die Leiste mitmesse.","en":"Just under eighty centimetres if I include the trim."},
+            {"id":"6","de":"Dann nehmen wir lieber ein schmaleres Brett.","en":"Then let's use a narrower board."},
+            {"id":"7","de":"Gut, ich markiere die Stelle mit einem Bleistift.","en":"Great, I'll mark the spot with a pencil."}
+          ],
+          "story": [
+            {"id":"8","de":"Yara baut aus zwei Reststücken Holz eine kleine Ablage.","en":"Yara makes a small shelf from two pieces of leftover wood."},
+            {"id":"9","de":"Vor dem Zusammenbauen prüft sie, ob die Kanten glatt sind.","en":"Before putting it together, she checks that the edges are smooth."}
+          ]
+        }
+      },
+      {
+        "id": "reading-and-learning",
+        "level": "B1",
+        "title": "Reading groups and new skills",
+        "summary": "Discuss a book and explain how you approached a new skill.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Die Erzählerin wechselt mitten im Kapitel die Perspektive.","en":"The narrator changes perspective in the middle of the chapter."},
+            {"id":"2","de":"Ich habe mir die wichtigsten Begriffe am Rand notiert.","en":"I noted the most important terms in the margin."},
+            {"id":"3","de":"Durch ein kleines eigenes Projekt habe ich das Prinzip besser verstanden.","en":"I understood the principle better through a small project of my own."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Welche Stelle im Buch hat dich überrascht?","en":"Which part of the book surprised you?"},
+            {"id":"5","de":"Das Ende, vor allem die Entscheidung der Hauptfigur.","en":"The ending, especially the main character's decision."},
+            {"id":"6","de":"Ich hatte das nach dem ersten Kapitel schon vermutet.","en":"I had already guessed that after the first chapter."},
+            {"id":"7","de":"Erzähl mal, welche Hinweise sind dir aufgefallen?","en":"Tell me, what clues did you notice?"}
+          ],
+          "story": [
+            {"id":"8","de":"Im Lesekreis bringt jede Person eine kurze Textstelle zur Besprechung mit.","en":"In the reading group, everyone brings a short passage to discuss."},
+            {"id":"9","de":"Dadurch bemerkt Ella auch Details, die ihr beim ersten Lesen entgangen sind.","en":"This helps Ella notice details she missed on her first reading."}
+          ]
+        }
+      },
+      {
+        "id": "music-and-rehearsal",
+        "level": "A2",
+        "title": "Making music together",
+        "summary": "Talk about rehearsals, instruments and tempo.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Mein Schlagzeug steht im Proberaum.","en":"My drum kit is in the rehearsal room."},
+            {"id":"2","de":"Können wir den Refrain noch einmal langsamer spielen?","en":"Can we play the chorus again a little more slowly?"},
+            {"id":"3","de":"Ich setze nach vier Takten ein.","en":"I come in after four bars."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Welches Stück proben wir zuerst?","en":"Which piece are we rehearsing first?"},
+            {"id":"5","de":"Das kurze, bei dem ich auf dem Keyboard anfange.","en":"The short one where I start on the keyboard."},
+            {"id":"6","de":"Zählst du bitte den Anfang ein?","en":"Could you count us in?"},
+            {"id":"7","de":"Klar, ich zähle bis vier, dann spielen wir los.","en":"Sure, I'll count to four, then we'll start playing."}
+          ],
+          "story": [
+            {"id":"8","de":"Die Band merkt bei der Probe, dass der Schluss zu schnell klingt.","en":"During rehearsal, the band notices that the ending sounds too fast."},
+            {"id":"9","de":"Sie spielen die letzten Takte einzeln und einigen sich auf ein ruhigeres Tempo.","en":"They play the last few bars on their own and agree on a slower tempo."}
+          ]
+        }
+      },
+      {
+        "id": "hiking-and-nature",
+        "level": "A2",
+        "title": "Outdoors and hiking",
+        "summary": "Read trail markers and compare route options.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Der Rundweg ist mit gelben Pfeilen markiert.","en":"The circular trail is marked with yellow arrows."},
+            {"id":"2","de":"Am Waldrand gibt es eine Bank für eine Pause.","en":"There's a bench at the edge of the forest for a break."},
+            {"id":"3","de":"Bei Regen wird der Abstieg rutschig.","en":"The descent gets slippery when it rains."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Nehmen wir heute den kurzen oder den langen Weg?","en":"Shall we take the short or the long route today?"},
+            {"id":"5","de":"Lieber den kurzen, es zieht schon ein Gewitter auf.","en":"The short one, preferably. A thunderstorm is already moving in."},
+            {"id":"6","de":"Kommt man von dort auch zurück zum Parkplatz?","en":"Can you also get back to the car park from there?"},
+            {"id":"7","de":"Ja, der Pfad führt am Bach entlang zurück.","en":"Yes, the path leads back alongside the stream."}
+          ],
+          "story": [
+            {"id":"8","de":"Leon findet am Wegweiser einen Ort, an dem man die Strecke abkürzen kann.","en":"At the signpost, Leon finds a place where they can shorten the route."},
+            {"id":"9","de":"Die Gruppe biegt dort ab und ist vor dem Regen zurück.","en":"The group turns off there and makes it back before the rain."}
+          ]
+        }
+      },
+      {
+        "id": "pets-and-animals",
+        "level": "A1",
+        "title": "Pets and looking after them",
+        "summary": "Describe a pet and ask someone to help care for it.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Mein Hund mag keine lauten Geräusche.","en":"My dog doesn't like loud noises."},
+            {"id":"2","de":"Die Katze schläft oft auf dem Sofa.","en":"The cat often sleeps on the sofa."},
+            {"id":"3","de":"Das Futter steht neben der Tür.","en":"The food is next to the door."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Kannst du am Samstag nach meiner Katze sehen?","en":"Can you look in on my cat on Saturday?"},
+            {"id":"5","de":"Ja, wann bekommt sie Futter?","en":"Yes, when does she get fed?"},
+            {"id":"6","de":"Morgens um acht und abends um sechs.","en":"At eight in the morning and six in the evening."},
+            {"id":"7","de":"Dann komme ich zweimal vorbei.","en":"Then I'll come by twice."}
+          ],
+          "story": [
+            {"id":"8","de":"Im Tierheim lernt Ava einen ruhigen, älteren Hund kennen.","en":"At the animal shelter Ava meets a calm, older dog."},
+            {"id":"9","de":"Bei einem kurzen Spaziergang bleibt er freiwillig dicht neben ihr.","en":"On a short walk he chooses to stay close beside her."}
+          ]
+        }
+      },
+      {
+        "id": "volunteering-and-local-events",
+        "level": "B1",
+        "title": "Local events and volunteering",
+        "summary": "Offer help and agree on a role for an event.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Ich könnte beim Aufbau mithelfen.","en":"I could help with setting up."},
+            {"id":"2","de":"Wer übernimmt den Empfang am Eingang?","en":"Who's taking charge of welcoming people at the entrance?"},
+            {"id":"3","de":"Ich kann die Schicht mit jemandem tauschen.","en":"I can swap the shift with someone."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Sucht ihr noch Hilfe für das Nachbarschaftsfest?","en":"Are you still looking for help with the neighbourhood festival?"},
+            {"id":"5","de":"Ja, uns fehlt jemand für die Getränketheke.","en":"Yes, we're still short of someone for the drinks counter."},
+            {"id":"6","de":"Ich könnte zwischen zwei und vier einspringen.","en":"I could fill in between two and four."},
+            {"id":"7","de":"Dann trage ich dich für diese Zeit ein.","en":"Then I'll put you down for that time."}
+          ],
+          "story": [
+            {"id":"8","de":"Die Freiwilligen treffen sich vor Beginn des Fests im Hof.","en":"The volunteers meet in the courtyard before the festival begins."},
+            {"id":"9","de":"Dort verteilen sie die Aufgaben und zeigen einander, wo das Material liegt.","en":"There they divide up the jobs and show each other where the supplies are."}
+          ]
+        }
+      },
+      {
+        "id": "team-sports",
+        "level": "A2",
+        "title": "Training and team sports",
+        "summary": "Arrange practice and understand everyday instructions during a game.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Das Training fällt heute wegen des Wetters aus.","en":"Practice is cancelled today because of the weather."},
+            {"id":"2","de":"Spiel den Ball flach zu mir zurück.","en":"Pass the ball back to me along the ground."},
+            {"id":"3","de":"Ich spiele heute lieber in der Abwehr.","en":"I'd rather play in defence today."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Wann sollen wir vor dem Spiel da sein?","en":"When should we arrive before the match?"},
+            {"id":"5","de":"Eine halbe Stunde vorher, damit wir uns aufwärmen können.","en":"Half an hour before, so we can warm up."},
+            {"id":"6","de":"Spielen wir auf dem großen Platz?","en":"Are we playing on the big pitch?"},
+            {"id":"7","de":"Nein, heute sind wir auf dem Nebenplatz.","en":"No, we're on the side pitch today."}
+          ],
+          "story": [
+            {"id":"8","de":"Noah ist zum ersten Mal beim Training und probiert zwei Positionen aus.","en":"It's Noah's first time at practice, and he tries out two positions."},
+            {"id":"9","de":"Nach dem Spiel bedankt er sich bei der Mannschaft für die Tipps.","en":"After the game, he thanks the team for their tips."}
+          ]
+        }
+      },
+      {
+        "id": "describing-your-hobbies",
+        "level": "A1",
+        "title": "Talking about your hobbies",
+        "summary": "Tell people what you enjoy and how often you do it.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Ich fotografiere gern alte Gebäude.","en":"I like taking photos of old buildings."},
+            {"id":"2","de":"Am Sonntag spiele ich manchmal Gitarre.","en":"On Sundays I sometimes play guitar."},
+            {"id":"3","de":"Schwimmen macht mir mehr Spaß als Laufen.","en":"I enjoy swimming more than running."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Was machst du gern nach der Arbeit?","en":"What do you like doing after work?"},
+            {"id":"5","de":"Ich koche gern neue Gerichte.","en":"I like cooking new dishes."},
+            {"id":"6","de":"Kochst du oft für andere Leute?","en":"Do you often cook for other people?"},
+            {"id":"7","de":"Ja, manchmal lade ich Freunde zum Essen ein.","en":"Yes, sometimes I invite friends over for a meal."}
+          ],
+          "story": [
+            {"id":"8","de":"Nele findet in einem Kurs jemanden, der auch gern fotografiert.","en":"In a class, Nele meets someone who also likes photography."},
+            {"id":"9","de":"Beide wollen am Wochenende zusammen durch die Altstadt gehen.","en":"They both want to walk through the old town together at the weekend."}
+          ]
+        }
+      },
+      {
+        "id": "game-night",
+        "level": "A2",
+        "title": "Games and game night",
+        "summary": "Explain the rules, take turns and talk about an online match.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Du bist dran, würfle noch einmal.","en":"It's your turn. Roll the dice again."},
+            {"id":"2","de":"In dieser Runde spielen wir im selben Team.","en":"We're playing on the same team this round."},
+            {"id":"3","de":"Du kannst die Karte erst im nächsten Zug benutzen.","en":"You can only use the card on your next turn."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Wie gewinnt man bei diesem Spiel?","en":"How do you win at this game?"},
+            {"id":"5","de":"Wer am Ende die meisten Punkte hat, gewinnt.","en":"Whoever has the most points at the end wins."},
+            {"id":"6","de":"Gibt es Punkte, wenn ich zwei gleiche Karten habe?","en":"Do I get points if I have two matching cards?"},
+            {"id":"7","de":"Ja, aber nur wenn du beide gleichzeitig ablegst.","en":"Yes, but only if you lay both down at the same time."}
+          ],
+          "story": [
+            {"id":"8","de":"Maja erklärt den Gästen die Regeln mit einer kurzen Proberunde.","en":"Maja explains the rules to the guests with a short practice round."},
+            {"id":"9","de":"Danach spielen alle eine richtige Runde und stellen zwischendurch Fragen.","en":"Afterwards everyone plays a proper round and asks questions along the way."}
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "work-and-business",
+    "title": "Work and business",
+    "summary": "Communicate at work, apply for jobs and discuss professional situations.",
+    "packs": [
+      {
+        "id": "new-shift-orientation",
+        "level": "A2",
+        "title": "Starting a new shift",
+        "summary": "Check where to go, who to ask and what to do first.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Wo soll ich mich vor der Schicht melden?","en":"Where should I check in before my shift?"},
+            {"id":"2","de":"Ich bin neu und brauche eine kurze Einweisung.","en":"I'm new and need a quick briefing."},
+            {"id":"3","de":"Kann ich den Dienstplan irgendwo nachsehen?","en":"Can I check the shift schedule somewhere?"}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Wo lege ich meine Sachen vor der Schicht ab?","en":"Where do I put my things before the shift?"},
+            {"id":"5","de":"Dein Spind steht gleich neben dem Pausenraum.","en":"Your locker is right next to the break room."},
+            {"id":"6","de":"Bei wem melde ich mich danach?","en":"Who do I report to after that?"},
+            {"id":"7","de":"Frag nach Jana, sie zeigt dir den Arbeitsplatz.","en":"Ask for Jana. She'll show you your workstation."}
+          ],
+          "story": [
+            {"id":"8","de":"Vor seiner ersten Schicht kommt Sami zehn Minuten früher.","en":"Before his first shift, Sami arrives ten minutes early."},
+            {"id":"9","de":"Eine Kollegin zeigt ihm, wo die Schichtübergabe stattfindet.","en":"A colleague shows him where the shift handover takes place."}
+          ]
+        }
+      },
+      {
+        "id": "office-coordination",
+        "level": "B1",
+        "title": "Coordinating at the office",
+        "summary": "Share a status update, reschedule a meeting and hand off work.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Ich stelle die aktualisierte Datei in den gemeinsamen Ordner.","en":"I'll put the updated file in the shared folder."},
+            {"id":"2","de":"Der Entwurf ist fertig, die Zahlen fehlen noch.","en":"The draft is ready. The figures are still missing."},
+            {"id":"3","de":"Können wir die Besprechung auf Donnerstag verschieben?","en":"Can we move the meeting to Thursday?"}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Kannst du den Bericht bis morgen fertigstellen?","en":"Can you finish the report by tomorrow?"},
+            {"id":"5","de":"Ja, wenn ich die Rückmeldung heute bekomme.","en":"Yes, if I get the feedback today."},
+            {"id":"6","de":"Ich fasse die offenen Punkte gleich in einer E-Mail zusammen.","en":"I'll summarise the outstanding points in an email right away."},
+            {"id":"7","de":"Danke, dann kann ich morgen früh direkt damit anfangen.","en":"Thanks, then I can start on it first thing tomorrow."}
+          ],
+          "story": [
+            {"id":"8","de":"In der Übergabe nennt Kim zuerst die erledigten Aufgaben.","en":"At the handover, Kim starts by listing the completed tasks."},
+            {"id":"9","de":"Danach hält das Team fest, wer sich um die verbleibenden Punkte kümmert.","en":"Then the team notes who will handle the remaining items."}
+          ]
+        }
+      },
+      {
+        "id": "hospitality-at-work",
+        "level": "B1",
+        "title": "Working in hospitality",
+        "summary": "Handle a booking, a request and a handover to a colleague.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Ich prüfe, ob Ihr Zimmer schon bezugsfertig ist.","en":"I'll check whether your room is ready."},
+            {"id":"2","de":"Unser Frühstücksraum liegt neben der Rezeption.","en":"Our breakfast room is next to reception."},
+            {"id":"3","de":"Ich gebe Ihren Wunsch an die Küche weiter.","en":"I'll pass your request on to the kitchen."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Könnten Sie mir für morgen früh ein Taxi bestellen?","en":"Could you order me a taxi for tomorrow morning?"},
+            {"id":"5","de":"Gerne, um wie viel Uhr möchten Sie abgeholt werden?","en":"Certainly. What time would you like to be picked up?"},
+            {"id":"6","de":"Um sechs Uhr, bitte direkt vor dem Haupteingang.","en":"At six, please, right outside the main entrance."},
+            {"id":"7","de":"Ich trage das ein und gebe der Frühschicht Bescheid.","en":"I'll make a note of that and let the early shift know."}
+          ],
+          "story": [
+            {"id":"8","de":"Ein Gast meldet am Abend, dass seine Zimmerkarte nicht mehr funktioniert.","en":"A guest reports in the evening that his room card has stopped working."},
+            {"id":"9","de":"An der Rezeption prüft Nika die Zimmernummer und stellt eine neue Karte aus.","en":"At reception, Nika checks the room number and issues a new card."}
+          ]
+        }
+      },
+      {
+        "id": "finance-at-work",
+        "level": "B2",
+        "title": "Discussing costs and investments",
+        "summary": "Read a budget summary and raise questions about a proposal.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Welche laufenden Kosten sind in der Rechnung enthalten?","en":"Which ongoing costs are included in the calculation?"},
+            {"id":"2","de":"Die Schätzung hängt stark von den Annahmen zur Auslastung ab.","en":"The estimate depends heavily on the assumptions about usage."},
+            {"id":"3","de":"Wir sollten die Anschaffung mit einer Mietlösung vergleichen.","en":"We should compare buying it with a rental option."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Hast du die jährlichen Wartungskosten berücksichtigt?","en":"Did you account for annual maintenance costs?"},
+            {"id":"5","de":"Ja, aber beim Ersatzteilbedarf fehlen uns verlässliche Zahlen.","en":"Yes, but we lack reliable figures on how many spare parts we'll need."},
+            {"id":"6","de":"Dann rechnen wir zur Sicherheit noch mit einem höheren Bedarf.","en":"Then, to be on the safe side, let's also calculate for a higher requirement."},
+            {"id":"7","de":"Ich ergänze diese Variante in der Übersicht.","en":"I'll add that scenario to the summary."}
+          ],
+          "story": [
+            {"id":"8","de":"Vor der Entscheidung stellt das Team verschiedene Kostenszenarien nebeneinander.","en":"Before making a decision, the team compares different cost scenarios side by side."},
+            {"id":"9","de":"Dadurch wird sichtbar, welche Annahmen das Ergebnis besonders stark beeinflussen.","en":"This shows which assumptions have the biggest effect on the result."}
+          ]
+        }
+      },
+      {
+        "id": "job-interview",
+        "level": "B1",
+        "title": "At a job interview",
+        "summary": "Describe past experience and clarify the role and hours.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"In meiner letzten Stelle habe ich mit einem kleinen Team gearbeitet.","en":"In my last job, I worked with a small team."},
+            {"id":"2","de":"Ich kann ab Mitte Januar anfangen.","en":"I can start in mid-January."},
+            {"id":"3","de":"Wie sieht ein typischer Arbeitstag in dieser Position aus?","en":"What does a typical working day in this role look like?"}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Was hat Sie an der Stelle interessiert?","en":"What interested you about the job?"},
+            {"id":"5","de":"Mir gefällt die Mischung aus selbstständiger Arbeit und Austausch im Team.","en":"I like the combination of independent work and talking things through with the team."},
+            {"id":"6","de":"Haben Sie schon einmal neue Mitarbeitende eingearbeitet?","en":"Have you ever trained new staff?"},
+            {"id":"7","de":"Ja, ich habe in meiner letzten Schicht regelmäßig neue Kolleginnen und Kollegen unterstützt.","en":"Yes, I regularly helped new colleagues on my previous shift."}
+          ],
+          "story": [
+            {"id":"8","de":"Vor dem Gespräch schreibt Lina zwei Beispiele für schwierige Aufgaben auf.","en":"Before the interview, Lina writes down two examples of difficult tasks."},
+            {"id":"9","de":"Im Gespräch erklärt sie, wie sie bei einem dieser Fälle vorgegangen ist.","en":"During the interview, she explains how she dealt with one of those situations."}
+          ]
+        }
+      },
+      {
+        "id": "workplace-paperwork",
+        "level": "B2",
+        "title": "Contracts and workplace paperwork",
+        "summary": "Ask what a clause means and request clarification in writing.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"In welchem Abschnitt steht die vereinbarte Arbeitszeit?","en":"Which section states the agreed working hours?"},
+            {"id":"2","de":"Der Entwurf enthält noch einen offenen Punkt.","en":"The draft still has one unresolved point."},
+            {"id":"3","de":"Könnten Sie mir die Formulierung schriftlich erläutern?","en":"Could you explain the wording to me in writing?"}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Mir ist unklar, was mit dieser Frist gemeint ist.","en":"I'm unclear about what this deadline refers to."},
+            {"id":"5","de":"Auf welche Stelle beziehen Sie sich genau?","en":"Which passage are you referring to exactly?"},
+            {"id":"6","de":"Auf den letzten Absatz auf Seite zwei.","en":"The final paragraph on page two."},
+            {"id":"7","de":"Ich markiere die Stelle und lasse sie noch einmal prüfen.","en":"I'll mark the passage and have it checked again."}
+          ],
+          "story": [
+            {"id":"8","de":"Ali liest den Vertragsentwurf und markiert mehrere unklare Stellen.","en":"Ali reads the draft contract and marks several points that are unclear."},
+            {"id":"9","de":"Vor dem nächsten Gespräch formuliert er zu jeder Stelle eine konkrete Frage.","en":"Before the next meeting, he writes a specific question about each point."}
+          ]
+        }
+      },
+      {
+        "id": "customer-feedback-and-sales",
+        "level": "B1",
+        "title": "Customer conversations and sales",
+        "summary": "Ask what a customer needs and explain product options.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Wofür möchten Sie das Gerät hauptsächlich verwenden?","en":"What would you mainly like to use the device for?"},
+            {"id":"2","de":"Bei diesem Modell lässt sich der Akku austauschen.","en":"The battery can be replaced in this model."},
+            {"id":"3","de":"Darf ich nachfragen, was Ihnen an der ersten Variante gefehlt hat?","en":"May I ask what you felt was missing from the first option?"}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Gibt es das Gerät auch in einer leichteren Ausführung?","en":"Is there also a lighter version of the device?"},
+            {"id":"5","de":"Ja, diese hier ist leichter, hat aber einen kleineren Bildschirm.","en":"Yes, this one is lighter but has a smaller screen."},
+            {"id":"6","de":"Könnte ich beide Modelle kurz ausprobieren?","en":"Could I try both models briefly?"},
+            {"id":"7","de":"Natürlich, dann sehen Sie, welches besser zu Ihnen passt.","en":"Of course, then you can see which one suits you better."}
+          ],
+          "story": [
+            {"id":"8","de":"Das Verkaufsteam sammelt Fragen, die von Kundinnen und Kunden häufig gestellt werden.","en":"The sales team collects questions that customers often ask."},
+            {"id":"9","de":"Sie nutzen die Fragen, um die Produktbeschreibung klarer zu machen.","en":"They use the questions to make the product description clearer."}
+          ]
+        }
+      },
+      {
+        "id": "starting-a-business",
+        "level": "B2",
+        "title": "Planning a small business",
+        "summary": "Describe a service, test demand and discuss a first offer.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Unser Angebot richtet sich zunächst an kleine Vereine.","en":"Our service is initially aimed at small clubs."},
+            {"id":"2","de":"Für den ersten Test brauchen wir einen klar abgegrenzten Auftrag.","en":"We need a clearly defined project for the first trial."},
+            {"id":"3","de":"Die laufenden Kosten dürfen das vereinbarte Budget nicht überschreiten.","en":"The recurring costs must stay within the agreed budget."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Wie finden wir heraus, ob die Idee gefragt ist?","en":"How do we find out whether there's demand for the idea?"},
+            {"id":"5","de":"Wir sprechen zuerst mit fünf potenziellen Kundinnen und Kunden.","en":"We'll talk to five potential customers first."},
+            {"id":"6","de":"Zeigen wir ihnen gleich den fertigen Entwurf?","en":"Shall we show them the finished draft straight away?"},
+            {"id":"7","de":"Ein grober Entwurf reicht, solange sie den Ablauf verstehen.","en":"A rough draft is enough as long as they understand how it works."}
+          ],
+          "story": [
+            {"id":"8","de":"Ein kleines Studio bereitet ein Angebot für einen örtlichen Verein vor.","en":"A small studio prepares an offer for a local club."},
+            {"id":"9","de":"Es listet auf, welche Leistungen enthalten sind und welche separat vereinbart werden können.","en":"It lists which services are included and which can be agreed on separately."}
+          ]
+        }
+      },
+      {
+        "id": "working-at-an-airport",
+        "level": "B1",
+        "title": "Working at an airport",
+        "summary": "Give passengers updates and coordinate a gate handover.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Der Einstieg beginnt voraussichtlich zwanzig Minuten später.","en":"Boarding is expected to start twenty minutes later."},
+            {"id":"2","de":"Bitte halten Sie Ihre Bordkarte bereit.","en":"Please have your boarding pass ready."},
+            {"id":"3","de":"Ich übernehme die Durchsage am neuen Flugsteig.","en":"I'll handle the announcement at the new gate."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Hat die Leitstelle die Änderung schon bestätigt?","en":"Has operations confirmed the change yet?"},
+            {"id":"5","de":"Ja, der Abflug soll jetzt am Flugsteig B zwölf sein.","en":"Yes, the flight is now expected to depart from gate B twelve."},
+            {"id":"6","de":"Dann informiere ich das Team am früheren Flugsteig.","en":"Then I'll let the team at the previous gate know."},
+            {"id":"7","de":"Gut, ich aktualisiere in der Zwischenzeit die Anzeige.","en":"Good, I'll update the display in the meantime."}
+          ],
+          "story": [
+            {"id":"8","de":"Wegen eines Flugsteigwechsels sammelt sich zunächst eine Gruppe am falschen Eingang.","en":"After a gate change, a group initially gathers at the wrong entrance."},
+            {"id":"9","de":"Eine Mitarbeiterin erklärt den Weg und prüft, ob jemand Unterstützung braucht.","en":"A staff member explains the way and checks whether anyone needs assistance."}
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "travel",
+    "title": "Travel and transport",
+    "summary": "Get around, find your accommodation and handle changes to a journey.",
+    "packs": [
+      {
+        "id": "checking-into-a-hotel",
+        "level": "A2",
+        "title": "Checking into a hotel",
+        "summary": "Confirm your booking, ask about breakfast and arrange checkout.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Die Buchung läuft auf den Namen Weber.","en":"The booking is under the name Weber."},
+            {"id":"2","de":"Ist das Frühstück im Preis enthalten?","en":"Is breakfast included in the price?"},
+            {"id":"3","de":"Können wir das Gepäck nach dem Auschecken noch hierlassen?","en":"Can we leave our luggage here after checking out?"}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Guten Abend, ich habe ein Zimmer für zwei Nächte gebucht.","en":"Good evening, I've booked a room for two nights."},
+            {"id":"5","de":"Herzlich willkommen. Könnte ich bitte Ihren Ausweis sehen?","en":"Welcome. May I see your ID, please?"},
+            {"id":"6","de":"Ja, bitte. Wann muss ich am Sonntag auschecken?","en":"Yes, here you are. When do I have to check out on Sunday?"},
+            {"id":"7","de":"Sie können das Zimmer bis elf Uhr nutzen.","en":"You can use the room until eleven o'clock."}
+          ],
+          "story": [
+            {"id":"8","de":"Eva kommt zu früh am Hotel an und ihr Zimmer ist noch nicht fertig.","en":"Eva gets to the hotel early and her room isn't ready yet."},
+            {"id":"9","de":"Sie lässt ihren Koffer an der Rezeption und erkundet die Umgebung.","en":"She leaves her suitcase at reception and explores the area."}
+          ]
+        }
+      },
+      {
+        "id": "catching-a-flight",
+        "level": "A2",
+        "title": "Catching a flight",
+        "summary": "Ask about bags, boarding and changes to your flight.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Wo kann ich meinen Koffer aufgeben?","en":"Where can I check in my suitcase?"},
+            {"id":"2","de":"Auf der Anzeige steht noch kein Flugsteig.","en":"The screen doesn't show a gate yet."},
+            {"id":"3","de":"Kann ich diese Tasche als Handgepäck mitnehmen?","en":"Can I take this bag as carry-on luggage?"}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Entschuldigung, ist der Schalter für den Flug nach Wien schon offen?","en":"Excuse me, is the check-in desk for the flight to Vienna open yet?"},
+            {"id":"5","de":"Ja, stellen Sie sich bitte in dieser Reihe an.","en":"Yes, please join this queue."},
+            {"id":"6","de":"Muss ich danach direkt zur Sicherheitskontrolle?","en":"Do I go straight to security afterwards?"},
+            {"id":"7","de":"Genau, folgen Sie einfach den blauen Schildern.","en":"That's right, just follow the blue signs."}
+          ],
+          "story": [
+            {"id":"8","de":"Kurz bevor Bilal zum Flugsteig losgeht, ändert sich die Anzeige.","en":"Just before Bilal heads to the gate, the display changes."},
+            {"id":"9","de":"Er überprüft die Nummer auf dem Bildschirm und geht zum neuen Flugsteig.","en":"He checks the number on the screen and walks to the new gate."}
+          ]
+        }
+      },
+      {
+        "id": "visiting-a-city",
+        "level": "A2",
+        "title": "Sightseeing and culture",
+        "summary": "Ask about opening hours, tours and tickets.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Wann beginnt die nächste Führung?","en":"When does the next guided tour start?"},
+            {"id":"2","de":"Dürfen wir in der Ausstellung fotografieren?","en":"Are we allowed to take photos in the exhibition?"},
+            {"id":"3","de":"Das Tagesticket gilt für beide Museen.","en":"The day ticket is valid for both museums."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Gibt es eine Führung auf Deutsch mit einfachem Wortschatz?","en":"Is there a guided tour in German that uses simple vocabulary?"},
+            {"id":"5","de":"Ja, die kurze Führung beginnt um zwei in der Eingangshalle.","en":"Yes, the short tour starts at two in the entrance hall."},
+            {"id":"6","de":"Muss ich mich dafür vorher anmelden?","en":"Do I need to sign up for it in advance?"},
+            {"id":"7","de":"Nein, zeigen Sie am Treffpunkt einfach Ihre Eintrittskarte.","en":"No, just show your admission ticket at the meeting point."}
+          ],
+          "story": [
+            {"id":"8","de":"Auf dem Stadtplan sieht Malin, dass zwei Ausstellungen nah beieinander liegen.","en":"On the city map, Malin sees that two exhibitions are close to each other."},
+            {"id":"9","de":"Sie besucht zuerst die kostenlose Ausstellung und macht danach draußen eine Pause.","en":"She visits the free exhibition first and then takes a break outside."}
+          ]
+        }
+      },
+      {
+        "id": "train-tram-and-taxi",
+        "level": "A1",
+        "title": "Train, tram and taxi",
+        "summary": "Buy a ticket, find a platform and ask how to get across town.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Eine Fahrkarte nach Berlin, bitte.","en":"A ticket to Berlin, please."},
+            {"id":"2","de":"Welche Linie fährt zum Krankenhaus?","en":"Which line goes to the hospital?"},
+            {"id":"3","de":"Können Sie mich bis zum Haupteingang fahren?","en":"Can you take me to the main entrance?"}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Von welchem Gleis fährt der Zug nach Leipzig ab?","en":"Which platform does the train to Leipzig leave from?"},
+            {"id":"5","de":"Heute von Gleis vier, nicht von Gleis zwei.","en":"Today it's leaving from platform four instead of platform two."},
+            {"id":"6","de":"Hält er unterwegs auch in Halle?","en":"Does it also stop in Halle on the way?"},
+            {"id":"7","de":"Ja, Halle ist der nächste Halt.","en":"Yes, Halle is the next stop."}
+          ],
+          "story": [
+            {"id":"8","de":"Pablo hört, dass seine Straßenbahn heute nur bis zum Markt fährt.","en":"Pablo hears that his tram only goes as far as the market today."},
+            {"id":"9","de":"Am Markt steigt er in den Bus um und kommt rechtzeitig an.","en":"At the market he changes to the bus and gets there in time."}
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "food-and-shopping",
+    "title": "Eating out and shopping",
+    "summary": "Order food, pay and ask for help in a shop.",
+    "packs": [
+      {
+        "id": "ordering-dinner",
+        "level": "A2",
+        "title": "At a restaurant or bar",
+        "summary": "Order food and drinks, ask about ingredients and settle the bill.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Wir haben einen Tisch für drei reserviert.","en":"We've booked a table for three."},
+            {"id":"2","de":"Ist in der Soße Milch enthalten?","en":"Is there milk in the sauce?"},
+            {"id":"3","de":"Können wir getrennt bezahlen?","en":"Can we pay separately?"}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Was darf ich Ihnen zu trinken bringen?","en":"What can I bring you to drink?"},
+            {"id":"5","de":"Ein großes Wasser und den Apfelsaft, bitte.","en":"A large water and the apple juice, please."},
+            {"id":"6","de":"Möchten Sie schon etwas zu essen bestellen?","en":"Would you like to order something to eat now?"},
+            {"id":"7","de":"Ja, für mich die Suppe und dazu etwas Brot.","en":"Yes, the soup for me, with some bread on the side."}
+          ],
+          "story": [
+            {"id":"8","de":"Im Restaurant versteht Lea die Beschreibung eines Gerichts auf der Karte nicht.","en":"At the restaurant, Lea doesn't understand the description of a dish on the menu."},
+            {"id":"9","de":"Sie fragt nach und erfährt, dass das Gemüse mit Zitronensoße serviert wird.","en":"She asks about it and finds out that the vegetables come with lemon sauce."}
+          ]
+        }
+      },
+      {
+        "id": "ordering-at-a-cafe",
+        "level": "A1",
+        "title": "At a café",
+        "summary": "Order at the counter and say whether you're staying or taking away.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Einen kleinen Kaffee mit Milch, bitte.","en":"A small coffee with milk, please."},
+            {"id":"2","de":"Kann ich den Kuchen mitnehmen?","en":"Can I take the cake away?"},
+            {"id":"3","de":"Ist der Platz am Fenster frei?","en":"Is the seat by the window free?"}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Für hier oder zum Mitnehmen?","en":"For here or to take away?"},
+            {"id":"5","de":"Für hier, bitte. Haben Sie noch Apfelkuchen?","en":"For here, please. Do you still have apple cake?"},
+            {"id":"6","de":"Ja, möchten Sie ein Stück dazu?","en":"Yes, would you like a slice to go with that?"},
+            {"id":"7","de":"Gerne, und ein Glas Leitungswasser, bitte.","en":"Yes, please, and a glass of tap water."}
+          ],
+          "story": [
+            {"id":"8","de":"Noor wartet am Fenster auf ihren Kaffee und liest ein paar Seiten.","en":"Noor waits for her coffee by the window and reads a few pages."},
+            {"id":"9","de":"Als der Kaffee kommt, bittet sie noch um einen kleinen Löffel.","en":"When the coffee arrives, she also asks for a small spoon."}
+          ]
+        }
+      },
+      {
+        "id": "clothes-and-returns",
+        "level": "A2",
+        "title": "Shopping and returns",
+        "summary": "Ask for a size, try something on and explain a return.",
+        "sections": {
+          "phrases": [
+            {"id":"1","de":"Haben Sie die Jacke auch eine Nummer größer?","en":"Do you have the jacket one size larger as well?"},
+            {"id":"2","de":"Wo sind die Umkleidekabinen?","en":"Where are the changing rooms?"},
+            {"id":"3","de":"Ich möchte das Hemd gern umtauschen.","en":"I'd like to exchange the shirt."}
+          ],
+          "dialogue": [
+            {"id":"4","de":"Haben Sie den Kassenbon noch?","en":"Do you still have the receipt?"},
+            {"id":"5","de":"Ja, hier ist er. Das Hemd war ein Geschenk und ist zu klein.","en":"Yes, here it is. The shirt was a gift and it's too small."},
+            {"id":"6","de":"Möchten Sie lieber eine andere Größe oder eine andere Farbe?","en":"Would you prefer a different size or a different colour?"},
+            {"id":"7","de":"Eine Nummer größer wäre gut. Die Farbe gefällt mir.","en":"A size larger would be good. I like the colour."}
+          ],
+          "story": [
+            {"id":"8","de":"An der Kasse entdeckt Imran einen anderen Preis auf dem Etikett.","en":"At the checkout Imran spots a different price on the label."},
+            {"id":"9","de":"Er zeigt das Etikett, und die Verkäuferin prüft den Preis im System.","en":"He shows the label and the sales assistant checks the price in the system."}
+          ]
+        }
+      }
+    ]
+  }
+]

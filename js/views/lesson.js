@@ -4,7 +4,6 @@ import { gradedTasks, pluralText } from "../content.js";
 import { LESSON_SENTENCE_COLLECTION, audioPlaybackSpeed, isDone, isStudyPinned, lessonSentence, logPractice, markLessonSentenceSeen, markOpened, recordLesson, savedSentenceCollections, saveSentenceToCollection, sentencePreferences, sitePreferences, toggleStudyPin } from "../state.js";
 import { lessonMistakes, lessonScorecard, saveLessonMistake, saveLessonScorecard } from "../practice-progress.js";
 import { playAudioLine, speakerButton, stopAudio } from "../ui/audio.js";
-import { downloadOfflineLesson, offlineLessonInfo, offlineSize } from "../offline-study.js";
 import { waitBetweenLines } from "../sentence-practice.js";
 import { ARROW_ICON } from "../ui/icons.js";
 import { toast } from "../ui/toast.js";
@@ -38,7 +37,7 @@ let teacherTask;
 function lessonSections(l, dialogue) {
   const sections = [["lesson-overview", "Overview"], ...(l.examples.length ? [["lesson-examples", "Examples"]] : []),
     ...(dialogue ? [["lesson-dialogue", "Dialogue"]] : []),
-    ...(l.vocab.length ? [["words-h", "Vocabulary"]] : []), ...(l.tasks.length ? [["ex-h", "Exercises"]] : []),
+    ...(l.vocab.length ? [["words-h", "Vocabulary"]] : []), ...(l.tasks.length ? [["ex-h", "Lesson exercises"]] : []),
     ...(l.speaking?.length ? [["speaking-h", "Speaking"]] : [])];
   return `<nav class="lesson-sections" aria-label="Lesson sections">${sections.map(([id, name]) =>
     `<button class="link-btn" type="button" data-lesson-section="${id}">${name}</button>`).join("")}</nav>`;
@@ -100,15 +99,34 @@ function taskBody(task, i, prefix) {
 const renderTask = (task, i, prefix = "") =>
   `<div class="lesson-exercise-item" data-exercise-index="${i}">${task.notebookPractice ? '<h3 class="h3 notebook-practice-heading">Practice from your A1 notes</h3>' : ''}<div class="task" id="${prefix}t${i}"><div class="kind">${i + 1}. ${KIND[task.type]}</div>${task.readingText ? `<div class="reading" lang="de">${esc(task.readingText)}</div>` : ""}<div class="q" tabindex="-1">${esc(task.question)}</div>${taskBody(task, i, prefix)}<div id="${prefix}fb${i}" aria-live="polite"></div></div></div>`;
 
-function grammarTable({ head, rows }) {
+function grammarTable({ head, rows, letterAudio, videoUrl }) {
+  if (letterAudio) {
+    const buttons = rows.flatMap(([letters, names]) => {
+      const letterNames = names.split(", ");
+      return letters.split(" ").map((letter, index) =>
+        `<button class="spk alphabet-letter" type="button" data-say="${esc(letterAudio[letter])}" aria-label="Play letter ${esc(letter)}"><b lang="de">${esc(letter)}</b><small lang="de">${esc(letterNames[index])}</small></button>`
+      );
+    }).join("");
+    const video = videoUrl ? `<div class="row"><a class="btn small ghost" href="${esc(videoUrl)}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div>` : "";
+    return `<p class="muted small">Select a letter to hear its name.</p><div class="alphabet-letters">${buttons}</div>${video}`;
+  }
   const th = head.map((h) => `<th scope="col">${esc(h)}</th>`).join("");
-  const tr = rows
-    .map(
-      (r) =>
-        `<tr>${r.map((c, k) => (k === 0 ? `<td class="muted">${esc(c)}</td>` : `<td><b>${esc(c)}</b></td>`)).join("")}</tr>`,
-    )
-    .join("");
+  const tr = rows.map(row => `<tr>${row.map((cell, index) => index === 0
+    ? `<td class="muted">${esc(cell)}</td>` : `<td><b>${esc(cell)}</b></td>`).join("")}</tr>`).join("");
   return `<div class="tbl"><table><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table></div>`;
+}
+
+function pronunciationHTML(drills) {
+  if (!drills?.length) return "";
+  const groups = drills.map(drill => {
+    const samples = drill.samples ?? [{ text: drill.text }];
+    return `<div class="pronunciation-drill">
+      <h3 class="h3">${esc(drill.label)}</h3>
+      <p class="muted small">${esc(drill.instruction)}</p>
+      <ul>${samples.map(({ text, audioText, natural }) => `<li class="say">${speakerButton(audioText ?? text, `Play audio: ${text}`, undefined, { natural })}<span class="de-line" lang="de">${esc(text)}</span></li>`).join("")}</ul>
+    </div>`;
+  }).join("");
+  return `<section class="panel course-pronunciation"><h2>Pronunciation practice</h2>${groups}</section>`;
 }
 
 export function render(l) {
@@ -164,19 +182,17 @@ export function render(l) {
   <p class="intro">${esc(l.intro)}</p>
   ${l.outcomes ? `<div class="panel course-outcomes"><a class="tlink" href="#/${level.id}/roadmap">Module ${l.module} · Course roadmap</a><h2 class="h3">What you will practise</h2><ul>${l.outcomes.map((goal) => `<li>${esc(goal)}</li>`).join("")}</ul><p class="muted small"><b>Pronunciation:</b> ${esc(l.pronunciation)}</p></div>` : ""}
   <div class="lesson-grid">
-    <div class="panel spot">${grammarTable(l.table)}</div>
+    <div class="panel spot">${l.table.title ? `<h2>${esc(l.table.title)}</h2>` : ""}${grammarTable(l.table)}</div>
     ${l.tables ? l.tables.map(table => `<div class="panel"><h2>${esc(table.title)}</h2>${grammarTable(table)}</div>`).join('') : ''}
-    ${l.pronunciationDrills ? `<section class="panel course-pronunciation"><h2>Listen and practise pronunciation</h2><p class="muted">Listen, repeat after a pause, then say the phrase without reading. Ask a partner which word or detail they understood.</p>${l.pronunciationDrills.map(drill => `<div class="say">${speakerButton(drill.text)}<div><b>${esc(drill.label)}</b><div class="de-line" lang="de">${esc(drill.text)}</div><p class="muted small">${esc(drill.instruction)}</p></div></div>`).join('')}</section>` : ''}
+    ${pronunciationHTML(l.pronunciationDrills)}
     <div class="panel spot"><h2 class="h3">Remember</h2><ul class="rules">${l.rules.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>
   </div>
   <div class="panel spot say-panel"><h2 class="h3" id="lesson-examples">Listen, repeat, recall</h2><p class="muted small">Listen to each sentence and repeat it aloud. Then try to recall its meaning before revealing the translation.</p>
     <div class="lesson-example-tools">
       ${examples ? `<button class="btn small" type="button" data-play-examples>Play examples</button>
       <a class="btn small ghost" href="#/sentences?lesson=${l.key}&amp;start=1">Practise these sentences</a>` : ""}
-      <button class="btn small ghost" type="button" data-download-lesson>Download lesson</button>
       <a class="link-btn" href="#/settings?section=audio" aria-label="Open audio playback settings">Speed <span data-current-audio-speed>${audioPlaybackSpeed()}×</span></a>
     </div>
-    <p class="small muted" data-lesson-download-status role="status"></p>
     <div class="lesson-sentence-save"><label for="lesson-sentence-collection">Save to</label><select id="lesson-sentence-collection">${collectionOptions}</select>
     <a href="#/sentences?lesson=${l.key}">Open sentence practice settings</a></div>
     <p class="small muted shadow-progress" id="shadow-progress" aria-live="polite">${showTranslation ? l.examples.length : 0} of ${l.examples.length} meanings revealed</p>
@@ -190,7 +206,7 @@ export function render(l) {
   ${studyDone}
   <section class="exercises" aria-labelledby="ex-h">
     <div class="lprog"><span id="lprog-txt" class="num">0 of ${graded} answered</span><span class="bar" aria-hidden="true"><i id="lprog-bar"></i></span></div>
-    <h2 id="ex-h">Exercises</h2>
+    <h2 id="ex-h">Lesson exercises</h2>
     <p class="muted">Your first try on each one counts toward your score.</p>
     <div class="lesson-exercise-controls">
       <button class="btn small ghost" type="button" data-lesson-words>Review lesson words</button>
@@ -541,7 +557,6 @@ export function onClick(e, button) {
     void playLessonLines(button, lesson.dialogue.lines.map(({ de }) => de), "Play dialogue", "Stop dialogue", status);
     return;
   }
-  if (d.downloadLesson !== undefined) { void downloadLesson(button); return; }
   if (d.starId) { applySentenceStar(button); return; }
   if (d.copySentence) { void copySentence(d.copySentence); return; }
   if (d.pinLesson !== undefined) {
@@ -692,7 +707,6 @@ export function mount() {
   markOpened(lesson);
   showExerciseView();
   refreshSentencePrompts(document.querySelector(".say-panel"));
-  void showDownload(document.querySelector("[data-download-lesson]"), lesson.key);
   if (wantsExercises()) jumpTo(document.querySelector(".exercises"));
   if (lessonPart() === "mistakes") {
     if (missed.length) beginRetry();
@@ -751,33 +765,6 @@ async function playLessonLines(button, lines, playLabel, stopLabel, status) {
       button.textContent = playLabel;
       refreshInterface(button);
     }
-  }
-}
-
-async function showDownload(button, key) {
-  if (!button) return;
-  const note = button.closest(".say-panel").querySelector("[data-lesson-download-status]");
-  try {
-    const info = await offlineLessonInfo(key);
-    if (!button.isConnected || !info) return;
-    button.textContent = "Downloaded";
-    button.disabled = true;
-    note.textContent = `Ready offline on this device · ${offlineSize(info.bytes)} of audio`;
-  } catch { /* The download button will report storage issues when used. */ }
-}
-
-async function downloadLesson(button) {
-  const current = lesson;
-  const note = button.closest(".say-panel").querySelector("[data-lesson-download-status]");
-  button.disabled = true;
-  note.textContent = "Downloading the lesson and its recordings…";
-  try {
-    await downloadOfflineLesson(current);
-    await showDownload(button, current.key);
-  } catch (error) {
-    note.textContent = navigator.onLine ? error.message : "Connect to the internet to download this lesson.";
-  } finally {
-    if (button.textContent !== "Downloaded") button.disabled = false;
   }
 }
 

@@ -24,21 +24,24 @@
       href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script src="js/theme-init.js?v=20261106-study3"></script>
+    <script src="js/theme-init.js?v=20261123-glass-settings1"></script>
     <link rel="stylesheet" href="css/base.css?v=20261113-polish1" />
     <link rel="stylesheet" href="css/components.css?v=20261113-polish1" />
-    <link rel="stylesheet" href="css/home.css?v=20261113-study-ui1" />
+    <link rel="stylesheet" href="css/home.css?v=20261114-study-labels1" />
     <link rel="stylesheet" href="css/lesson.css?v=20261113-lesson-review1" />
+    <link rel="stylesheet" href="css/book.css?v=20261128-coursebook1" />
     <link rel="stylesheet" href="css/cards.css?v=20261113-polish1" />
     <link rel="stylesheet" href="css/test.css?v=20261104-settings1" />
     <link rel="stylesheet" href="css/practice.css?v=20261113-lesson-review1" />
     <link rel="stylesheet" href="css/course.css?v=20261113-lesson-review1" />
-    <link rel="stylesheet" href="css/profile.css?v=20261113-profile-header1" />
+    <link rel="stylesheet" href="css/profile.css?v=20261113-profile-activity2" />
     <link rel="stylesheet" href="css/account.css?v=20261113-profile-photo6" />
-    <link rel="stylesheet" href="css/light.css?v=20261112-shortcuts2" />
+    <link rel="stylesheet" href="css/light.css?v=20261114-study-labels1" />
     <link rel="stylesheet" href="css/settings.css?v=20261113-profile-photo6" />
     <link rel="stylesheet" href="css/sentences.css?v=20261113-study-ui1" />
+    <link rel="stylesheet" href="css/learn.css" />
     <link rel="stylesheet" href="css/teacher.css?v=20261113-teacher1" />
+    <link rel="stylesheet" href="css/glass.css?v=20261123-glass-material1" />
   </head>
   <body class="entry-screen">
     <a class="skip" href="#app">Skip to content</a>
@@ -47,8 +50,9 @@
         <a class="logo" href="#/" aria-label="Sprachpfad home"><i aria-hidden="true"></i><span>Sprachpfad</span></a>
         <div class="profile-navigation">
           <button class="profile-menu-button" id="profile-menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="profile-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><img alt="" hidden></button>
-          <nav class="profile-menu" id="profile-menu" aria-label="Main navigation" hidden>
+          <nav class="profile-menu" id="profile-menu" aria-label="Main navigation" data-lenis-prevent hidden>
             <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+            <a href="#/learn" data-nav="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5c3 3 9 3 12 0v-5m4-2v6"/></svg><span>Learn</span></a>
             <a href="#/roadmap" data-nav="lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M3 3h5a4 4 0 0 1 4 2 4 4 0 0 1 4-2h5v16h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z"/></svg><span>Lessons</span></a>
             <a href="#/karten" data-nav="karten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="13" height="13" rx="2"/><path d="M7.5 4h10.5a2 2 0 0 1 2 2v10.5"/></svg><span>Flashcards</span></a>
             <a href="#/practice" data-nav="exercises"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16M4 12h10M4 18.5h7m5-2.5 2 2 4-5"/></svg><span>Exercises</span></a>
@@ -59,14 +63,13 @@
             <button class="profile-menu-signout" type="button" data-account-action="signout" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"/></svg><span>Sign out</span></button>
           </nav>
         </div>
-        <nav class="primary-nav" aria-label="Quick navigation">
-          <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
-          <a href="#/roadmap" data-nav="lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M3 3h5a4 4 0 0 1 4 2 4 4 0 0 1 4-2h5v16h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z"/></svg><span>Lessons</span></a>
-          <a href="#/practice" data-nav="exercises"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16M4 12h10M4 18.5h7m5-2.5 2 2 4-5"/></svg><span>Practice</span></a>
-          <a href="#/profile" data-nav="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span>Profile</span></a>
-        </nav>
       </div>
     </header>
+    <nav class="primary-nav" aria-label="Quick navigation">
+      <a href="#/karten" data-nav="karten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="13" height="13" rx="2"/><path d="M7.5 4h10.5a2 2 0 0 1 2 2v10.5"/></svg><span>Flashcards</span></a>
+      <a href="#/roadmap" data-nav="lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M3 3h5a4 4 0 0 1 4 2 4 4 0 0 1 4-2h5v16h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z"/></svg><span>Lessons</span></a>
+      <a href="#/profile" data-nav="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span>Profile</span></a>
+    </nav>
 
     <main id="app" class="wrap" tabindex="-1">
       <section class="boot" id="boot">
@@ -134,6 +137,6 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/Draggable.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
     <script src="js/vendor/supabase-2.118.0.js"></script>
-    <script type="module" src="js/main.js?v=20261113-profile-header1"></script>
+    <script type="module" src="js/main.js?v=20261114-study-labels1"></script>
   </body>
 </html>

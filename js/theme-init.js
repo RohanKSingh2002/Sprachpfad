@@ -1,6 +1,12 @@
 // Run before styles load, including on the public information pages.
 (() => {
   const key = "sprachpfad.theme";
+  let glass = "standard";
+  try {
+    const savedGlass = localStorage.getItem("sprachpfad.glass");
+    if (["subtle", "standard", "strong"].includes(savedGlass)) glass = savedGlass;
+  } catch { /* Use the default when browser storage is unavailable. */ }
+  document.documentElement.dataset.glass = glass;
   const normalize = value => value === "dark" || value === "auto" ? value : "light";
   const scheme = window.matchMedia?.("(prefers-color-scheme: dark)");
   let preference;

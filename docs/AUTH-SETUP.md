@@ -65,9 +65,9 @@ This is an onboarding flow for public study content. Private account progress co
 - Lessons, words, review dates, practice days, test results and course plans share the signed-in account's save. Google supplies the display name and email; no separate public profile table is created.
 - Changes are cached locally and sent after a short delay. The profile and footer show whether they reached the account. Offline changes remain associated with that account and retry when connectivity returns.
 - This version allows **one editable account tab per browser** using Web Locks. A second tab asks you to close the first before continuing. Use a current browser over HTTPS or localhost.
-- Across devices, revision checks detect competing saves. The learner chooses the account copy or the device copy, with an option to download a JSON backup first. Progress is not silently combined or overwritten.
+- Across devices, revision checks detect competing saves. The learner confirms whether to keep the account copy or the device copy.
 - Signing out ends the local Supabase session and clears the active account from the page. A synced account cache is removed. An unsynced copy stays under that user's ID for recovery on their next sign-in; it is not loaded into another account.
-- Account reset requires a connection and confirmation. It changes the account save, so another device with older unsynced work will see a conflict. Downloaded JSON files are backups for recovery; the interface does not yet include a general JSON restore tool.
+- Account reset requires a connection and confirmation. It changes the account save, so another device with older unsynced work will see a conflict.
 
 ## Database and security design
 

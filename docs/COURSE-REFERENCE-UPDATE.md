@@ -6,7 +6,7 @@ Updated: 25 October 2026.
 
 | Level | Structure | Added learning support |
 | --- | --- | --- |
-| A1 | Existing 32 lessons and 16 modules retained; roadmap order aligned to the A1 notebook | 16 original transfer activities, success criteria, targeted recovery advice, links to earlier lessons, four-skill strategies, notebook-style drills in every lesson, and clearer coverage of case patterns |
+| A1 | Mein Kursbuch A1: 24 lessons, three parts, 103 exercise groups and three coursebook tests | The supplied coursebook is the source for the lesson order, vocabulary, grammar, examples and exercises; the previous A1 lesson sequence is retired |
 | A2 | 18 lessons in 9 modules, including the original 8 lessons | 10 new lessons, 9 original four-skill checkpoints, lesson outcomes, pronunciation practice, spoken interaction, review links and a weekly plan |
 | B1 | 18 lessons in 9 modules, including the original 9 lessons | 9 new lessons, 9 original four-skill checkpoints, outcomes, pronunciation practice, spoken interaction, review links and a weekly plan |
 
@@ -58,7 +58,7 @@ The reference files remain unchanged in the local `Refrence Materials` folder. T
 
 ## Progress and authoring
 
-- Existing A1 lesson and checkpoint IDs remain stable. The 16 A1 modules and their checkpoint IDs remain the same; their visible order now follows the notebook sequence. The original objective tasks are retained, with one independently written notebook-style drill added to every lesson. Existing saved progress and checkpoint records therefore retain their identifiers.
+- Existing A1 lesson and checkpoint IDs remain stable. The study plan refreshes for the new sequence, preserving saved lesson scores and checkpoint records. The revised tasks align with the new lesson topics, so exercise-specific review records are tied to the wording of their original tasks.
 - New B1 lessons use IDs 10–18. The displayed B1 order is thematic; old links still resolve by their stable IDs. A lower percentage after adding lessons means there is new material to study, not that completed lessons were deleted.
 - New A2 lessons use IDs 9–18 and new modules use IDs 5–9. A2 course version 1 and modules 1–4 are unchanged, preserving their checkpoint keys. Existing A2 lesson tasks and checkpoint questions were not rewritten. A2 progress percentages now use 18 lessons and nine modules; the extra unfinished content can reduce the percentage without removing saved work.
 - The new A2 and B1 course data is loaded through the existing `courseFile` mechanism. Checkpoints use separate per-level progress keys.

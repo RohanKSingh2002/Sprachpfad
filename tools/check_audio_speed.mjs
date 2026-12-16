@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 const listeners = new Map();
 const output = {};
 let player, utterance;
+const englishVoice = { lang: "en-US", name: "Test voice" };
+let voices = [englishVoice];
 globalThis.document = { addEventListener: (type, listener) => listeners.set(type, listener) };
 globalThis.Audio = class {
   paused = true;
@@ -14,7 +16,7 @@ globalThis.Audio = class {
 };
 globalThis.SpeechSynthesisUtterance = class {};
 globalThis.speechSynthesis = {
-  getVoices: () => [{ lang: "en-US", name: "Test voice" }],
+  getVoices: () => voices,
   speak: value => { utterance = value; },
   cancel() {},
 };
@@ -56,4 +58,12 @@ listeners.get("change")({ type: "change", target });
 assert.match(audioSpeedControl("settings-playback-speed"), /value="1.5"/);
 assert.equal(await speak(recorded), true);
 assert.equal(player.playbackRate, 1.5);
+const naturalVoice = { lang: "de-DE", name: "Test German Natural", voiceURI: "de-natural" };
+voices = [englishVoice, { lang: "de-DE", name: "Basic German", voiceURI: "de-basic" }, naturalVoice];
+assert.equal(await speak(recorded, null, { natural: true }), true);
+assert.equal(utterance.voice, naturalVoice);
+assert.equal(utterance.rate, 1.5);
+utterance.onerror();
+assert.ok(player.src.endsWith(`/${clipId(recorded)}.mp3`));
+assert.equal(player.paused, false);
 console.log("Playback speed persists across both controls and applies to recordings and browser voices.");

@@ -18,6 +18,7 @@ import { mountSentenceImport, sentenceImport } from "./sentence-import.js";
 import { applySentenceStar, copySentence, copySentenceButton, sentenceStars } from "../ui/sentence-controls.js";
 import { localInstruction, promptFor, refreshInterface, refreshSentencePrompts } from "../study-language.js";
 import { currentGuide, guidedContinue, GUIDED_SENTENCE_LIMIT } from "../guided-study.js";
+import { lessonsEnabled } from "../site-features.js";
 
 let session = null;
 let guide = null;
@@ -78,8 +79,7 @@ function collectionCard(collection) {
   return `<article class="sentence-collection panel">
     <div class="sentence-collection-head"><div><h3>${safeValue(collection.name)}</h3><p class="small muted">${collection.sentences.length} ${collection.sentences.length === 1 ? "sentence" : "sentences"}${collection.pinned ? " · Pinned" : ""}</p></div>
       <div class="sentence-actions"><button class="btn small" type="button" data-open-collection="${safeValue(collection.id)}" aria-expanded="${isOpen}">${isOpen ? "Close" : "Open"}</button>
-      <button class="link-btn" type="button" data-pin-collection="${safeValue(collection.id)}" aria-pressed="${Boolean(collection.pinned)}">${collection.pinned ? "Unpin" : "Pin"}</button>
-      <button class="link-btn" type="button" data-export-collection="${safeValue(collection.id)}"${collection.sentences.length ? "" : " disabled"}>Export TSV</button></div>
+      <button class="link-btn" type="button" data-pin-collection="${safeValue(collection.id)}" aria-pressed="${Boolean(collection.pinned)}">${collection.pinned ? "Unpin" : "Pin"}</button></div>
     </div>
     ${isOpen ? `<div class="sentence-actions"><button class="btn small ghost" type="button" data-study-collection="${safeValue(collection.id)}"${collection.sentences.length ? "" : " disabled"}>Practise collection</button><button class="link-btn" type="button" data-rename-collection="${safeValue(collection.id)}">Rename</button><button class="link-btn" type="button" data-delete-collection="${safeValue(collection.id)}">Delete</button></div>
     <div class="sentence-rename" id="rename-${safeValue(collection.id)}" hidden><label>Collection name<input maxlength="60" value="${safeValue(collection.name)}"></label><button class="btn small" type="button" data-save-collection-name="${safeValue(collection.id)}">Save name</button></div>
@@ -259,19 +259,6 @@ function refreshCollections(focus) {
   refreshInterface(list);
   refreshSentencePrompts(list);
   if (focus) list.querySelector(focus)?.focus({ preventScroll: true });
-}
-
-function exportCollection(id) {
-  const collection = savedSentenceCollections().find(item => item.id === id);
-  if (!collection?.sentences.length) return;
-  const cell = text => text.replace(/[\t\r\n]+/g, " ");
-  const tsv = collection.sentences.map(({ de, en }) => `${cell(de)}\t${cell(en)}`).join("\n");
-  const url = URL.createObjectURL(new Blob([tsv], { type: "text/tab-separated-values;charset=utf-8" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = `${collection.name.replace(/[^\p{L}\p{N}_ -]/gu, "").trim() || "sentences"}.tsv`;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function collectionsPage() {
@@ -733,7 +720,7 @@ export function render() {
     batchSource = lesson.key;
     if (params.has("start")) {
       session = makeSession(allExamples(lesson), lesson.title);
-      if (session) session.lessonBack = `#/${lesson.level.id}/lektion/${lesson.id}?part=examples`;
+      if (session && lessonsEnabled) session.lessonBack = `#/${lesson.level.id}/lektion/${lesson.id}?part=examples`;
     }
     if (params.has("resume")) {
       const { next, seenIndices } = lessonSentenceProgress(lesson);
@@ -774,7 +761,6 @@ export function onClick(_event, button) {
     refreshCollections(`[data-pin-collection="${data.pinCollection}"]`);
     return;
   }
-  if (data.exportCollection) { exportCollection(data.exportCollection); return; }
   if (data.copySentence) { void copySentence(data.copySentence); return; }
   if (data.starId) {
     if (applySentenceStar(button)) {

@@ -18,6 +18,8 @@ Traffic dashboard: https://dash.cloudflare.com/6983cca32c5cc44066690bbc546f30cc/
 
 Prepare the release with `node tools/prepare_site.mjs cloudflare`. It copies the public website into `hosting/cloudflare/dist/`, independently of the earlier Sites checkout. Wrangler 4.152.0 is installed locally in `hosting/cloudflare-cli/`.
 
+Lessons are temporarily hidden on Cloudflare while remaining available when you open the source site locally. To restore Lessons on the live site, set `publishLessons` to `true` in `tools/prepare_site.mjs`, then prepare and publish a new release.
+
 Wrangler is authenticated for Pages publishing. The separate Codex MCP authorization does not sign Wrangler in. Credentials are managed by Wrangler outside the repository.
 
 From the project root, publish updates with:

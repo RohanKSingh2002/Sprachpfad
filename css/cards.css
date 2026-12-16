@@ -9,34 +9,74 @@
 
 /* Flashcards */
 .cards-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.cards-head > div {
-  flex: 1 1 300px;
-  min-width: 0;
-}
-.deck-select {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 10px;
-  font-weight: 600;
-  margin-bottom: 1em;
-  flex: 0 1 320px;
-  max-width: 100%;
+  gap: 12px;
 }
-.deck-select select {
-  flex: 1;
+.cards-head h1 { margin: 0; }
+.cards-head > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.cards-deck-picker {
   min-width: 0;
-  width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
 }
-.cards-search { display: grid; gap: 5px; margin-bottom: 10px; font-weight: 600; }
-.cards-settings { margin: 12px 0 16px; }
-.cards-settings summary { cursor: pointer; font-weight: 700; }
-.cards-settings select { max-width: 100%; }
+.cards-level-picker { position: relative; }
+.cards-level-picker > summary {
+  box-sizing: border-box;
+  display: flex;
+  list-style: none;
+  min-width: 164px;
+  min-height: 38px;
+  padding: 6px 12px;
+  line-height: 1.2;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cards-level-picker > summary::-webkit-details-marker { display: none; }
+.cards-level-picker > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-inline-end: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.cards-level-picker[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.cards-level-panel {
+  position: absolute;
+  /* Keep the open picker above the mobile dock and floating teacher control. */
+  z-index: 29;
+  inset-inline-end: 0;
+  top: calc(100% + 8px);
+  width: min(230px, calc(100vw - 32px));
+  padding: 12px;
+}
+.cards-level-panel > p { margin: 0 0 8px; padding-inline: 8px; }
+.cards-level-panel fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0 0 8px;
+}
+.cards-deck-option {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.cards-deck-option:is(:hover, :focus-within, :has(input:checked)) { background: var(--sunken); }
+.cards-deck-option input { margin: 0; width: 16px; height: 16px; accent-color: var(--signal); }
+.cards-deck-option small { margin-inline-start: auto; }
+.cards-level-panel [data-apply-deck] { box-sizing: border-box; width: 100%; }
 select {
   font: inherit;
   color: var(--text);
@@ -48,6 +88,8 @@ select {
 }
 .deck {
   position: relative;
+  /* Keep the drag library's raised card layer inside this deck. */
+  isolation: isolate;
   max-width: 460px;
   height: 290px;
   margin: 26px auto 0;
@@ -294,8 +336,27 @@ select {
   text-align: right;
   max-width: 45%;
 }
-/* On phones the meaning goes under the word, so long German words keep the full width */
+/* Compact page controls and full-width word meanings on phones. */
 @media (max-width: 560px) {
+  .cards-head h1 { font-size: clamp(26px, 7vw, 34px); }
+  .cards-deck-picker { max-width: min(46vw, 180px); }
+  .cards-level-picker > summary {
+    min-width: 0;
+    min-height: 36px;
+    max-width: min(46vw, 180px);
+    padding: 6px 12px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .cards-level-picker > summary b { min-width: 0; overflow-wrap: anywhere; }
+  .cards-deck-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
   .wl-word {
     flex-wrap: wrap;
     row-gap: 2px;

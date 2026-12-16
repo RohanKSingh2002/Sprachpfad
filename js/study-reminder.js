@@ -1,10 +1,17 @@
 import { dayKey } from "./utils.js";
-import { registerStudyWorker } from "./offline-study.js";
 
 const TIME = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 const REMINDER_KEY = "sprachpfad-study-notification";
 export const REMINDER_DAYS = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
-let timer, checking = false;
+let timer, worker, checking = false;
+
+function registerStudyWorker() {
+  if (!navigator.serviceWorker) return Promise.resolve(null);
+  worker ??= navigator.serviceWorker.register(new URL("../study-worker.js", import.meta.url))
+    .then(registration => registration.active ? registration : navigator.serviceWorker.ready)
+    .catch(() => { worker = null; return null; });
+  return worker;
+}
 
 function validDays(days) {
   return Array.isArray(days) ? REMINDER_DAYS.filter(day => days.includes(day)) : [];
@@ -27,7 +34,7 @@ export async function setStudyNotification(time, enabled, days = REMINDER_DAYS) 
   const activeDays = validDays(days);
   if (enabled && !activeDays.length) throw new Error("Choose at least one reminder day.");
   if (enabled) {
-    if (!globalThis.Notification) throw new Error("This browser doesn't offer site notifications. You can use a calendar reminder.");
+    if (!globalThis.Notification) throw new Error("This browser doesn't offer site notifications.");
     const permission = Notification.permission === "granted" ? "granted" : await Notification.requestPermission();
     if (permission !== "granted") throw new Error("Allow notifications in your browser to enable this reminder.");
     if (!await registerStudyWorker()) throw new Error("This browser couldn't enable site notifications.");
@@ -92,27 +99,10 @@ async function checkStudyNotification() {
 }
 
 export function startStudyNotifications() {
+  void registerStudyWorker();
   void checkStudyNotification();
   window.addEventListener("focus", checkStudyNotification);
   window.addEventListener("storage", event => {
     if (event.key === REMINDER_KEY) scheduleStudyNotification();
   });
-}
-
-export function studyReminderCalendar(time, now = new Date(), days = REMINDER_DAYS) {
-  if (!TIME.test(time)) return "";
-  const activeDays = validDays(days);
-  if (!activeDays.length) return "";
-  const [hour, minute] = time.split(":").map(Number);
-  const start = new Date(now);
-  start.setHours(hour, minute, 0, 0);
-  if (start <= now) start.setDate(start.getDate() + 1);
-  while (!activeDays.includes(REMINDER_DAYS[start.getDay()])) start.setDate(start.getDate() + 1);
-  const date = dayKey(start).replaceAll("-", "");
-  const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
-  const uid = globalThis.crypto?.randomUUID?.() || `${now.getTime()}-${Math.random().toString(36).slice(2)}`;
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Sprachpfad//Study Reminder//EN", "BEGIN:VEVENT",
-    `UID:${uid}@sprachpfad`, `DTSTAMP:${stamp}`, `DTSTART:${date}T${time.replace(":", "")}00`, "DURATION:PT5M",
-    activeDays.length === 7 ? "RRULE:FREQ=DAILY" : `RRULE:FREQ=WEEKLY;BYDAY=${activeDays.join(",")}`, "SUMMARY:Practise German with Sprachpfad", "URL:https://sprachpfad-learn-deutsch.pages.dev/", "BEGIN:VALARM", "ACTION:DISPLAY",
-    "TRIGGER:PT0M", "DESCRIPTION:Time for German practice", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
 }

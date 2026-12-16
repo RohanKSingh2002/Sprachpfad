@@ -1,0 +1,354 @@
+[
+  {
+    "id": "a1-first-contacts",
+    "level": "A1",
+    "title": "First contacts",
+    "summary": "Words for introductions, addresses and contact details.",
+    "vocab": [
+      {"de":"die Begrüßung","en":"greeting","pl":"Begrüßungen"},
+      {"de":"der Vorname","en":"first name","pl":"Vornamen"},
+      {"de":"der Nachname","en":"surname","pl":"Nachnamen"},
+      {"de":"die Anschrift","en":"postal address","pl":"Anschriften"},
+      {"de":"die Telefonnummer","en":"phone number","pl":"Telefonnummern"},
+      {"de":"buchstabieren","en":"to spell out"},
+      {"de":"sich vorstellen","en":"to introduce oneself"},
+      {"de":"die Herkunft","en":"origin, background","pl":"-"}
+    ]
+  },
+  {
+    "id": "a1-time-and-dates",
+    "level": "A1",
+    "title": "Time and dates",
+    "summary": "Talk about hours, appointments and the calendar.",
+    "vocab": [
+      {"de":"die Uhrzeit","en":"time of day","pl":"Uhrzeiten"},
+      {"de":"der Wochentag","en":"day of the week","pl":"Wochentage"},
+      {"de":"der Termin","en":"appointment","pl":"Termine"},
+      {"de":"die Minute","en":"minute","pl":"Minuten"},
+      {"de":"der Feiertag","en":"public holiday","pl":"Feiertage"},
+      {"de":"pünktlich","en":"on time"},
+      {"de":"vormittags","en":"in the morning"},
+      {"de":"übermorgen","en":"the day after tomorrow"}
+    ]
+  },
+  {
+    "id": "a1-around-town",
+    "level": "A1",
+    "title": "Places and directions",
+    "summary": "Name landmarks and understand short directions.",
+    "vocab": [
+      {"de":"die Kreuzung","en":"intersection","pl":"Kreuzungen"},
+      {"de":"die Ampel","en":"traffic light","pl":"Ampeln"},
+      {"de":"die Brücke","en":"bridge","pl":"Brücken"},
+      {"de":"der Eingang","en":"entrance","pl":"Eingänge"},
+      {"de":"die Haltestelle","en":"stop","pl":"Haltestellen"},
+      {"de":"gegenüber","en":"across from"},
+      {"de":"geradeaus","en":"straight ahead"},
+      {"de":"abbiegen","en":"to turn"}
+    ]
+  },
+  {
+    "id": "a1-food-and-home",
+    "level": "A1",
+    "title": "Food and home essentials",
+    "summary": "Name household items and common shopping basics.",
+    "vocab": [
+      {"de":"der Kühlschrank","en":"fridge","pl":"Kühlschränke"},
+      {"de":"die Schüssel","en":"bowl","pl":"Schüsseln"},
+      {"de":"die Flasche","en":"bottle","pl":"Flaschen"},
+      {"de":"das Brötchen","en":"bread roll","pl":"Brötchen"},
+      {"de":"die Packung","en":"packet","pl":"Packungen"},
+      {"de":"das Geschirrtuch","en":"tea towel","pl":"Geschirrtücher"},
+      {"de":"schälen","en":"to peel"},
+      {"de":"abwaschen","en":"to wash the dishes"}
+    ]
+  },
+  {
+    "id": "a2-getting-around",
+    "level": "A2",
+    "title": "Getting around",
+    "summary": "Read travel information and talk about changes.",
+    "vocab": [
+      {"de":"die Abfahrt","en":"departure","pl":"Abfahrten"},
+      {"de":"der Anschlusszug","en":"connecting train","pl":"Anschlusszüge"},
+      {"de":"der Ersatzverkehr","en":"replacement transport service","pl":"-"},
+      {"de":"die Sitzplatzreservierung","en":"seat reservation","pl":"Sitzplatzreservierungen"},
+      {"de":"die Gepäckablage","en":"luggage rack","pl":"Gepäckablagen"},
+      {"de":"entwerten","en":"to validate a ticket"},
+      {"de":"umleiten","en":"to divert, reroute"},
+      {"de":"die Durchsage","en":"announcement","pl":"Durchsagen"}
+    ]
+  },
+  {
+    "id": "a2-at-home",
+    "level": "A2",
+    "title": "Renting and living together",
+    "summary": "Discuss household arrangements and common flat features.",
+    "vocab": [
+      {"de":"die Nebenkosten","en":"additional housing costs","pl":"pl"},
+      {"de":"die Hausordnung","en":"house rules","pl":"Hausordnungen"},
+      {"de":"der Zählerstand","en":"meter reading","pl":"Zählerstände"},
+      {"de":"die Wohnungsbesichtigung","en":"flat viewing","pl":"Wohnungsbesichtigungen"},
+      {"de":"der Mitbewohner","en":"male flatmate","pl":"Mitbewohner"},
+      {"de":"die Ablage","en":"shelf, storage surface","pl":"Ablagen"},
+      {"de":"sich etwas teilen","en":"to share something"},
+      {"de":"lüften","en":"to air out a room"}
+    ]
+  },
+  {
+    "id": "a2-errands-and-services",
+    "level": "A2",
+    "title": "Errands and services",
+    "summary": "Pick things up, make arrangements and handle everyday paperwork.",
+    "vocab": [
+      {"de":"die Abholfrist","en":"collection deadline","pl":"Abholfristen"},
+      {"de":"der Schalter","en":"counter, service window","pl":"Schalter"},
+      {"de":"die Briefmarke","en":"postage stamp","pl":"Briefmarken"},
+      {"de":"die Öffnungszeit","en":"opening hour","pl":"Öffnungszeiten"},
+      {"de":"der Beleg","en":"receipt, proof","pl":"Belege"},
+      {"de":"nachreichen","en":"to supply later"},
+      {"de":"verlängern","en":"to extend"},
+      {"de":"die Unterschrift","en":"signature","pl":"Unterschriften"}
+    ]
+  },
+  {
+    "id": "a2-health-and-leisure",
+    "level": "A2",
+    "title": "Health and leisure",
+    "summary": "Discuss appointments, exercise and free time.",
+    "vocab": [
+      {"de":"die Sprechstunde","en":"consultation hours","pl":"Sprechstunden"},
+      {"de":"die Überweisung","en":"referral; bank transfer","pl":"Überweisungen"},
+      {"de":"die Erholung","en":"rest, recovery","pl":"-"},
+      {"de":"der Rundweg","en":"circular trail","pl":"Rundwege"},
+      {"de":"die Mitgliedschaft","en":"membership","pl":"Mitgliedschaften"},
+      {"de":"sich aufwärmen","en":"to warm up"},
+      {"de":"sich ausruhen","en":"to rest"},
+      {"de":"regelmäßig","en":"regularly"}
+    ]
+  },
+  {
+    "id": "everyday-verb-forms",
+    "level": "A2",
+    "title": "Everyday verb forms",
+    "summary": "Review useful verbs with their past and perfect forms.",
+    "vocab": [
+      {
+        "de": "abholen",
+        "en": "to pick up",
+        "forms": "Präteritum: holte ab · Perfekt: hat abgeholt"
+      },
+      {
+        "de": "anfangen",
+        "en": "to begin",
+        "forms": "Präteritum: fing an · Perfekt: hat angefangen"
+      },
+      {
+        "de": "anrufen",
+        "en": "to call",
+        "forms": "Präteritum: rief an · Perfekt: hat angerufen"
+      },
+      {
+        "de": "mitbringen",
+        "en": "to bring along",
+        "forms": "Präteritum: brachte mit · Perfekt: hat mitgebracht"
+      },
+      {
+        "de": "umsteigen",
+        "en": "to change trains or buses",
+        "forms": "Präteritum: stieg um · Perfekt: ist umgestiegen"
+      },
+      {
+        "de": "zurückgeben",
+        "en": "to give back",
+        "forms": "Präteritum: gab zurück · Perfekt: hat zurückgegeben"
+      },
+      {
+        "de": "vereinbaren",
+        "en": "to arrange, agree on",
+        "forms": "Präteritum: vereinbarte · Perfekt: hat vereinbart"
+      },
+      {
+        "de": "teilnehmen",
+        "en": "to take part",
+        "forms": "Präteritum: nahm teil · Perfekt: hat teilgenommen"
+      }
+    ]
+  },
+  {
+    "id": "b1-work-and-training",
+    "level": "B1",
+    "title": "Work and training",
+    "summary": "Talk about shifts, handovers and work responsibilities.",
+    "vocab": [
+      {"de":"die Einweisung","en":"initial briefing","pl":"Einweisungen"},
+      {"de":"die Übergabe","en":"handover","pl":"Übergaben"},
+      {"de":"die Einarbeitung","en":"induction, on-the-job training","pl":"Einarbeitungen"},
+      {"de":"die Rückmeldung","en":"feedback, response","pl":"Rückmeldungen"},
+      {"de":"die Zuständigkeit","en":"responsibility, remit","pl":"Zuständigkeiten"},
+      {"de":"einspringen","en":"to fill in"},
+      {"de":"übernehmen","en":"to take over"},
+      {"de":"zuverlässig","en":"reliable, reliably"}
+    ]
+  },
+  {
+    "id": "b1-explaining-opinions",
+    "level": "B1",
+    "title": "Opinions and discussion",
+    "summary": "Weigh options, explain a position and find agreement.",
+    "vocab": [
+      {"de":"die Begründung","en":"reasoning, justification","pl":"Begründungen"},
+      {"de":"der Einwand","en":"objection","pl":"Einwände"},
+      {"de":"der Kompromiss","en":"compromise","pl":"Kompromisse"},
+      {"de":"die Voraussetzung","en":"prerequisite","pl":"Voraussetzungen"},
+      {"de":"abwägen","en":"to weigh up"},
+      {"de":"zustimmen","en":"to agree"},
+      {"de":"nachvollziehbar","en":"understandable"},
+      {"de":"einerseits","en":"on the one hand"}
+    ]
+  },
+  {
+    "id": "b1-services-and-complaints",
+    "level": "B1",
+    "title": "Services and complaints",
+    "summary": "Report a problem and agree on a solution.",
+    "vocab": [
+      {"de":"die Beschwerde","en":"complaint","pl":"Beschwerden"},
+      {"de":"der Austausch","en":"exchange, replacement","pl":"-"},
+      {"de":"die Rückerstattung","en":"refund","pl":"Rückerstattungen"},
+      {"de":"die Lieferverzögerung","en":"delivery delay","pl":"Lieferverzögerungen"},
+      {"de":"die undichte Stelle","en":"place where something is leaking","pl":"undichten Stellen"},
+      {"de":"beanstanden","en":"to raise a concern about a fault"},
+      {"de":"erstatten","en":"to reimburse, refund"},
+      {"de":"entgegenkommen","en":"to accommodate someone's request"}
+    ]
+  },
+  {
+    "id": "b1-reading-and-media",
+    "level": "B1",
+    "title": "Reading and media",
+    "summary": "Explain what a text says and where the information comes from.",
+    "vocab": [
+      {"de":"die Überschrift","en":"heading","pl":"Überschriften"},
+      {"de":"die Quelle","en":"source","pl":"Quellen"},
+      {"de":"der Zusammenhang","en":"context, connection","pl":"Zusammenhänge"},
+      {"de":"die Zielgruppe","en":"target audience","pl":"Zielgruppen"},
+      {"de":"die Zusammenfassung","en":"summary","pl":"Zusammenfassungen"},
+      {"de":"hervorheben","en":"to highlight"},
+      {"de":"überprüfen","en":"to verify, check"},
+      {"de":"veröffentlichen","en":"to publish"}
+    ]
+  },
+  {
+    "id": "b2-planning-and-resources",
+    "level": "B2",
+    "title": "Planning and resources",
+    "summary": "Discuss priorities, workloads and project limits.",
+    "vocab": [
+      {"de":"der Aufwand","en":"effort, expenditure","pl":"Aufwände"},
+      {"de":"der Engpass","en":"bottleneck","pl":"Engpässe"},
+      {"de":"der Handlungsspielraum","en":"scope for action","pl":"Handlungsspielräume"},
+      {"de":"die Auslastung","en":"capacity usage","pl":"Auslastungen"},
+      {"de":"die Folgekosten","en":"follow-on costs","pl":"pl"},
+      {"de":"veranschlagen","en":"to estimate or budget"},
+      {"de":"einplanen","en":"to factor in"},
+      {"de":"abschätzen","en":"to gauge"}
+    ]
+  },
+  {
+    "id": "b2-argumentation",
+    "level": "B2",
+    "title": "Building an argument",
+    "summary": "Qualify a claim, address a counterexample and draw a conclusion.",
+    "vocab": [
+      {"de":"die Annahme","en":"assumption","pl":"Annahmen"},
+      {"de":"das Gegenbeispiel","en":"counterexample","pl":"Gegenbeispiele"},
+      {"de":"der Widerspruch","en":"contradiction","pl":"Widersprüche"},
+      {"de":"die Schlussfolgerung","en":"conclusion, inference","pl":"Schlussfolgerungen"},
+      {"de":"einschränken","en":"to qualify, restrict"},
+      {"de":"widerlegen","en":"to refute"},
+      {"de":"schlüssig","en":"logically sound"},
+      {"de":"unabhängig davon","en":"regardless of that"}
+    ]
+  },
+  {
+    "id": "b2-formal-correspondence",
+    "level": "B2",
+    "title": "Formal correspondence",
+    "summary": "Communicate clearly in a professional email.",
+    "vocab": [
+      {"de":"die Stellungnahme","en":"formal statement, response","pl":"Stellungnahmen"},
+      {"de":"die Bestätigung","en":"confirmation","pl":"Bestätigungen"},
+      {"de":"die Angelegenheit","en":"matter, issue","pl":"Angelegenheiten"},
+      {"de":"die Vereinbarung","en":"agreement","pl":"Vereinbarungen"},
+      {"de":"in Bezug auf","en":"with reference to"},
+      {"de":"zur Kenntnis nehmen","en":"to take note of"},
+      {"de":"sich ergeben","en":"to arise, result"},
+      {"de":"fristgerecht","en":"within the deadline"}
+    ]
+  },
+  {
+    "id": "adjectives-in-context",
+    "level": "B1",
+    "title": "Useful everyday adjectives",
+    "summary": "Describe what changed, what fits and what people can expect.",
+    "vocab": [
+      {"de":"aufmerksam","en":"attentive"},
+      {"de":"erschöpft","en":"exhausted"},
+      {"de":"verfügbar","en":"available"},
+      {"de":"umständlich","en":"cumbersome"},
+      {"de":"gründlich","en":"thorough"},
+      {"de":"knapp","en":"scarce, tight, just under"},
+      {"de":"vorläufig","en":"provisional"},
+      {"de":"ungewohnt","en":"unfamiliar, unusual to someone"}
+    ]
+  },
+  {
+    "id": "adverbs-in-context",
+    "level": "B1",
+    "title": "Useful adverbs and connectors",
+    "summary": "Express timing, exceptions and contrasts.",
+    "vocab": [
+      {"de":"allerdings","en":"however"},
+      {"de":"dennoch","en":"nevertheless"},
+      {"de":"dagegen","en":"by contrast"},
+      {"de":"dadurch","en":"as a result of that"},
+      {"de":"inzwischen","en":"in the meantime, by now"},
+      {"de":"nachträglich","en":"after the fact"},
+      {"de":"gegebenenfalls","en":"if necessary or applicable"},
+      {"de":"voraussichtlich","en":"expected to, in all likelihood"}
+    ]
+  },
+  {
+    "id": "verbs-in-context",
+    "level": "B1",
+    "title": "Useful verbs for real situations",
+    "summary": "Ask for a change, describe a process and talk about outcomes.",
+    "vocab": [
+      {"de":"nachfragen","en":"to ask for clarification"},
+      {"de":"verschieben","en":"to postpone, reschedule"},
+      {"de":"festhalten","en":"to record, note down"},
+      {"de":"beitragen","en":"to contribute"},
+      {"de":"berücksichtigen","en":"to take into account"},
+      {"de":"auffallen","en":"to stand out, be noticed"},
+      {"de":"ausfallen","en":"to be cancelled, fail"},
+      {"de":"sich eignen","en":"to be suitable"}
+    ]
+  },
+  {
+    "id": "c1-nuance-and-register",
+    "level": "C1",
+    "title": "Nuance and advanced expression",
+    "summary": "Use precise expressions for claims, objections and distinctions.",
+    "vocab": [
+      {"de":"die Wechselwirkung","en":"interaction, reciprocal effect","pl":"Wechselwirkungen"},
+      {"de":"die Tragweite","en":"implications, scope","pl":"-"},
+      {"de":"die Verhältnismäßigkeit","en":"proportionality","pl":"-"},
+      {"de":"die Vorbehalte","en":"reservations","pl":"pl"},
+      {"de":"unter Vorbehalt","en":"subject to reservation or confirmation"},
+      {"de":"sich differenziert äußern","en":"to express a nuanced view"},
+      {"de":"pauschalisieren","en":"to make sweeping generalisations"},
+      {"de":"ungeachtet dessen","en":"notwithstanding that"}
+    ]
+  }
+]

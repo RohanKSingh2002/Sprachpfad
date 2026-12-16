@@ -112,17 +112,23 @@ export function sessionSteps(level, plan) {
   }
   if (scheduled?.unit.type === "checkpoint") {
     const module = scheduled.unit.module;
+    const number = level.course.modules.indexOf(module) + 1;
     const checks = courseChecks(level, module.id);
     const href = `#/${level.id}/checkpoint/${module.id}`;
     module.lessonIds.map(id => level.lessons.find(item => item.id === id)).filter(item => lessonScore(item) / gradedTasks(item).length < 0.8).forEach(item => {
       steps.push({ title: `Review lesson ${item.position} exercises`, sub: "Reach 80% before completing this module's checkpoint", href: `#/${level.id}/lektion/${item.id}?part=exercises`, min: exerciseMinutes(item) });
     });
+    if (module.bookTest) {
+      const pack = level.course.book.tests.find(item => item.id === module.bookTest);
+      steps.push({ title: `Coursebook Test ${module.bookTest}`, sub: `${pack.total} points · Review the lessons in Teil ${module.letter}`, href, min: pack.minutes, done: checks.workshopScore >= 5 });
+    } else {
     if (["all", "comprehension"].includes(scheduled.phase) || !(checks.workshopScore >= 5)) {
-      steps.push({ title: `Module ${module.id}: listen and read`, sub: "Complete the six checkpoint questions and correct your mistakes", href, min: 15, done: checks.workshopScore >= 5 });
+      steps.push({ title: `Module ${number}: listen and read`, sub: "Complete the six checkpoint questions and correct your mistakes", href, min: 15, done: checks.workshopScore >= 5 });
     }
     if (["all", "production", "feedback"].includes(scheduled.phase)) {
-      steps.push({ title: `Module ${module.id}: write and speak`, sub: "Complete the writing task and spoken exchange", href: `${href}?part=writing`, min: 20, done: !!checks.writing && !!checks.speaking });
-      steps.push({ title: "Review feedback and record your practice", sub: `Module ${module.id} checkpoint feedback`, href: `${href}?part=feedback`, min: 10, done: moduleReviewed(level, module) });
+      steps.push({ title: `Module ${number}: write and speak`, sub: "Complete the writing task and spoken exchange", href: `${href}?part=writing`, min: 20, done: !!checks.writing && !!checks.speaking });
+      steps.push({ title: "Review feedback and record your practice", sub: `Module ${number} checkpoint feedback`, href: `${href}?part=feedback`, min: 10, done: moduleReviewed(level, module) });
+    }
     }
   } else if (!lesson && !passed(level)) {
     steps.push({

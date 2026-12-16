@@ -1,6 +1,7 @@
 // Learning state. Guests save locally; the account controller supplies a separate save handler.
 
-import { LEVELS, LEVEL_BY_ID, ALL_LESSONS, ALL_WORDS, SETS, gradedTasks, isFlashcardSet, isSavedWord } from "./content.js";
+import { LEVELS, LEVEL_BY_ID, ALL_LESSONS, ALL_WORDS, SETS, gradedTasks, isFlashcardSet, isSavedWord, wordsOfLevel } from "./content.js";
+import { lessonsEnabled } from "./site-features.js";
 import { addDays, dayKey, todayKey } from "./utils.js";
 import { validProfilePhoto } from "./profile-photo.js";
 import { DEFAULT_GERMAN_VOICE, GERMAN_VOICES } from "./german-voices.js";
@@ -156,20 +157,18 @@ function savedSentencePreferences(value) {
 }
 
 function savedSitePreferences(value, oldLanguage) {
-  const { appLanguage, text, motion, home, reviewMode, cardDirection, cardSize, cardMissed, lessonLayout, lessonSounds, lessonCelebrations, germanVoice } = object(value);
+  const { appLanguage, text, motion, glass, home, reviewMode, lessonLayout, lessonSounds, lessonCelebrations, germanVoice } = object(value);
   return {
     appLanguage: ["en", "es", "fr"].includes(appLanguage) ? appLanguage : ["es", "fr"].includes(oldLanguage) ? oldLanguage : "en",
     text: ["normal", "large", "extra"].includes(text) ? text : "normal",
     motion: ["device", "reduced", "full"].includes(motion) ? motion : "device",
+    glass: ["subtle", "standard", "strong"].includes(glass) ? glass : "standard",
     home: ["mix", "course", "review"].includes(home) ? home : "mix",
     reviewMode: Object.hasOwn(SENTENCE_MODES, reviewMode) ? reviewMode : "recall",
     lessonLayout: lessonLayout === "focus" ? "focus" : "list",
     lessonSounds: lessonSounds === true,
     lessonCelebrations: lessonCelebrations !== false,
     germanVoice: Object.hasOwn(GERMAN_VOICES, germanVoice) ? germanVoice : DEFAULT_GERMAN_VOICE,
-    cardDirection: ["de", "en", "mixed"].includes(cardDirection) ? cardDirection : "de",
-    cardSize: [0, 10, 20].includes(cardSize) ? cardSize : 0,
-    cardMissed: cardMissed === true,
   };
 }
 
@@ -398,15 +397,17 @@ export function logStudySeconds(day, seconds) {
 export const recentStudyLessons = () => S.recentLessons.map(key => SETS.get(key)).filter(Boolean);
 export function lessonSentenceProgress(lesson) {
   const visit = S.lessonVisits[lesson.key];
-  const seenIndices = [...(visit?.seen || [])];
+  const offset = lesson.previousExamples?.length ?? 0;
+  const seenIndices = (visit?.seen || []).map(index => index - offset).filter(index => index >= 0);
   const eligible = (lesson.examples || []).flatMap((_, index) => lessonSentence(lesson, index) ? [index] : []);
   const remaining = eligible.filter(index => !seenIndices.includes(index));
-  const next = remaining.find(index => index >= (visit?.next || 0)) ?? remaining[0] ?? 0;
+  const next = remaining.find(index => index >= (visit?.next || 0) - offset) ?? remaining[0] ?? 0;
   return { opened: visit?.opened || 0, next, total: eligible.length, seen: eligible.length - remaining.length, seenIndices };
 }
 
 function recordLessonSentenceVisit(lesson, index) {
   if (!lessonSentence(lesson, index)) return;
+  index += lesson.previousExamples?.length ?? 0;
   const visit = S.lessonVisits[lesson.key] ??= { opened: Date.now(), next: 0, seen: [] };
   if (!visit.seen.includes(index)) visit.seen.push(index);
   visit.next = (index + 1) % lesson.examples.length;
@@ -454,10 +455,11 @@ export function setCoursePace(level, weeks) {
 
 /** A pace change starts the remaining targets today; existing results are kept separately. */
 export function coursePlanStart(level, firstTarget) {
+  const version = level.course.sequenceVersion ?? level.course.version;
   let plan = S.coursePlans[level.id];
-  if (!plan || plan.weeks !== coursePace(level) || plan.version !== level.course.version ||
+  if (!plan || plan.weeks !== coursePace(level) || plan.version !== version ||
       !/^\d{4}-\d{2}-\d{2}$/.test(plan.date || "")) {
-    plan = { date: todayKey(), firstTarget, weeks: coursePace(level), version: level.course.version };
+    plan = { date: todayKey(), firstTarget, weeks: coursePace(level), version };
     S.coursePlans[level.id] = plan;
     save();
   }
@@ -465,12 +467,13 @@ export function coursePlanStart(level, firstTarget) {
 }
 
 /** Keep today's suggestion in place when it is completed, just like the ordinary lesson session. */
-export function courseDay(level, suggestion) {
+export function courseDay(level, suggestion, advance) {
   const t = today();
   t.courseSessions ||= {};
   let session = t.courseSessions[level.id];
-  if (!session || session.weeks !== coursePace(level) || session.version !== level.course.version) {
-    session = { ...suggestion, weeks: coursePace(level), version: level.course.version };
+  const version = level.course.sequenceVersion ?? level.course.version;
+  if (!session || session.weeks !== coursePace(level) || session.version !== version || advance?.(session.key)) {
+    session = { ...suggestion, weeks: coursePace(level), version };
     t.courseSessions[level.id] = session;
     save();
   }
@@ -714,7 +717,13 @@ export function removeSavedSentence(collectionId, cardId) {
 }
 
 export function lessonSentence(lesson, index) {
-  const example = lesson?.examples?.[index];
+  if (!lesson || index < 0) return null;
+  return courseExample(lesson, (lesson.previousExamples?.length ?? 0) + index);
+}
+
+function courseExample(lesson, index) {
+  const offset = lesson?.previousExamples?.length ?? 0;
+  const example = index < offset ? lesson.previousExamples[index] : lesson?.examples?.[index - offset];
   if (!example?.de?.trim() || !example?.en?.trim()) return null;
   return { id: lessonSentenceId(lesson, index), de: example.de, en: example.en,
     lessonKey: lesson.key, origin: `${lesson.level.name} lesson ${lesson.position}: ${lesson.title}` };
@@ -722,7 +731,7 @@ export function lessonSentence(lesson, index) {
 
 function courseSentence(id) {
   const match = typeof id === "string" && id.match(/^lesson-((?:a1|a2|b1)-\d+)-example-(\d+)$/);
-  return match ? lessonSentence(SETS.get(match[1]), Number(match[2])) : null;
+  return match ? courseExample(SETS.get(match[1]), Number(match[2])) : null;
 }
 
 function pruneSentenceReview(id) {
@@ -880,7 +889,8 @@ export function logSentenceActivity(item, mode, { repetitions = 0, seconds = 0, 
   const match = mode && item.id.match(/^lesson-((?:a1|a2|b1)-\d+)-example-(\d+)$/);
   if (match && mode !== "challenge") {
     const [, key, index] = match;
-    recordLessonSentenceVisit(SETS.get(key), Number(index));
+    const lesson = SETS.get(key);
+    if (lesson) recordLessonSentenceVisit(lesson, Number(index) - (lesson.previousExamples?.length ?? 0));
   }
   for (const key of Object.keys(S.sentenceActivity)) if (key < addDays(date, -90)) delete S.sentenceActivity[key];
   save();
@@ -969,6 +979,7 @@ export function dueWords() {
 
 /** Current module vocabulary first, then gaps in earlier modules. Other levels keep topic order. */
 export function newWords(level) {
+  if (!lessonsEnabled) return wordsOfLevel(level).filter(word => !S.review[word]);
   let sets = level.topics;
   if (level.course) {
     const modules = level.course.modules;
@@ -977,7 +988,7 @@ export function newWords(level) {
       return !module.lessonIds.every(id => {
         const lesson = level.lessons.find(item => item.id === id);
         return isDone(lesson) && lessonScore(lesson) / gradedTasks(lesson).length >= 0.8;
-      }) || !(checks.workshopScore >= 5) || !["listening", "reading", "writing", "speaking"].every(skill => checks[skill]);
+      }) || !(checks.workshopScore >= 5) || !module.bookTest && !["listening", "reading", "writing", "speaking"].every(skill => checks[skill]);
     });
     const through = current < 0 ? modules : [modules[current], ...modules.slice(0, current)];
     sets = through.flatMap(module => [
@@ -996,7 +1007,7 @@ export const wordsToLearn = (level) => newWords(level).slice(0, Math.max(0, NEW_
 /** The lesson or topic introducing the next word in the current study queue. */
 export const nextTopic = (level) => {
   const word = newWords(level)[0];
-  return [...(level.course ? level.lessons : []), ...level.topics]
+  return [...(!lessonsEnabled || level.course ? level.lessons : []), ...level.topics]
     .find(set => isFlashcardSet(set) && set.vocab.some(item => item.de === word)) || null;
 };
 

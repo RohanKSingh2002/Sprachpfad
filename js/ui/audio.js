@@ -1,4 +1,4 @@
-// German speech uses the shared live voice when available. Downloaded recordings and browser
+// German speech uses the shared live voice when available. Hosted recordings and browser
 // speech provide playback when the live service is unavailable.
 
 import { esc } from "../utils.js";
@@ -89,7 +89,7 @@ function voicesReady() {
   });
 }
 
-async function speakWithVoice(text, button, request, rate, language, voiceURI) {
+async function speakWithVoice(text, button, request, rate, language, voiceURI, onError) {
   if (!("speechSynthesis" in window)) {
     toast("Audio isn't available in this browser.");
     return false;
@@ -107,7 +107,11 @@ async function speakWithVoice(text, button, request, rate, language, voiceURI) {
   u.rate = rate;
   u.onstart = () => { if (request === playbackRequest) markPlaying(button); };
   u.onend = () => finish(request, true);
-  u.onerror = () => finish(request, false);
+  u.onerror = () => {
+    if (request !== playbackRequest) return;
+    if (onError) onError();
+    else finish(request, false);
+  };
   speechSynthesis.speak(u);
   return true;
 }
@@ -226,7 +230,7 @@ export function setMediaControls(track = null, controls = {}) {
 }
 
 /** Read German text aloud; the button that asked (if any) shows a pulsing ring while it plays. */
-export async function speak(text, button = null, { language = "de", voice, onFinish, slower = false, alternate = false, segments } = {}) {
+export async function speak(text, button = null, { language = "de", voice, onFinish, slower = false, alternate = false, segments, natural = false } = {}) {
   if (!text || !text.trim()) return false;
   const request = ++playbackRequest;
   stop();
@@ -266,9 +270,20 @@ export async function speak(text, button = null, { language = "de", voice, onFin
   if (request !== playbackRequest) return false;
   const id = clipId(text);
   if (language !== "de" || voice || (clips && !clips.has(id))) return speakWithVoice(text, button, request, rate(), language, voice);
+  const preferred = natural && "speechSynthesis" in window && pickVoice(language);
+  if (preferred && NATURAL.some(([pattern]) => pattern.test(preferred.name))) {
+    const started = await speakWithVoice(text, button, request, rate(), language, preferred.voiceURI, () => {
+      void playRecording(id, button, request, rate()).then(played => { if (!played) finish(request, false); });
+    });
+    if (started || request !== playbackRequest) return started;
+  }
+  return playRecording(id, button, request, rate(), text);
+}
+
+async function playRecording(id, button, request, rate, fallbackText) {
   markPlaying(button);
   player.src = new URL(`${id}.mp3`, AUDIO_DIR).href;
-  player.playbackRate = rate();
+  player.playbackRate = rate;
   try {
     await player.play();
     if (request !== playbackRequest) return false;
@@ -278,7 +293,7 @@ export async function speak(text, button = null, { language = "de", voice, onFin
     if (err.name === "AbortError" || request !== playbackRequest) return false; // another line started
     // the recording is missing or can't be played here: use the browser's German voice instead
     if (playing === button) markPlaying(null);
-    return speakWithVoice(text, button, request, rate(), language, voice);
+    return fallbackText ? speakWithVoice(fallbackText, button, request, rate, "de") : false;
   }
 }
 
@@ -292,5 +307,5 @@ export function playAudioLine(text, button, options) {
 }
 
 /** Round speaker button; any button with data-say is played by the click handler in main.js. */
-export const speakerButton = (text, label = `Play audio: ${text}`, voice, { alternate = false } = {}) =>
-  `<button class="spk" type="button" data-say="${esc(text)}"${voice ? ` data-voice="${esc(voice)}"` : ""}${alternate ? ' data-say-alternate' : ''} aria-label="${esc(label)}">${SPEAKER_ICON}</button>`;
+export const speakerButton = (text, label = `Play audio: ${text}`, voice, { alternate = false, natural = false } = {}) =>
+  `<button class="spk" type="button" data-say="${esc(text)}"${voice ? ` data-voice="${esc(voice)}"` : ""}${alternate ? ' data-say-alternate' : ''}${natural ? ' data-say-natural' : ''} aria-label="${esc(label)}">${SPEAKER_ICON}</button>`;

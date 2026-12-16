@@ -257,18 +257,6 @@ export async function resolveProgressConflict(choice) {
   return flushProgress();
 }
 
-export function downloadProgress() {
-  const snapshot = active?.cache?.state || stateSnapshot();
-  const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), progress: snapshot }, null, 2)],
-    { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "sprachpfad-progress-backup.json";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
 export async function resetAccountProgress() {
   const ctx = active;
   if (!ctx?.ready || !navigator.onLine) throw new Error("Connect to the internet before resetting account progress.");

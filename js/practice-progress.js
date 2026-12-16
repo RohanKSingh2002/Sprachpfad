@@ -162,3 +162,11 @@ export function checkpointDraft(level, module) {
   return { text: text(data?.text, 6000), checks: Array.isArray(data?.checks) ? data.checks : [] };
 }
 export const saveCheckpointDraft = (level, module, draft) => write(checkpointKey(level, module), draft);
+
+// The coursebook uses a separate content version and learner scope. Earlier A1
+// attempts remain in their original keys and cannot complete these new lessons.
+export function readBookAttempt(key, version) {
+  const data = read(`book:${key}`);
+  return data?.version === version ? data : null;
+}
+export const saveBookAttempt = (key, data) => write(`book:${key}`, data);

@@ -3,21 +3,22 @@ import { dueCount, logPractice, smartReviewPlan } from '../state.js';
 import { enter, motionOK, splitReveal } from '../ui/motion.js?v=20261113-polish1';
 import { speakerButton, stopAudio } from '../ui/audio.js';
 import { esc } from '../utils.js';
-import { breadcrumb, levelSwitch } from './shared.js';
+import { breadcrumb, levelSwitch, updateLevelSwitches } from './shared.js';
 import { SKILLS, FORMAT, makeSession, itemIndex, activeItem, orderedChoices, submit, advance, summary, wordCount } from '../practice-engine.js';
 import { lessonMistakes, pendingPractice, practiceProgress, savePracticeProgress } from '../practice-progress.js';
 import { refreshInterface } from '../study-language.js';
 import { grammarReviewSets } from '../grammar-review.js';
+import { lessonsEnabled } from '../site-features.js';
 
 let level, session = null, filter = 'all', search = '', message = '', activePair = null;
 let progress, tab, savedOnDevice, grammarSets, allSets, matchingSets;
-const tabs = [['sets', 'Practice sets'], ['grammar', 'Grammar review'], ['progress', 'In progress'], ['missed', 'Missed exercises']];
+const tabs = [['sets', 'Exercise sets'], ['grammar', 'Grammar review'], ['progress', 'In progress'], ['missed', 'Missed exercises']];
 const paragraphs = text => String(text || '').split('\n\n').map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
 const currentRecord = () => session.records[itemIndex(session)];
 const draft = () => session.drafts[itemIndex(session)] ||= { text: '', choice: null, pairs: {}, tokens: [], reviewed: false, checks: [] };
 const sets = () => [...(level.practice || []), ...matchingSets];
 const levelPath = () => `/practice${tab === 'grammar' ? '?tab=grammar' : ''}`;
-const libraryLabel = () => tab === 'grammar' ? 'Back to grammar review' : 'Back to practice library';
+const libraryLabel = () => tab === 'grammar' ? 'Back to grammar review' : 'Back to exercises';
 
 export function teacherContext() {
   if (!session || session.finished) return null;
@@ -28,7 +29,7 @@ export function teacherContext() {
 }
 
 function header() {
-  return `${breadcrumb(level, 'Practice')}<div class="page-head"><h1>${esc(level.name)} practice</h1>${levelSwitch(level, levelPath(), 'Choose a practice level')}</div>`;
+  return `${breadcrumb(level, 'Exercises')}<div class="page-head"><h1>${esc(level.name)} <span>exercises</span></h1>${levelSwitch(level, levelPath(), 'Choose an exercise level')}</div>`;
 }
 
 function phraseMatchingSets() {
@@ -55,7 +56,7 @@ function phraseMatchingSets() {
 function library() {
   const pending = pendingPractice(level, set => progress.get(set.id), allSets);
   const missed = allSets.filter(set => progress.get(set.id).missed.length);
-  const lessons = level.lessons.map(lesson => ({ lesson, count: lessonMistakes(lesson).length })).filter(item => item.count);
+  const lessons = lessonsEnabled ? level.lessons.map(lesson => ({ lesson, count: lessonMistakes(lesson).length })).filter(item => item.count) : [];
   const totalMissed = lessons.reduce((sum, item) => sum + item.count, 0) + missed.reduce((sum, set) => sum + progress.get(set.id).missed.length, 0);
   return `<div class="study-tabs" role="group" aria-label="Exercise library">${tabs.map(([id, label]) =>
     `<button class="btn small ghost" type="button" data-practice-tab="${id}" aria-pressed="${tab === id}"><span>${label}</span>${id === 'missed' && totalMissed ? `<small class="practice-tab-count">${totalMissed}</small>` : ''}</button>`).join('')}</div>
@@ -83,8 +84,9 @@ function grammarLibrary() {
       const { normal, missed, result } = progress.get(set.id);
       const inProgress = normal && !normal.finished;
       const status = missed.length ? `${missed.length} to retry` : inProgress ? `Exercise ${normal.position + 1} of ${set.items.length}` : result ? `Last result ${result.earned}/${result.total}` : `${set.items.length} exercises`;
-      const lessonLinks = set.grammarLessons.map(lesson => `<a class="tlink" href="#/${level.id}/lektion/${lesson.id}">${esc(lesson.title)}</a>`).join('');
-      return `<article class="practice-set grammar-topic${missed.length ? ' grammar-topic-due' : ''}"><h3>${esc(set.title)}</h3><p>${esc(set.description)}</p><details><summary>Related lessons</summary><div>${lessonLinks}</div></details>
+      const related = lessonsEnabled ? `<details><summary>Related lessons</summary><div>${set.grammarLessons.map(lesson =>
+        `<a class="tlink" href="#/${level.id}/lektion/${lesson.id}">${esc(lesson.title)}</a>`).join('')}</div></details>` : '';
+      return `<article class="practice-set grammar-topic${missed.length ? ' grammar-topic-due' : ''}"><h3>${esc(set.title)}</h3><p>${esc(set.description)}</p>${related}
         <div class="practice-set-bottom"><span class="small muted">${status}</span><button class="btn small${inProgress ? '' : ' ghost'}" type="button" data-set="${set.id}">${inProgress ? 'Continue topic' : result ? 'Practise again' : 'Practise'}<span class="sr">: ${esc(set.title)}</span></button>
         ${missed.length ? `<button class="link-btn small" type="button" data-set="${set.id}" data-missed>Retry missed<span class="sr">: ${esc(set.title)}</span></button>` : ''}</div></article>`;
     }).join('')}</div></section>`;
@@ -111,13 +113,13 @@ function missedSets(setsWithMisses, lessonsWithMisses) {
       return `<article class="panel practice-missed"><h3>${esc(set.title)}</h3><ul>${missed.map(index => `<li>${esc(set.items[index].prompt)}</li>`).join('')}</ul>
         <button class="btn small" type="button" data-set="${set.id}" data-missed>${review && !review.finished ? 'Continue review' : `Review ${missed.length} ${missed.length === 1 ? 'exercise' : 'exercises'}`}</button></article>`;
     }).join('');
-  return `<section aria-labelledby="missed-heading"><h2 id="missed-heading">Review missed exercises</h2><p class="muted">Your missed lesson and practice answers are saved on this device. Correct a mistake to clear it from review.</p>
+  return `<section aria-labelledby="missed-heading"><h2 id="missed-heading">Review missed exercises</h2><p class="muted">Your missed ${lessonsEnabled ? 'lesson and ' : ''}practice answers are saved on this device. Correct a mistake to clear it from review.</p>
     ${lessons || sets ? lessons + sets : '<p>No missed exercises to review.</p>'}</section>`;
 }
 
 function practiceSets() {
   const list = sets().filter(s => (filter === 'all' || s.skill === filter) && `${s.title} ${s.focus} ${s.description}`.toLowerCase().includes(search.toLowerCase().trim()));
-  return `<h2 class="practice-library-heading">Practice sets</h2>
+  return `<h2 class="practice-library-heading">Exercise sets</h2>
     <div class="practice-tools"><div class="practice-filters" role="group" aria-label="Filter practice by skill"><button type="button" data-filter="all" aria-pressed="${filter === 'all'}">All sets</button>${Object.entries(SKILLS).map(([key, label]) => `<button type="button" data-filter="${key}" aria-pressed="${filter === key}">${label}</button>`).join('')}</div><label class="practice-search">Find a topic<input type="search" id="practice-search" value="${esc(search)}" placeholder="e.g. articles, requests, messages"></label></div>
     <p class="practice-list-count" role="status">${list.length} ${list.length === 1 ? 'set' : 'sets'}${filter !== 'all' ? ` · ${SKILLS[filter]}` : ''}</p>
     <div class="practice-library">${list.map((s) => {
@@ -279,7 +281,8 @@ export function onClick(e, button) {
   const data = button.dataset;
   if (data.practiceTab) {
     tab = data.practiceTab;
-    document.querySelector('.page-head .lvswitch').outerHTML = levelSwitch(level, levelPath(), 'Choose a practice level');
+    document.querySelector('.page-head .lvswitch').outerHTML = levelSwitch(level, levelPath(), 'Choose an exercise level');
+    updateLevelSwitches();
     updateAddress();
     paint(`[aria-pressed="true"][data-practice-tab="${tab}"]`);
     return;
